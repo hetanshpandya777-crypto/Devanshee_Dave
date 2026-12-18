@@ -127,3 +127,6 @@ The jokes in the copy (the forecast, the price, the "synergy" correction, the co
 - Her own writing is shown in full on its article page: the 13 portfolio samples (text from her sample docs, via `scripts/extract-samples.py`) and her two Medium essays (LIBOR, History Rhymes), stored as `body` in `src/data/work/*.json`.
 - Pieces owned by a publication or client (FiDi Times, Trade Treasury Payments, The Financial Express, GJM & Co., ZR Consultants) keep a summary plus a link; their text is not copied.
 - Every article page keeps a link to the original.
+
+## Front-page glossary (round 6)
+- "Jargon, in plain words" replaces the composing room. Its ten definitions (`glossary` in `src/content/site.ts`) are quoted word for word from her own pieces (portfolio samples and her Medium essays), each linked to the article page it comes from. A build-time check matched every quote against the stored text; the flash-crash line is an excerpt, marked with ellipses.

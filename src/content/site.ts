@@ -114,10 +114,25 @@ export const nav = [
   { id: 'services', path: 'services/', label: 'Classifieds', plain: 'What I write', short: 'Classifieds', accent: 'oxblood', letter: 'D', teaser: 'Six beats, set as classified ads. Reply to any of them.' },
   { id: 'approach', path: 'approach/', label: 'The Editorial', plain: 'Approach', short: 'Editorial', accent: 'ochre', letter: 'E', teaser: 'An op-ed on how a piece gets made. No sausages involved.' },
   { id: 'experience', path: 'experience/', label: 'The Record', plain: 'Experience', short: 'Record', accent: 'teal', letter: 'F', teaser: 'Where the words have appeared, in order, with links for the sceptics.' },
-  { id: 'garden', path: 'garden/', label: 'The Garden', plain: 'Off the beat', short: 'Garden', accent: 'rose', letter: 'G', teaser: 'Living ivy that follows your cursor. Go on, wave at it.' },
+  { id: 'garden', path: 'garden/', label: 'The Garden', plain: 'Off the beat', short: 'Garden', accent: 'rose', letter: 'G', teaser: 'Living ivy that leans out of your way. Go on, wave at it.' },
   { id: 'contact', path: 'contact/', label: 'Letters', plain: 'Contact', short: 'Letters', accent: 'vermilion', letter: 'H', teaser: 'Letters to the editor. Have a story in mind? Write in.' },
 ] as const;
 export type NavItem = (typeof nav)[number];
+
+/** The plain-words glossary on the front page. Every definition is quoted word for word from her own piece (`slug`),
+    a portfolio sample or her Medium essays, never from publication-owned articles. */
+export const glossary = [
+  { term: 'Airdrop', pos: 'n.', slug: 'crypto-airdrops', def: 'Crypto or blockchain startups use airdrops as a marketing tactic to spread awareness about their tokens, NFTs, etc., among investors by offering them to users for free. It is the same as a salon offering a free makeover or a brand offering you trial products.' },
+  { term: 'Blockchain', pos: 'n.', slug: 'crypto-in-india', def: 'The data is stored in the form of a block, and such blocks get interjected with one another through an invisible chain, and thus the name blockchain.' },
+  { term: 'Bond', pos: 'n.', slug: 'bonds-vs-fds', def: 'A bond is a fixed-income instrument in which, as an investor, you are lending money to the issuer of the bond in return for interest income at the time of maturity, along with the principal amount.' },
+  { term: 'Fat finger error', pos: 'n.', slug: 'history-rhymes', def: 'Fat Finger Error is the error caused by entering the wrong value in the mathematical calculation.' },
+  { term: 'FIRE', pos: 'abbr.', slug: 'fire-volatility', def: 'The core principle of FIRE is to aggressively save and invest a large portion of your income, typically 50-70%, with the goal of retiring much earlier than the traditional retirement age.' },
+  { term: 'Flash crash', pos: 'n.', slug: 'history-rhymes', def: '…flash crash means when the price of a company or a whole market fall drastically for a few minutes and come back to normal…' },
+  { term: 'GIFT NIFTY', pos: 'n.', slug: 'gift-nifty', def: "GIFT NIFTY is a futures contract based on India's benchmark Nifty 50 index, traded exclusively on the NSE International Exchange in GIFT City, Gujarat." },
+  { term: 'January effect', pos: 'n.', slug: 'january-effect', def: 'The January Effect suggests that in the month of January the stock prices witness higher mean returns than in the other months of the year.' },
+  { term: 'LIBOR', pos: 'abbr.', slug: 'libor-saga', def: 'LIBOR is one of the most important benchmark interest rates at which borrowings take place in the international interbank market for short-term loans.' },
+  { term: 'Strait of Hormuz', pos: 'n.', slug: 'strait-of-hormuz', def: 'The Strait of Hormuz is a strategic chokepoint between the Persian Gulf and the Arabian Sea, just 33 km wide at its narrowest point.' },
+] as const;
 
 /** A little newspaper humour; none of it is a claim about her work. */
 export const humour = {

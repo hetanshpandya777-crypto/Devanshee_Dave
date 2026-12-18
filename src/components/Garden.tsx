@@ -221,7 +221,7 @@ export function Garden() {
                   <li key={p.url} className="border-b border-hair">
                     <a href={p.url} target="_blank" rel="noopener" className="group block py-4 no-underline">
                       <span className="block text-item leading-snug font-[560] transition-colors group-hover:text-[var(--accent)]">{p.title}</span>
-                      <span className="kicker text-grey">{p.where}, {p.date} <span className="arrow-ne" aria-hidden="true">↗</span></span>
+                      <span className="kicker text-grey">{p.where}, {p.date} <svg className="arrow-ne" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M3.5 12.5L12.5 3.5M5.5 3.5L12.5 3.5L12.5 10.5" /></svg></span>
                       <span className="sr-only"> (opens in a new tab)</span>
                     </a>
                   </li>

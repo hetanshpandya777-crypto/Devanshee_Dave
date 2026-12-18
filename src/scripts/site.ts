@@ -27,7 +27,7 @@ function intro() {
   for (const ev of ['pointerdown', 'keydown', 'wheel', 'touchstart']) addEventListener(ev, done, { once: true, passive: true });
   // The run starts once the fonts are in (see Base.astro); the counter and the end timer start with it.
   const go = (window as unknown as { __pressGo?: Promise<void> }).__pressGo ?? Promise.resolve();
-  go.then(() => { setTimeout(done, 2500); count(); });
+  go.then(() => { setTimeout(done, 3750); count(); });
 }
 function count() {
   const el = document.getElementById('intro');
@@ -36,7 +36,7 @@ function count() {
   if (!n) return;
   const t0 = performance.now(), from = 12400, to = 1;
   const tick = (t: number) => {
-    const k = Math.min(1, (t - t0) / 1800), e = 1 - Math.pow(1 - k, 3);
+    const k = Math.min(1, (t - t0) / 3200), e = 1 - Math.pow(1 - k, 3);
     n.textContent = Math.round(from + (to - from) * e).toLocaleString('en-IN');
     if (k < 1 && !document.documentElement.classList.contains('intro-seen')) requestAnimationFrame(tick);
     else { const st = n.parentElement!; st.innerHTML = `<span class="pressbar__dot is-still"></span>Off the press · Edition No. ${st.dataset.edition}`; }

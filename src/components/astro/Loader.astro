@@ -1,13 +1,27 @@
 ---
-// "Off the press": the intro on every full page load (not on in-site page turns). The real page is the paper: it runs
-// out of the press between the rollers, slows as the counter falls, then tips up to face the reader and becomes the site.
+// "Off the press": the intro on every full page load (not on in-site page turns). The press prints a run of pages, one per
+// section, each coming out flat on the bed and standing up before it is thrown aside; the last page off is the real page,
+// which comes out flat, stands up to face the reader and becomes the site.
 // The sheet is .sheet in Base.astro; this file draws the press room behind it and the rollers and bar in front of it.
 // Transform/opacity only; ~2.5s; any click, key, wheel or touch skips it; off under reduced motion.
 import Logo from './Logo.astro';
+import { nav, nameplate } from '../../content/site';
+const run = nav.filter((n) => n.id !== 'front').slice(0, 6);
 const edition = __EDITION__;
 ---
 <div class="pressroom" aria-hidden="true"></div>
 <div class="pressrun" id="intro" aria-hidden="true">
+  <div class="press-feed">
+    {run.map((n, i) => (
+      <div class="press-page" style={`--i:${i};--sa:var(--color-${n.accent});--dx:${i % 2 ? '' : '-'}115vw;--rz:${i % 2 ? '' : '-'}${14 + i * 3}deg`}>
+        <p class="press-page__flag">{nameplate.name}</p>
+        <p class="press-page__meta"><span>The Dispatch</span><span>Page {n.letter}1</span></p>
+        <p class="press-page__label">{n.label}</p>
+        <p class="press-page__teaser">{n.teaser}</p>
+        <div class="press-page__cols"><span></span><span></span><span></span></div>
+      </div>
+    ))}
+  </div>
   <div class="press-nip"><span class="press-roll press-roll--back"><span></span></span><span class="press-roll press-roll--front"><span></span></span></div>
   <div class="pressbar">
     <span class="pressbar__brand"><Logo size="1.9rem" rim={false} /> The Dispatch</span>

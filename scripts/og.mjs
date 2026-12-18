@@ -1,0 +1,33 @@
+// Renders public/og.png (1200x630) and public/apple-touch-icon.png (180x180) with the site's own fonts.
+import { chromium } from 'playwright';
+import { existsSync } from 'node:fs';
+import { pathToFileURL } from 'node:url';
+import { writeFileSync, mkdirSync } from 'node:fs';
+const exe = `${process.env.LOCALAPPDATA}/ms-playwright/chromium-1255/chrome-win64/chrome.exe`;
+const font = (f) => pathToFileURL(`public/fonts/${f}`).href;
+mkdirSync('qa/tmp', { recursive: true });
+const head = `<style>
+@font-face{font-family:B;src:url(${font('unifraktur-maguntia.woff2')})}
+@font-face{font-family:N;src:url(${font('newsreader-var.woff2')});font-weight:200 800}
+@font-face{font-family:NI;src:url(${font('newsreader-var-italic.woff2')});font-weight:200 800}
+@font-face{font-family:M;src:url(${font('montserrat-var.woff2')});font-weight:100 900}
+*{margin:0;box-sizing:border-box} body{background:#f2efe9;color:#161616;font-family:N}
+.k{font-family:M;font-weight:800;letter-spacing:.16em;text-transform:uppercase;font-size:15px}
+</style>`;
+const og = `<!doctype html><html><head>${head}</head><body style="width:1200px;height:630px;padding:44px 64px;position:relative">
+<div style="display:flex;gap:6px;position:absolute;top:0;left:64px">${['#161616','#4e5e2f','#7c1f2d','#1f3b63','#c08a28','#1d6566','#a8435f','#b13a27'].map(c=>`<span style="width:58px;height:12px;background:${c}"></span>`).join('')}</div>
+<div style="text-align:center;font-family:B;font-size:112px;line-height:1;margin-top:26px">Devanshee Dave</div>
+<div style="border-top:4px double #161616;border-bottom:1px solid #161616;margin-top:18px;padding:8px 0;display:flex;justify-content:space-between" class="k"><span>Content Writer</span><span style="font-family:NI;font-style:italic;letter-spacing:0;text-transform:none;font-weight:500;font-size:20px">Personal finance, markets, fintech and trade</span><span>India edition</span></div>
+<div style="font-weight:600;font-size:104px;letter-spacing:-.045em;line-height:.95;margin-top:26px">Plain words for</div>
+<div style="background:#161616;color:#f2efe9;font-family:NI;font-style:italic;font-size:88px;letter-spacing:-.035em;line-height:1.05;padding:2px 16px 12px;margin-top:8px">complicated money.</div>
+</body></html>`;
+const icon = `<!doctype html><html><head>${head}</head><body style="width:180px;height:180px;background:#161616;display:grid;place-items:center">
+<div style="color:#f2efe9;font-family:B;font-size:132px;line-height:1">D</div></body></html>`;
+const b = await chromium.launch({ executablePath: existsSync(exe) ? exe : undefined });
+for (const [html, w, h, out] of [[og, 1200, 630, 'public/og.png'], [icon, 180, 180, 'public/apple-touch-icon.png']]) {
+  const p = await b.newPage({ viewport: { width: w, height: h } });
+  const file = `qa/tmp/${w}.html`; writeFileSync(file, html);
+  await p.goto(pathToFileURL(file).href); await p.evaluate(() => document.fonts.ready); await p.waitForTimeout(400);
+  await p.screenshot({ path: out }); await p.close();
+}
+await b.close(); console.log('og + icon written');

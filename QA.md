@@ -1,0 +1,24 @@
+# QA log
+
+Tools: Playwright screenshots (`qa/shoot.mjs`, six widths: 375, 390, 768, 1024, 1440, 1920), axe-core (`qa/axe.mjs`), Lighthouse 12 mobile (simulated Slow 4G, 4× CPU, headless Chromium on this PC), a fact-check script (`qa/factcheck.mjs`), and review agents (art-director, a11y-auditor, fact-checker).
+
+## Round 1: olive and ivory edition
+- **Art director:** visual identity 6, typography 6, layout 5, colour 7, storytelling 7, interactivity 6, UX 6, mobile 6, performance 7, polish 5.
+  - The top ten fixes were applied: masthead clipping at 1920, a masking bug, vine overlap at 1024, monotony, ivy fading out, the rose and leaf drawings, boxed cards, footnote numbers, the mobile chip wall, and reader repetition.
+- **Accessibility:** one serious finding (muted olive at 4.42:1 on small text, now 4.82:1). The moderate items were fixed too: the masthead while focused, the monogram's name, the reader's first-open name, tap targets, reduced-motion transitions and `aria-current`.
+- **Fact-check:**
+  - All 20 sample quotes and 24 excerpt paragraphs are verbatim, and all 7 published quotes match the sources and run under 15 words.
+  - Eleven soft claims were corrected, among them the FiDi and Trade Treasury Payments order, "22 years" against "twenty years", the undated ZR post and "short fiction".
+- **Lighthouse (mobile), olive edition:** Performance 87, Accessibility 96, Best Practices 100, SEO 100.
+
+## Round 2: newspaper edition (owner redirect: "change the whole design", newspaper theme)
+- **Console:** 0 errors at all six widths. **Horizontal overflow:** none at any width; on phones the filter chips scroll inside their own swipe row, as intended.
+- **axe-core (WCAG 2.2 AA), 375 and 1440:** **0 violations**. Ochre italic text was 2.64:1 and is now #8A5F12, 5.0:1.
+- **Lighthouse (mobile), two runs before the headline fix:**
+  - Performance **82 / 90**, Accessibility **97**, Best Practices **100**, SEO **100**.
+  - LCP was 3.3–3.5s and CLS 0, with TBT 140–330ms.
+  - The headline (the largest paint) no longer waits for its reveal animation; see the final run below.
+- **Budgets:** initial JS about 106 KB gzip (target ≤120), CSS about 11.5 KB gzip (≤30). Motion's engine (26 KB) loads when the browser is idle.
+
+## Final run
+See the final report in chat for post-deploy Lighthouse numbers against the live URL.

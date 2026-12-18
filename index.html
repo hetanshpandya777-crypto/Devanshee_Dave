@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en-IN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Devanshee Dave, Content Writer: plain words for complicated money</title>
+    <meta name="description" content="Devanshee Dave writes about personal finance, markets, fintech and trade in plain words: articles, reports, scripts, newsletters and threads." />
+    <meta name="author" content="Devanshee Dave" />
+    <meta name="theme-color" content="#161616" />
+    <link rel="canonical" href="%SITE_URL%" />
+
+    <meta property="og:type" content="profile" />
+    <meta property="og:site_name" content="Devanshee Dave" />
+    <meta property="og:title" content="Devanshee Dave, Content Writer" />
+    <meta property="og:description" content="Plain words for complicated money. Personal finance, markets, fintech and trade." />
+    <meta property="og:url" content="%SITE_URL%" />
+    <meta property="og:image" content="%SITE_URL%og.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Devanshee Dave, Content Writer. Plain words for complicated money." />
+    <meta property="og:locale" content="en_IN" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Devanshee Dave, Content Writer" />
+    <meta name="twitter:description" content="Plain words for complicated money. Personal finance, markets, fintech and trade." />
+    <meta name="twitter:image" content="%SITE_URL%og.png" />
+
+    <link rel="icon" href="%BASE_URL%favicon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="%BASE_URL%apple-touch-icon.png" />
+    <link rel="preload" href="%BASE_URL%fonts/unifraktur-maguntia.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="%BASE_URL%fonts/newsreader-var.woff2" as="font" type="font/woff2" crossorigin />
+
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "Person",
+        "name": "Devanshee Dave",
+        "jobTitle": "Content Writer",
+        "description": "Financial writer and editor covering markets, the economy and investments.",
+        "url": "%SITE_URL%",
+        "image": "%SITE_URL%img/portrait-384.jpg",
+        "email": "mailto:devansheedave1995@gmail.com",
+        "homeLocation": { "@type": "Place", "name": "India" },
+        "worksFor": { "@type": "Organization", "name": "Trade Treasury Payments", "url": "https://tradetreasurypayments.com/" },
+        "knowsAbout": ["Personal finance", "Stock market", "Fintech", "Banking", "Cryptocurrency", "Trade finance", "Treasury"],
+        "sameAs": ["https://www.linkedin.com/in/devanshee-dave/", "https://medium.com/@devansheedave", "https://tradetreasurypayments.com/experts/devanshee-dave", "https://www.fiditimes.com/author/devanshee-dave/"]
+      }
+    </script>
+    <script>
+      // Show the intro curtain once per session; never under reduced motion.
+      try {
+        if (sessionStorage.getItem('dd-intro') || matchMedia('(prefers-reduced-motion: reduce)').matches) document.documentElement.classList.add('intro-seen');
+        sessionStorage.setItem('dd-intro', '1');
+      } catch (e) {}
+    </script>
+  </head>
+  <body>
+    <div class="intro" id="intro" aria-hidden="true">
+      <p class="intro__mark">Devanshee Dave</p>
+    </div>
+    <div id="root"></div>
+    <noscript><p style="padding:2rem;font-family:Georgia,serif">Devanshee Dave, Content Writer. Email: devansheedave1995@gmail.com</p></noscript>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

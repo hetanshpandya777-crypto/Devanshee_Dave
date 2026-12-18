@@ -1,0 +1,448 @@
+
+=== axe-375-before-scroll ===
+[
+ {
+  "id": "color-contrast",
+  "impact": "serious",
+  "help": "Elements must meet minimum color contrast ratio thresholds",
+  "n": 9,
+  "nodes": [
+   {
+    "t": ".stage-item.approach__step:nth-child(1) > .approach__name",
+    "s": "  Element has insufficient color contrast of 1.37 (foreground color: #d1d0c4, background color: #f5f1e8, font size: 21.0pt (28px), font weight: normal). Expected contrast ratio of 3:1"
+   },
+   {
+    "t": ".stage-item.approach__step:nth-child(1) > .mt-3",
+    "s": "  Element has insufficient color contrast of 1.46 (foreground color: #ccc9c1, background color: #f5f1e8, font size: 12.8pt (17px), font weight: normal). Expected contrast ratio of 4.5:1"
+   },
+   {
+    "t": ".stage-item.approach__step:nth-child(2) > .approach__name",
+    "s": "  Element has insufficient color contrast of 1.37 (foreground color: #d1d0c4, background color: #f5f1e8, font size: 21.0pt (28px), font weight: normal). Expected contrast ratio of 3:1"
+   },
+   {
+    "t": ".stage-item.approach__step:nth-child(2) > .mt-3",
+    "s": "  Element has insufficient color contrast of 1.46 (foreground color: #ccc9c1, background color: #f5f1e8, font size: 12.8pt (17px), font weight: normal). Expected contrast ratio of 4.5:1"
+   },
+   {
+    "t": ".stage-item.approach__step:nth-child(3) > .approach__name",
+    "s": "  Element has insufficient color contrast of 1.37 (foreground color: #d1d0c4, background color: #f5f1e8, font size: 21.0pt (28px), font weight: normal). Expected contrast ratio of 3:1"
+   },
+   {
+    "t": ".stage-item.approach__step:nth-child(3) > .mt-3",
+    "s": "  Element has insufficient color contrast of 1.46 (foreground color: #ccc9c1, background color: #f5f1e8, font size: 12.8pt (17px), font weight: normal). Expected contrast ratio of 4.5:1"
+   }
+  ]
+ }
+]
+
+=== axe-375-after-scroll ===
+[]
+
+=== axe-375-incomplete ===
+[
+ {
+  "id": "color-contrast",
+  "n": 38,
+  "nodes": [
+   ".arrow-down",
+   ".btn-solid.btn[data-cursor=\"Read\"] > .arrow[aria-hidden=\"true\"]",
+   ".chip:nth-child(3)",
+   ".chip:nth-child(3) > .count"
+  ]
+ }
+]
+
+=== console-375 ===
+[]
+
+=== axe-1440-before-scroll ===
+[
+ {
+  "id": "color-contrast",
+  "impact": "serious",
+  "help": "Elements must meet minimum color contrast ratio thresholds",
+  "n": 9,
+  "nodes": [
+   {
+    "t": ".stage-item.approach__step:nth-child(1) > .approach__name",
+    "s": "  Element has insufficient color contrast of 1.37 (foreground color: #d1d0c4, background color: #f5f1e8, font size: 28.8pt (38.4px), font weight: normal). Expected contrast ratio of 3:1"
+   },
+   {
+    "t": ".stage-item.approach__step:nth-child(1) > .mt-3",
+    "s": "  Element has insufficient color contrast of 1.46 (foreground color: #ccc9c1, background color: #f5f1e8, font size: 13.5pt (18px), font weight: normal). Expected contrast ratio of 4.5:1"
+   },
+   {
+    "t": ".stage-item.approach__step:nth-child(2) > .approach__name",
+    "s": "  Element has insufficient color contrast of 1.37 (foreground color: #d1d0c4, background color: #f5f1e8, font size: 28.8pt (38.4px), font weight: normal). Expected contrast ratio of 3:1"
+   },
+   {
+    "t": ".stage-item.approach__step:nth-child(2) > .mt-3",
+    "s": "  Element has insufficient color contrast of 1.46 (foreground color: #ccc9c1, background color: #f5f1e8, font size: 13.5pt (18px), font weight: normal). Expected contrast ratio of 4.5:1"
+   },
+   {
+    "t": ".stage-item.approach__step:nth-child(3) > .approach__name",
+    "s": "  Element has insufficient color contrast of 1.37 (foreground color: #d1d0c4, background color: #f5f1e8, font size: 28.8pt (38.4px), font weight: normal). Expected contrast ratio of 3:1"
+   },
+   {
+    "t": ".stage-item.approach__step:nth-child(4) > .approach__name",
+    "s": "  Element has insufficient color contrast of 1.37 (foreground color: #d1d0c4, background color: #f5f1e8, font size: 28.8pt (38.4px), font weight: normal). Expected contrast ratio of 3:1"
+   }
+  ]
+ }
+]
+
+=== axe-1440-after-scroll ===
+[]
+
+=== axe-1440-incomplete ===
+[
+ {
+  "id": "color-contrast",
+  "n": 28,
+  "nodes": [
+   ".arrow-down",
+   ".btn-solid.btn[data-cursor=\"Read\"] > .arrow[aria-hidden=\"true\"]",
+   ".journey-item.gap-y-2.pb-12:nth-child(1) > .year",
+   ".text-item.leading-snug.tracking-\\[-0\\.02em\\] > .link-draw[target=\"_blank\"][rel=\"noopener\"]"
+  ]
+ }
+]
+
+=== console-1440 ===
+[]
+
+=== keyboard-1440 ===
+{
+ "firstTab": {
+  "tag": "A",
+  "id": "",
+  "cls": "skip-link",
+  "text": "Skip to content",
+  "outline": "solid 2px rgb(65, 75, 50)",
+  "inView": true,
+  "top": 16
+ },
+ "skipVisible": true,
+ "afterSkip": {
+  "tag": "MAIN",
+  "id": "main",
+  "cls": "",
+  "text": "Devanshee Dave, content writerDevanshee DaveDevans",
+  "outline": "solid 2px rgb(65, 75, 50)",
+  "inView": true,
+  "top": 0
+ },
+ "tabAfterSkip": {
+  "tag": "A",
+  "id": "",
+  "cls": "btn btn-solid",
+  "text": "Explore my work ↓",
+  "outline": "solid 2px rgb(65, 75, 50)",
+  "inView": true,
+  "top": 701
+ },
+ "tocOpen": {
+  "open": true,
+  "modal": true,
+  "focusInside": true,
+  "expanded": "true"
+ },
+ "tocFirstFocus": {
+  "tag": "BUTTON",
+  "id": "",
+  "cls": "menu-btn",
+  "text": "Close",
+  "outline": "solid 2px rgb(245, 241, 232)",
+  "inView": true,
+  "top": 10
+ },
+ "tocTabTrail": [
+  "in:Cover",
+  "in:About",
+  "in:What I write",
+  "in:Selected work",
+  "in:Approach",
+  "in:Journey",
+  "in:Off the beat",
+  "in:Contact",
+  "OUT:Devanshee Dave\n    \n",
+  "in:Close",
+  "in:Cover",
+  "in:About",
+  "in:What I write",
+  "in:Selected work"
+ ],
+ "tocAfterEsc": {
+  "open": false,
+  "focus": {
+   "tag": "BUTTON",
+   "id": "",
+   "cls": "menu-btn",
+   "text": "Contents",
+   "outline": "solid 2px rgb(65, 75, 50)",
+   "inView": true,
+   "top": 10
+  }
+ },
+ "tocChoose": {
+  "open": false,
+  "focus": {
+   "tag": "SECTION",
+   "id": "journey",
+   "cls": "section pt-0",
+   "text": "JourneyWhere the words have appeared2017Writing on",
+   "outline": "solid 2px rgb(65, 75, 50)",
+   "inView": true,
+   "top": 80
+  },
+  "hash": "#journey"
+ },
+ "mastheadFocusWhileHidden": {
+  "dataHidden": "true",
+  "btnBottom": 54,
+  "visible": true
+ },
+ "readerOpen": {
+  "open": true,
+  "modal": true,
+  "hash": "#work/open-finance",
+  "focusInside": true,
+  "focus": "Close reader",
+  "labelledby": "Open Finance and the End of Fragmented F"
+ },
+ "readerTabTrail": [
+  "in:Read on FiDi Times ↗ (ope",
+  "in:Buy now, pay later grows ",
+  "OUT:Devanshee Dave\n    \n    S",
+  "in:Close",
+  "in:Read on FiDi Times ↗ (ope",
+  "in:Buy now, pay later grows "
+ ],
+ "readerAfterEsc": {
+  "open": false,
+  "hash": "#journey",
+  "focusIsTrigger": true,
+  "htmlOverflow": ""
+ },
+ "coverlineOpen": {
+  "open": true,
+  "hash": "#work/bonds-vs-fds"
+ },
+ "afterBack": {
+  "open": false,
+  "hash": "#journey",
+  "focusIsCoverline": true,
+  "htmlOverflow": ""
+ },
+ "repeatEsc": {
+  "open": false,
+  "hash": "#journey"
+ },
+ "closeBtn": {
+  "open": false,
+  "hash": "#journey",
+  "focusIsCoverline": true
+ },
+ "chipsBefore": [
+  "All 24=true",
+  "Personal finance 4=false",
+  "Markets & investing 4=false",
+  "Fintech & banking 4=false",
+  "Crypto & blockchain 2=false",
+  "Trade & treasury 4=false",
+  "Business & advisory 6=false"
+ ],
+ "chipsAfter": [
+  "All 24=false",
+  "Personal finance 4=true",
+  "Markets & investing 4=false",
+  "Fintech & banking 4=false",
+  "Crypto & blockchain 2=false",
+  "Trade & treasury 4=false",
+  "Business & advisory 6=false"
+ ],
+ "chipFocusKept": true,
+ "chipGroup": "group / Filter by subject",
+ "liveRegion": "Showing 4 pieces in Personal finance",
+ "topicRow": {
+  "focus": "work",
+  "pressed": [
+   "Fintech & banking 4"
+  ]
+ },
+ "copy": {
+  "status": "devansheedave1995@gmail.com is on your clipboard.",
+  "btn": "Copied"
+ },
+ "tabStops": [
+  {
+   "el": "a.link-draw",
+   "text": "LinkedIn ↗ (opens in a new tab",
+   "outline": "2px rgb(245, 241, 232)",
+   "inView": false,
+   "coveredByHead": false,
+   "w": 97,
+   "h": 47
+  },
+  {
+   "el": "a.link-draw",
+   "text": "Medium ↗ (opens in a new tab)",
+   "outline": "2px rgb(245, 241, 232)",
+   "inView": false,
+   "coveredByHead": false,
+   "w": 94,
+   "h": 47
+  },
+  {
+   "el": "a.link-draw",
+   "text": "About",
+   "outline": "2px rgb(245, 241, 232)",
+   "inView": false,
+   "coveredByHead": false,
+   "w": 47,
+   "h": 45
+  },
+  {
+   "el": "a.link-draw",
+   "text": "What I write",
+   "outline": "2px rgb(245, 241, 232)",
+   "inView": false,
+   "coveredByHead": false,
+   "w": 92,
+   "h": 45
+  },
+  {
+   "el": "a.link-draw",
+   "text": "Selected work",
+   "outline": "2px rgb(245, 241, 232)",
+   "inView": false,
+   "coveredByHead": false,
+   "w": 106,
+   "h": 45
+  },
+  {
+   "el": "a.link-draw",
+   "text": "Approach",
+   "outline": "2px rgb(245, 241, 232)",
+   "inView": false,
+   "coveredByHead": false,
+   "w": 74,
+   "h": 45
+  },
+  {
+   "el": "a.link-draw",
+   "text": "Journey",
+   "outline": "2px rgb(245, 241, 232)",
+   "inView": false,
+   "coveredByHead": false,
+   "w": 60,
+   "h": 45
+  },
+  {
+   "el": "a.link-draw",
+   "text": "Off the beat",
+   "outline": "2px rgb(245, 241, 232)",
+   "inView": true,
+   "coveredByHead": false,
+   "w": 90,
+   "h": 45
+  },
+  {
+   "el": "a.link-draw",
+   "text": "Contact",
+   "outline": "2px rgb(245, 241, 232)",
+   "inView": true,
+   "coveredByHead": false,
+   "w": 59,
+   "h": 45
+  },
+  {
+   "el": "a.btn",
+   "text": "Back to the cover ↑",
+   "outline": "2px rgb(245, 241, 232)",
+   "inView": true,
+   "coveredByHead": false,
+   "w": 247,
+   "h": 52
+  }
+ ]
+}
+
+=== reduced-375 ===
+{
+ "atLoad": {
+  "running": [],
+  "faded": [
+   "SPAN.count o=0.80",
+   "SPAN.count o=0.80",
+   "SPAN.count o=0.80",
+   "SPAN.count o=0.80",
+   "SPAN.count o=0.80",
+   "SPAN.count o=0.80",
+   "SPAN.count o=0.80"
+  ],
+  "fadedCount": 7,
+  "intro": "none"
+ },
+ "afterScroll": {
+  "running": [],
+  "faded": [
+   "SPAN.count o=0.80",
+   "SPAN.count o=0.80",
+   "SPAN.count o=0.80",
+   "SPAN.count o=0.80",
+   "SPAN.count o=0.80",
+   "SPAN.count o=0.80",
+   "SPAN.count o=0.80"
+  ],
+  "fadedCount": 7,
+  "intro": "none"
+ },
+ "motionStyleAttrs": []
+}
+
+=== reduced-1440 ===
+{
+ "atLoad": {
+  "running": [],
+  "faded": [
+   "SPAN.count o=0.80",
+   "SPAN.count o=0.80",
+   "SPAN.count o=0.80",
+   "SPAN.count o=0.80",
+   "SPAN.count o=0.80",
+   "SPAN.count o=0.80",
+   "SPAN.count o=0.80"
+  ],
+  "fadedCount": 7,
+  "intro": "none"
+ },
+ "afterScroll": {
+  "running": [],
+  "faded": [
+   "SPAN.count o=0.80",
+   "SPAN.count o=0.80",
+   "SPAN.count o=0.80",
+   "SPAN.count o=0.80",
+   "SPAN.count o=0.80",
+   "SPAN.count o=0.80",
+   "SPAN.count o=0.80"
+  ],
+  "fadedCount": 7,
+  "intro": "none"
+ },
+ "motionStyleAttrs": []
+}
+node:internal/modules/run_main:111
+    triggerUncaughtException(
+    ^
+
+page.evaluate: TypeError: Cannot read properties of null (reading '0')
+    at eval (eval at evaluate (:377:30), <anonymous>:15:78)
+    at UtilityScript.evaluate (<anonymous>:379:16)
+    at UtilityScript.<anonymous> (<anonymous>:1:47)
+    at C:\Users\hetan\Projects\Devanshee_Dave\qa\a11y.mjs:209:26 {
+  log: []
+}
+
+Node.js v26.13.1

@@ -1,0 +1,13 @@
+node_modules/
+dist/
+.env
+.env.*
+*.log
+qa/*.png
+qa/lighthouse*
+research/raw/
+qa/tmp/
+# Kept local: the uncropped original portrait and full copies of her sample docs
+source/photos/
+source/samples/
+qa/tmp/

@@ -1,0 +1,116 @@
+import type { Topic } from './types';
+
+// Every fact traces to CONTENT.md. Copy marked SIGN-OFF needs Devanshee's approval (see the final report).
+
+export const person = {
+  name: 'Devanshee Dave',
+  firstName: 'Devanshee',
+  lastName: 'Dave',
+  role: 'Content Writer',
+  email: 'devansheedave1995@gmail.com',
+  location: 'India',
+};
+
+export const profiles = [
+  // From the "Connect"/"LinkedIn" links on her Trade Treasury Payments and FiDi Times author pages.
+  { label: 'LinkedIn', url: 'https://www.linkedin.com/in/devanshee-dave/' },
+  { label: 'Medium', url: 'https://medium.com/@devansheedave' },
+];
+
+export const hero = {
+  headline: ['Plain words for', 'complicated money.'],
+  intro:
+    'Financial writer and editor with 7.5+ years of covering markets, the economy and investments, in articles, scripts, newsletters and threads.',
+  /** Cover lines: her own sentences, each opening the piece it comes from. */
+  coverLines: [
+    { quote: 'India vs. Pakistan cricket matches were less dramatic than this!', on: 'on bonds and fixed deposits', slug: 'bonds-vs-fds' },
+    { quote: 'The market speaks to us through price, but its vocabulary is emotional.', on: 'on fear and greed', slug: 'stock-market-ballad' },
+    { quote: 'Who doesn’t like free food, right?', on: 'on crypto airdrops', slug: 'crypto-airdrops' },
+  ],
+};
+
+export const about = {
+  // Verbatim from her Medium profile bio.
+  statement: 'I like good strong words that mean something.',
+  statementSource: 'From her Medium profile',
+  // SIGN-OFF: first-person bio shaped from her author pages. [Text](url) becomes an inline source link.
+  paragraphs: [
+    'I’m a financial writer and editor from India, with more than seven and a half years of covering markets, the economy and investments. I report for [Trade Treasury Payments](https://tradetreasurypayments.com/experts/devanshee-dave), and I have written for [FiDi Times](https://www.fiditimes.com/author/devanshee-dave/) on fintech, banking, payments and investing.',
+    'The work runs from a guest article in [The Financial Express](https://www.financialexpress.com/money/fathers-day-2023-how-much-money-should-you-have-before-planning-to-become-a-dad-3129712/), credited to me as a personal finance content specialist, to company blogs, newsletters, YouTube and reel scripts (some of them in Hinglish) and threads built for the scroll. The subject is nearly always money. The job is always the same: say it plainly enough that the reader gets to the end.',
+  ],
+  portraitAlt: 'Devanshee Dave, smiling, in a black leather jacket in front of a wall of ivy',
+};
+
+export const topics: Topic[] = [
+  { id: 'personal-finance', name: 'Personal finance', line: 'Retirement, tax, health cover and the Diwali bonus, written for the person holding the money.' },
+  { id: 'markets', name: 'Markets & investing', line: 'Anomalies, bonds, market history and the emotions behind the chart, checked against the data.' },
+  { id: 'fintech', name: 'Fintech & banking', line: 'Open finance, RegTech, BNPL and the systems quietly rewiring how money moves.' },
+  { id: 'crypto', name: 'Crypto & blockchain', line: 'Airdrops, tokens and regulation, explained from first principles.' },
+  { id: 'trade', name: 'Trade & treasury', line: 'Tariffs, trade finance and development money, reported as it happens.' },
+  { id: 'business', name: 'Business & advisory', line: 'Accounting, consulting, company stories and Gulf markets, for firms that need to sound like experts.' },
+];
+
+export const formatsLine =
+  'In whatever form the reader needs: long reads, news reports, newsletters, YouTube and reel scripts in English and Hinglish, threads and carousels.';
+
+// SIGN-OFF: written in her voice; makes no factual claims.
+export const approach = [
+  { name: 'Understand', text: 'Who is reading, what do they already know, and what should they be able to do when they finish? I start with the reader, not the topic.' },
+  { name: 'Research', text: 'Filings, rate tables, regulator notes, decades of index data if that is what it takes. The argument has to survive the numbers.' },
+  { name: 'Find the story', text: 'Every dry subject has a way in: a bridge from Norse myth, a cricket match, a free sample at the mall. I look for the image that makes the idea stay.' },
+  { name: 'Write', text: 'Short sentences, plain words, one idea at a time, whether it becomes a long read, a short reel script or thirteen posts.' },
+  { name: 'Refine', text: 'Cut what the reader does not need, check every figure again, and read it aloud. If it sounds like a textbook, it goes back.' },
+];
+
+/** Every year traced in CONTENT.md ("Journey"). */
+export const journey = [
+  { year: '2017', title: 'Writing on Medium', text: 'An explainer on how elections move Indian markets.', url: 'https://medium.com/@devansheedave/factors-affecting-indian-markets-and-economy-part-i-the-big-fat-elections-live-indian-news-daily-b08ccc0dc011' },
+  { year: '2020', title: 'DataDrivenInvestor and ILLUMINATION', text: 'Market history, LIBOR, Bitcoin and the 2008 crisis, published in Medium’s finance and essay publications.' },
+  { year: '2023', title: 'The Financial Express', text: 'A guest article on the cost of becoming a father, credited as Personal Finance Content Specialist.' },
+  { year: '2024–25', title: 'Company blogs', text: 'Accounting, trade and compliance explainers for GJM & Co.; she has also written for ZR Consultants.' },
+  { year: '2026', title: 'FiDi Times and Trade Treasury Payments', text: 'Fintech and banking features for FiDi Times, and reporting on trade, treasury and payments as a reporter at Trade Treasury Payments.' },
+];
+
+export const offBeat = {
+  intro: 'Not everything is about money. On Medium she also writes stories, music lists and notes on rest. Move your pointer, or tap, and the ivy will follow.',
+  pieces: [
+    { title: 'Top 15 Underrated Gems of Music', where: 'ILLUMINATION', date: 'June 2020', url: 'https://medium.com/illumination/top-15-underrated-gems-of-music-cd6769ee45dc' },
+    { title: 'Once Upon A Time In Pandemic', where: 'ILLUMINATION', date: 'May 2020', url: 'https://medium.com/illumination/once-upon-a-time-in-pandemic-61d75292e943' },
+    { title: 'Eat, Sleep, Self-care, Repeat', where: 'Change Your Mind Change Your Life', date: 'May 2020', url: 'https://medium.com/change-your-mind/eat-sleep-self-care-repeat-reduce-the-guilt-of-unproductivity-61f77153592a' },
+  ],
+};
+
+export const contact = {
+  heading: ['Got a story worth telling?', 'Let’s find the words.'],
+  text: 'Columns, explainers, scripts, or a newsletter that needs a voice. Write to me directly.',
+};
+
+export const ui = {
+  skip: 'Skip to content',
+  contents: 'Contents',
+  close: 'Close',
+  exploreWork: 'Explore my work',
+  letsTalk: 'Let’s talk',
+  allWork: 'All',
+  emptyFilter: 'Nothing is filed under this topic yet.',
+  showAll: 'Show all pieces',
+  openPiece: 'Read',
+  copyEmail: 'Copy email',
+  copied: 'Copied',
+  copyFailed: 'Copy didn’t work. Select the address instead.',
+  backToTop: 'Back to the front page',
+  readerClose: 'Close reader',
+  firstLines: 'First lines',
+};
+
+/** Newspaper sections, each with its own colour (set as --accent on the section). */
+export const nav = [
+  { id: 'cover', label: 'Front page', short: 'Front', accent: 'ink' },
+  { id: 'about', label: 'The Profile', short: 'Profile', accent: 'olive' },
+  { id: 'writes', label: 'The Beats', short: 'Beats', accent: 'oxblood' },
+  { id: 'work', label: 'The Archive', short: 'Archive', accent: 'navy' },
+  { id: 'approach', label: 'The Method', short: 'Method', accent: 'ochre' },
+  { id: 'journey', label: 'The Record', short: 'Record', accent: 'teal' },
+  { id: 'garden', label: 'The Garden', short: 'Garden', accent: 'rose' },
+  { id: 'contact', label: 'Classifieds', short: 'Classifieds', accent: 'vermilion' },
+] as const;

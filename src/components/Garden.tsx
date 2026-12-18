@@ -82,13 +82,13 @@ function useGarden(canvasRef: React.RefObject<HTMLCanvasElement | null>, replant
       const n = Math.max(4, Math.round(W / 220));
       for (let i = 0; i < n; i++) tips.push({ x: ((i + 0.5) / n) * W + (Math.random() - 0.5) * 60, y: H + 4, a: -Math.PI / 2 + (Math.random() - 0.5) * 0.5, gen: 0, life: 1100 + Math.random() * 600, since: 0, side: 1 });
       tips.push({ x: -4, y: H * 0.35, a: 0.1, gen: 0, life: 700, since: 0, side: 1 }, { x: W + 4, y: H * 0.6, a: Math.PI - 0.1, gen: 0, life: 700, since: 0, side: -1 });
-      // Arrive to a garden already planted: grow the first stretch at once, then let it live.
-      for (let k = 0; k < 420 && tips.length; k++) step();
     };
     const loop = () => {
       raf = 0;
       if (!live) return;
-      for (let k = 0; k < 3; k++) if (tips.length && steps < budget) step();
+      // The first stretch grows fast (spread over frames, only once the garden is on screen), then it slows to a living pace.
+      const n = steps < 420 ? 30 : 3;
+      for (let k = 0; k < n; k++) if (tips.length && steps < budget) step();
       if (tips.length && steps < budget) raf = requestAnimationFrame(loop);
     };
     const kick = () => { if (!raf && live && !still) raf = requestAnimationFrame(loop); };
@@ -111,8 +111,8 @@ function useGarden(canvasRef: React.RefObject<HTMLCanvasElement | null>, replant
 
     replantRef.current = () => { seed(); if (still) grownAtOnce(); else kick(); };
     size(); seed(); t0 = performance.now();
-    if (still) grownAtOnce();
-    const io = new IntersectionObserver(([e]) => { live = e.isIntersecting; kick(); });
+    let drawn = false;
+    const io = new IntersectionObserver(([e]) => { live = e.isIntersecting; if (live && still && !drawn) { drawn = true; grownAtOnce(); } kick(); }, { rootMargin: '200px 0px' });
     io.observe(canvas);
     let rw = W;
     const ro = new ResizeObserver(() => { if (Math.abs(canvas.clientWidth - rw) > 40) { rw = canvas.clientWidth; size(); seed(); if (still) grownAtOnce(); else kick(); } });

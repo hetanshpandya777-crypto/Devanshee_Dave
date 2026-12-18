@@ -24,10 +24,10 @@ function intro() {
   introDone = true;
   const done = () => document.documentElement.classList.add('intro-seen');
   // Skipping fades the press away quickly instead of cutting to the page.
-  const skip = () => { el.classList.add('is-leaving'); setTimeout(done, 360); };
+  const skip = () => { el.classList.add('is-leaving'); setTimeout(done, 600); };
   addEventListener('pointerdown', skip, { once: true });
   addEventListener('keydown', skip, { once: true });
-  setTimeout(done, 3100);
+  setTimeout(done, 3400);
   const n = el.querySelector('[data-press-count]');
   if (!n) return;
   const t0 = performance.now(), from = 12400, to = 1;

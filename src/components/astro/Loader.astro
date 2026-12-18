@@ -3,6 +3,7 @@
 // through the rollers, the press slows (the counter falls), the sheet stops on her front page and lifts away.
 // Transform/opacity only; ~2.6s; any click or key skips it; the page is already rendered underneath; off under reduced motion.
 import { hero, nameplate } from '../../content/site';
+import Logo from './Logo.astro';
 const edition = __EDITION__;
 const sheets = Array.from({ length: 7 });
 ---
@@ -28,7 +29,7 @@ const sheets = Array.from({ length: 7 });
     <div class="press3d__streaks"></div>
   </div>
   <div class="pressbar">
-    <span class="pressbar__brand">The Dispatch</span>
+    <span class="pressbar__brand"><Logo size="1.9rem" rim={false} /> The Dispatch</span>
     <span class="pressbar__status" data-edition={edition}><span class="pressbar__dot"></span>Press running, <strong data-press-count>12,400</strong> copies an hour</span>
     <span class="pressbar__skip">Click or press any key to skip</span>
   </div>

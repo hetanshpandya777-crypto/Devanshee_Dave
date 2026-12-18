@@ -2,12 +2,13 @@
 import { nav, person } from '../../content/site';
 import { url } from '../../lib/url';
 import Dateline from './Dateline.astro';
+import Logo from './Logo.astro';
 interface Props { section: string; folio: string }
 const { section, folio } = Astro.props;
 ---
 <header class="tabs" data-tabs transition:persist="tabs">
   <div class="wrap flex h-full items-stretch justify-between gap-4">
-    <a href={url()} class="monogram">Dd<span class="sr-only">, {person.name}: the front page</span></a>
+    <a href={url()} class="brand"><Logo size="2.6rem" rim={false} /><span class="brand__word"><b>{person.name}</b><span>The Dispatch</span></span><span class="sr-only">{person.name}: the front page</span></a>
     <nav aria-label="Sections" class="tabs__list">
       {nav.map((n) => (
         <a href={url(n.path)} class="tab" data-accent={n.accent} data-nav={n.id} title={`${n.label} · ${n.plain}`}>
@@ -23,7 +24,7 @@ const { section, folio } = Astro.props;
   <dialog id="contents" class="toc on-dark" aria-label="Sections">
     <div class="wrap flex min-h-full flex-col pb-10">
       <div class="flex items-center justify-between" style="height: var(--head-h)">
-        <span class="monogram" aria-hidden="true">Dd</span>
+        <span class="brand"><Logo size="2.6rem" rim={false} /></span>
         <button type="button" class="menu-btn" aria-expanded="true" aria-controls="contents" data-menu-close>
           Close<span class="menu-btn__icon"><svg width="14" height="14" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 3 L13 13 M13 3 L3 13" stroke="currentColor" stroke-width="1.6" /></svg></span>
         </button>

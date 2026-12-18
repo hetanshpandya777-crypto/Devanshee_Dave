@@ -21,8 +21,9 @@ const og = `<!doctype html><html><head>${head}</head><body style="width:1200px;h
 <div style="font-weight:800;font-size:92px;letter-spacing:-.05em;line-height:1;margin-top:22px">Plain words for</div>
 <div style="background:#161616;color:#f2efe9;font-family:NI;font-style:italic;font-size:84px;letter-spacing:-.02em;line-height:1.12;padding:14px 18px 16px;margin-top:12px">complicated money.</div>
 </body></html>`;
-const icon = `<!doctype html><html><head>${head}</head><body style="width:180px;height:180px;background:#161616;display:grid;place-items:center">
-<div style="color:#f2efe9;font-family:B;font-size:120px;line-height:1.3">D</div></body></html>`;
+const sealSvg = (fg, bg, spot) => `<svg viewBox="0 0 120 120" width="100%" height="100%"><rect width="120" height="120" fill="${bg}"/><circle cx="60" cy="60" r="54" fill="none" stroke="${fg}" stroke-width="2.4"/><circle cx="60" cy="60" r="49" fill="none" stroke="${fg}" stroke-width="0.9"/><text x="62" y="90" text-anchor="middle" style="font-family:B;font-size:74px" fill="${spot}" opacity=".9">D</text><text x="59" y="87" text-anchor="middle" style="font-family:B;font-size:74px" fill="${fg}">D</text></svg>`;
+const icon = `<!doctype html><html><head>${head}</head><body style="width:180px;height:180px;margin:0">${sealSvg('#f2efe9', '#161616', '#e07a62')}</body></html>`;
+const fav = `<!doctype html><html><head>${head}</head><body style="width:64px;height:64px;margin:0">${sealSvg('#f2efe9', '#161616', '#e07a62')}</body></html>`;
 // Per-article cards: kicker, headline, outlet. Data from the content collection (src/data/work/*.json).
 import { readdirSync, readFileSync } from 'node:fs';
 const esc = (t) => t.replace(/&/g, '&amp;').replace(/</g, '&lt;');
@@ -36,7 +37,7 @@ const card = (a) => `<!doctype html><html><head>${head}</head><body style="width
 <div style="margin-top:auto;font-family:NI;font-style:italic;font-size:26px;color:#57534c;border-top:1px solid #161616;padding-top:14px">${esc(a.summary.length > 140 ? a.summary.slice(0, 137) + '…' : a.summary)}</div>
 </body></html>`;
 const b = await chromium.launch({ executablePath: existsSync(exe) ? exe : undefined });
-for (const [html, w, h, out] of [[og, 1200, 630, 'public/og.png'], [icon, 180, 180, 'public/apple-touch-icon.png'], ...articles.map((a) => [card(a), 1200, 630, `public/og/${a.slug}.png`])]) {
+for (const [html, w, h, out] of [[og, 1200, 630, 'public/og.png'], [icon, 180, 180, 'public/apple-touch-icon.png'], [fav, 64, 64, 'public/favicon.png'], ...articles.map((a) => [card(a), 1200, 630, `public/og/${a.slug}.png`])]) {
   const p = await b.newPage({ viewport: { width: w, height: h } });
   const file = `qa/tmp/${out.replace(/[\\/]/g, '_')}.html`; writeFileSync(file, html);
   await p.goto(pathToFileURL(file).href); await p.evaluate(() => document.fonts.ready); await p.waitForTimeout(400);

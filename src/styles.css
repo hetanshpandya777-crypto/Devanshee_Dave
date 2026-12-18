@@ -493,7 +493,7 @@ html.intro-seen .pressrun { display: none; }
 .press3d__roller span { position: absolute; inset: -100% 0; background: repeating-linear-gradient(180deg, transparent 0 8px, rgb(255 255 255 / 0.1) 8px 10px); animation: pr-spin 0.18s linear infinite, pr-slow 2s cubic-bezier(.2,.65,.25,1) forwards; }
 .press3d__streaks { position: absolute; inset: 0; pointer-events: none; background: repeating-linear-gradient(90deg, transparent 0 22vw, rgb(255 255 255 / 0.035) 22vw 22.4vw); animation: fade 0.6s ease 1.5s reverse forwards; }
 .pressbar { position: absolute; left: 0; right: 0; bottom: 0; height: 3rem; display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding: 0 clamp(1rem, 3vw, 2.5rem); background: var(--color-paper); color: var(--color-ink); border-top: 1px solid var(--color-ink); font-family: var(--font-sans); font-size: 0.6875rem; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; }
-.pressbar__brand { font-weight: 800; }
+.pressbar__brand { font-weight: 800; display: inline-flex; align-items: center; gap: 0.6rem; }
 .pressbar__status { display: inline-flex; align-items: center; gap: 0.6rem; letter-spacing: 0.06em; text-transform: none; font-size: 0.8125rem; font-weight: 600; }
 .pressbar__status strong { font-variant-numeric: tabular-nums; min-width: 4.6ch; display: inline-block; text-align: right; }
 .pressbar__dot { width: 0.55rem; height: 0.55rem; border-radius: 50%; background: var(--color-vermilion); animation: blink 0.5s steps(2) infinite; }
@@ -663,3 +663,21 @@ main > .section:first-child, main > article.section:first-child { padding-top: 1
 @media (max-width: 480px) { .letter-card { transform: none; } .contact__email { font-size: 1.05rem; } }
 
 .papercut.is-live .papercut__layer { animation-play-state: running; }
+
+/* ───────── The Dispatch seal (logo) ───────── */
+.seal { display: block; flex: none; overflow: visible; }
+.seal__ring { fill: none; stroke: currentColor; stroke-width: 1.6; }
+.seal__ring--fine { stroke-width: 0.6; }
+.seal__rim { font-family: var(--font-sans); font-size: 7.6px; font-weight: 800; letter-spacing: 1.15px; fill: currentColor; }
+.seal__d { font-family: var(--font-black); font-size: 50px; fill: currentColor; }
+.seal__d--spot { fill: var(--color-vermilion); opacity: 0.85; }
+.seal__leaf { fill: currentColor; }
+.brand { display: inline-flex; align-items: center; gap: 0.65rem; text-decoration: none; min-height: 2.75rem; }
+.brand__word { display: none; line-height: 1; }
+.brand__word b { display: block; font-family: var(--font-black); font-weight: 400; font-size: 1.35rem; line-height: 1.1; }
+.brand__word span { font-family: var(--font-sans); font-size: 0.5625rem; font-weight: 800; letter-spacing: 0.32em; text-transform: uppercase; }
+@media (min-width: 1280px) { .brand__word { display: block; } }
+.brand .seal { transition: transform 0.6s var(--ease-page); }
+.brand:hover .seal, .brand:focus-visible .seal { transform: rotate(-12deg); }
+.brand:hover .seal__d--spot { transform: translate(1px, 1px); }
+@media (prefers-reduced-motion: reduce) { .brand:hover .seal { transform: none; } }

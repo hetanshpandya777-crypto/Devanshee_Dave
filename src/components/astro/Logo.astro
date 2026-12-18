@@ -1,0 +1,20 @@
+---
+// The Dispatch seal: a double ring with the paper's name and motto set around the rim, her initials in calligraphy
+// printed twice (ink, then a vermilion plate a touch off-register) and an ivy leaf at the foot. Original artwork.
+import { LEAF } from '../flora/Flora';
+interface Props { size?: string; class?: string; rim?: boolean; title?: string }
+const { size = '3rem', class: cls = '', rim = true, title } = Astro.props;
+const id = `seal-${Math.random().toString(36).slice(2, 8)}`;
+---
+<svg class={`seal ${cls}`} viewBox="0 0 120 120" width={size} height={size} role={title ? 'img' : undefined} aria-hidden={title ? undefined : 'true'} aria-label={title}>
+  <defs><path id={id} d="M60 60 m-44 0 a44 44 0 1 1 88 0 a44 44 0 1 1 -88 0" /></defs>
+  <circle cx="60" cy="60" r="57" class="seal__ring" />
+  <circle cx="60" cy="60" r="53.5" class="seal__ring seal__ring--fine" />
+  {rim && (
+    <text class="seal__rim"><textPath href={`#${id}`} startOffset="0">THE DEVANSHEE DAVE DISPATCH · PLAIN WORDS FOR COMPLICATED MONEY ·</textPath></text>
+  )}
+  <circle cx="60" cy="60" r={rim ? 35 : 50} class="seal__ring seal__ring--fine" />
+  <text x="59" y={rim ? 79 : 92} class="seal__d seal__d--spot" text-anchor="middle" style={rim ? undefined : "font-size:78px"}>D</text>
+  <text x="56" y={rim ? 77 : 89} class="seal__d" text-anchor="middle" style={rim ? undefined : "font-size:78px"}>D</text>
+  {rim && <g transform="translate(60 93) rotate(180) scale(0.22)"><path d={LEAF} class="seal__leaf" /></g>}
+</svg>

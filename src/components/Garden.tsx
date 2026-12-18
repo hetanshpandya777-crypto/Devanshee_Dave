@@ -214,7 +214,7 @@ export function Garden() {
           <canvas ref={canvas} aria-hidden="true" />
           <div className="p-4 sm:p-8 lg:p-12">
             <div className="garden__panel">
-              <h2 id="garden-title" className="sec-title garden__title">The <em>garden</em></h2>
+              <h1 id="garden-title" className="sec-title garden__title">The <em>garden</em></h1>
               <p className="mt-5 text-[1.1rem] italic">{offBeat.intro} Click or tap anywhere to plant a sprig.</p>
               <ul className="mt-6 border-t border-ink">
                 {offBeat.pieces.map((p) => (

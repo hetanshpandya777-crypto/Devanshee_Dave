@@ -306,18 +306,43 @@ img { max-width: 100%; display: block; }
 
 /* ───────── The Method ───────── */
 .method { position: relative; }
-.method__stem { position: absolute; left: 0; right: 0; top: 0; width: 100%; height: 24px; display: none; }
 .method__list { display: grid; gap: 2.5rem; padding-left: 2.25rem; border-left: 1px solid var(--color-ink); }
 .method__step { position: relative; }
-.method__leaf { position: absolute; left: -2.95rem; top: -0.1rem; width: 1.4rem; height: 1.75rem; transform: rotate(-90deg); transform-origin: 50% 0; }
+/* The method as a growing plant: seed, shoots, roots, branches, full leaf. Stems draw, leaves unfurl, then sway. */
+.plant { display: block; width: 100%; max-width: 12rem; height: auto; overflow: visible; margin-bottom: 0.4rem; }
+.plant__soil { fill: none; stroke: var(--color-ink); stroke-width: 1.4; stroke-linecap: round; }
+.plant__soil--fine { stroke-width: 1; opacity: 0.45; }
+.plant__stem { fill: none; stroke: var(--color-ink); stroke-linecap: round; stroke-dasharray: 1; stroke-dashoffset: 1; transition: stroke-dashoffset 0.9s cubic-bezier(.45,0,.25,1) calc(var(--g, 0s) + var(--d, 0s) + 0.3s); }
+.plant__seed { fill: var(--color-paper-2); stroke: var(--color-ink); stroke-width: 1.3; translate: 0 -40px; opacity: 0; transition: translate 0.7s cubic-bezier(.5,0,.6,1.3) calc(var(--g, 0s) + 0.1s), opacity 0.3s ease calc(var(--g, 0s) + 0.1s); }
+.plant__shell { fill: none; stroke: var(--color-ink); stroke-width: 1.2; stroke-linecap: round; opacity: 0; transition: opacity 0.5s ease calc(var(--g, 0s) + 0.3s); }
+.plant__leaf, .plant__bloom { transform-box: fill-box; transform-origin: 50% 100%; scale: 0; transition: scale 0.7s cubic-bezier(.3,1.45,.5,1) calc(var(--g, 0s) + var(--d, 0s) + 0.3s); }
+.plant__bloom { transform-origin: 50% 50%; }
+.plant .leaf { fill: var(--color-paper); stroke: var(--color-ink); stroke-width: 2.6; }
+.plant .vein { fill: none; stroke: var(--color-ink); stroke-width: 1.6; opacity: 0.55; }
+.plant__leaf--sage .leaf { fill: #c9cdb8; }
+.plant__bloom ellipse { fill: color-mix(in srgb, var(--accent) 30%, var(--color-paper)); stroke: var(--accent); stroke-width: 1; }
+.plant__bloom circle { fill: var(--accent); }
+.method__step.is-in .plant__stem { stroke-dashoffset: 0; }
+.method__step.is-in .plant__seed { translate: 0 0; opacity: 1; }
+.method__step.is-in .plant__shell { opacity: 1; }
+.method__step.is-in :is(.plant__leaf, .plant__bloom) { scale: 1; }
+.plant__sway { transform-box: fill-box; transform-origin: 50% 100%; }
+.method__step.is-in .plant__sway { animation: plant-sway 5s ease-in-out calc(var(--g, 0s) + 2.2s) infinite alternate; }
+@keyframes plant-sway { from { rotate: -1.6deg; } to { rotate: 1.6deg; } }
+.method__step:hover .plant__sway { animation-duration: 1.6s; }
+.method__stage { color: var(--color-grey); margin-bottom: 0.5rem; }
+/* Stacked on narrow screens: each plant grows as it scrolls into view, without waiting its turn in the row. */
+@media (max-width: 1023px) { .method__step { --g: 0s !important; } }
+@media (prefers-reduced-motion: reduce) {
+  .plant__stem, .plant__seed, .plant__shell, .plant__leaf, .plant__bloom { transition: none; stroke-dashoffset: 0; translate: none; opacity: 1; scale: 1; }
+  .method__step .plant__sway { animation: none !important; }
+}
 .method__name { font-family: var(--font-news); font-weight: 680; letter-spacing: -0.04em; font-size: clamp(1.75rem, 1.35rem + 1.3vw, 2.4rem); line-height: 1.05; }
 .method__name::after { content: ""; display: block; width: 2.5rem; height: 4px; background: var(--accent); margin-top: 0.6rem; }
 @media (min-width: 1024px) {
-  .method__stem { display: block; }
-  .method__list { grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 0; padding: 3.75rem 0 0; border-left: 0; }
+  .method__list { grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 0; padding: 0; border-left: 0; }
   .method__step { padding-inline: 1.25rem; } .method__step:first-child { padding-left: 0; }
   .method__step + .method__step { border-left: 1px solid var(--color-hair); }
-  .method__leaf { left: 1.25rem; top: -3.2rem; width: 1.5rem; height: 1.9rem; transform: none; } .method__step:first-child .method__leaf { left: 0; }
 }
 /* Reveal by movement only, so the text is at full contrast at every moment. */
 .stage-item { transform: translateY(1.5rem); transition: transform 0.9s var(--ease-page); }
@@ -478,36 +503,53 @@ img { max-width: 100%; display: block; }
 ::view-transition-old(main), ::view-transition-new(main) { transform-origin: 0 50%; }
 
 /* ───────── Off the press (intro on every full load) ─────────
-   The page itself is the paper. .sheet (header + main + footer) is tilted back like a web of newsprint coming out
-   between two rollers; <main> runs through it and slows; then the sheet tips up flat and is simply the website.
-   Every keyframe ends on the identity transform, so removing the intro styles afterwards changes nothing on screen. */
+   One continuous run. Sheets come out of the press lying flat on the delivery bed (seen from above) and travel
+   towards the reader in a stream, one after another, each a different section of the paper. The last sheet off the
+   press is the real page (.sheet: header + main + footer). It slows to a stop on the bed, then stands up to face the
+   reader (seen from the front) and simply is the website. Every sheet uses the same size, angle and perspective, so
+   the stream reads as one flow; the final keyframe is the identity transform, so ending the intro changes nothing. */
+:root { --nip: 17vh; --web: 0.72; --bed: 62deg; --cam: 1800px; }
+@media (max-width: 767px) { :root { --nip: 14vh; --web: 0.82; } }
 html:not(.intro-seen) .sheet { position: relative; z-index: 1; height: 100vh; overflow: hidden; background: inherit; transform-origin: 50% 0; will-change: transform;
-  box-shadow: 0 0 0 1px rgb(0 0 0 / 0.25), 0 40px 80px rgb(0 0 0 / 0.6);
-  animation: sheet-show 1ms step-end 1.3s both, sheet-land 2.3s linear 1.3s both; }
-html:not(.intro-seen) .sheet > main { will-change: transform; animation: sheet-run 2.1s cubic-bezier(.22,.62,.28,1) 1.3s both; }
-/* Speed: a pale smear while the web races, and the far end of the sheet falls into the dark of the press room. */
-html:not(.intro-seen) .sheet::before, html:not(.intro-seen) .sheet::after { content: ""; position: absolute; inset: 0; z-index: 60; pointer-events: none; }
-html:not(.intro-seen) .sheet::before { background: repeating-linear-gradient(90deg, rgb(242 239 233 / 0.55) 0 1px, rgb(242 239 233 / 0.25) 1px 5px, rgb(242 239 233 / 0.45) 5px 6px); animation: fade-out 0.7s ease 1.8s both; }
-html:not(.intro-seen) .sheet::after { background: linear-gradient(180deg, #0b0b0b 0%, rgb(11 11 11 / 0.5) 14%, transparent 38%); animation: fade-out 0.8s ease 2.4s both; }
-@keyframes sheet-land {
-  0%   { transform: perspective(1400px) translateY(var(--nip, 17vh)) rotateX(70deg) scale(var(--web, 0.72)); }
-  45%  { transform: perspective(1400px) translateY(var(--nip, 17vh)) rotateX(70deg) scale(var(--web, 0.72)); animation-timing-function: cubic-bezier(.55,0,.2,1); }
-  100% { transform: perspective(1400px) translateY(0) rotateX(0deg) scale(1); }
-}
-@keyframes sheet-run { from { transform: translateY(-46%); } to { transform: translateY(0); } }
-@media (max-width: 767px) { html:not(.intro-seen) .sheet { --web: 0.82; --nip: 14vh; } }
+  box-shadow: 0 0 0 1px rgb(0 0 0 / 0.25), 0 40px 80px rgb(0 0 0 / 0.55);
+  animation: sheet-show 1ms step-end 1.62s both, sheet-off 1.8s linear 1.62s both; }
+/* Shade where the sheet leaves the rollers; it lifts as the sheet stands up. */
+html:not(.intro-seen) .sheet::after { content: ""; position: absolute; inset: 0; z-index: 60; pointer-events: none; background: linear-gradient(180deg, rgb(11 11 11 / 0.75) 0%, rgb(11 11 11 / 0.25) 12%, transparent 30%); animation: fade-out 0.6s ease 2.35s both; }
 @keyframes sheet-show { from { visibility: hidden; } to { visibility: visible; } }
+@keyframes sheet-off {
+  0%   { transform: perspective(var(--cam)) translateY(var(--nip)) rotateX(var(--bed)) translateY(calc(-100% * var(--web))) scale(var(--web)); animation-timing-function: cubic-bezier(.25,.75,.4,1); }
+  36%  { transform: perspective(var(--cam)) translateY(var(--nip)) rotateX(var(--bed)) translateY(0%) scale(var(--web)); }
+  44%  { transform: perspective(var(--cam)) translateY(var(--nip)) rotateX(var(--bed)) translateY(0%) scale(var(--web)); animation-timing-function: cubic-bezier(.5,0,.2,1); }
+  100% { transform: perspective(var(--cam)) translateY(0) rotateX(0deg) translateY(0%) scale(1); }
+}
 
-.pressroom { position: fixed; inset: 0; z-index: 0; background: radial-gradient(120% 70% at 50% 15%, #2a2a2a 0%, #0b0b0b 60%); animation: fade-out 0.7s ease 2.8s both; }
+.pressroom { position: fixed; inset: 0; z-index: 0; background: radial-gradient(120% 70% at 50% 15%, #2a2a2a 0%, #0b0b0b 60%); animation: fade-out 0.8s ease 2.6s both; }
 .pressrun { position: fixed; inset: 0; z-index: 80; color: var(--color-paper); pointer-events: auto; }
+/* The run: full-size pages on the same bed as the real one, sliding out flat and away past the bottom of the screen. */
+.press-feed { position: absolute; inset: 0; overflow: hidden; }
+.press-page { position: absolute; left: 0; top: 0; width: 100vw; height: 100vh; transform-origin: 50% 0; visibility: hidden; display: flex; flex-direction: column; gap: 1.4vh;
+  padding: 5vh clamp(1rem, 5vw, 5rem); background: var(--color-paper); color: var(--color-ink); border-top: 1.2vh solid var(--sa); box-shadow: 0 0 0 1px rgb(0 0 0 / 0.25), 0 30px 60px rgb(0 0 0 / 0.5);
+  animation: press-page 0.8s linear calc(var(--i) * 0.27s) both; }
+.press-page__flag { font-family: var(--font-black); font-size: clamp(2.4rem, 1rem + 7vw, 7.5rem); line-height: 1.15; text-align: center; }
+.press-page__meta { display: flex; justify-content: space-between; border-block: 3px double var(--color-ink); padding-block: 0.4rem; font-family: var(--font-sans); font-size: clamp(0.6rem, 0.4rem + 0.6vw, 0.9rem); font-weight: 600; letter-spacing: 0.16em; text-transform: uppercase; }
+.press-page__label { margin-top: 2vh; font-family: var(--font-sans); font-weight: 680; letter-spacing: -0.045em; line-height: 0.95; font-size: clamp(3rem, 1rem + 9vw, 10rem); color: var(--sa); }
+.press-page__teaser { font-family: var(--font-accent); font-style: italic; font-size: clamp(1.1rem, 0.6rem + 2vw, 2.6rem); line-height: 1.25; max-width: 40ch; }
+.press-page__cols { flex: 1; display: grid; grid-template-columns: repeat(3, 1fr); gap: 3%; margin-top: 2vh; }
+.press-page__cols span { background: repeating-linear-gradient(180deg, rgb(22 22 22 / 0.4) 0 3px, transparent 3px 14px); }
+.press-page__cols span:first-child { background: linear-gradient(var(--sa), var(--sa)) 0 0 / 100% 40% no-repeat, repeating-linear-gradient(180deg, rgb(22 22 22 / 0.4) 0 3px, transparent 3px 14px) 0 100% / 100% 55% no-repeat; }
+@keyframes press-page {
+  0%   { visibility: visible; transform: perspective(var(--cam)) translateY(var(--nip)) rotateX(var(--bed)) translateY(calc(-100% * var(--web))) scale(var(--web)); }
+  100% { visibility: visible; transform: perspective(var(--cam)) translateY(var(--nip)) rotateX(var(--bed)) translateY(calc(145% * var(--web))) scale(var(--web)); }
+}
+/* The press itself: a dark body above the nip hides paper that has not come out yet; it lifts away with the rollers. */
+.press-body { position: absolute; left: 0; right: 0; top: 0; height: var(--nip); z-index: 2; background: linear-gradient(180deg, #0b0b0b, #1d1d1d 85%, #2a2a2a); animation: nip-away 0.9s cubic-bezier(.55,0,.2,1) 2.4s both; }
+.press-nip { position: absolute; left: 50%; top: var(--nip); z-index: 3; width: min(96vw, 76rem); translate: -50% -60%; animation: nip-away 0.9s cubic-bezier(.55,0,.2,1) 2.4s both; }
+@keyframes nip-away { to { transform: translateY(-40vh); opacity: 0; } }
 html.intro-seen :is(.pressrun, .pressroom) { display: none; }
-/* The nip: two rollers; the paper comes out between them, towards the reader. They lift away as the sheet lands. */
-.press-nip { position: absolute; left: 50%; top: var(--nip, 17vh); width: min(92vw, 70rem); translate: -50% -60%; animation: nip-away 0.9s cubic-bezier(.62,0,.22,1) 2.35s both; z-index: 2; }
-@media (max-width: 767px) { .press-nip { --nip: 14vh; } }
 .press-roll { display: block; position: relative; height: 2.6rem; border-radius: 1.3rem; overflow: hidden; background: linear-gradient(180deg, #050505, #4a4a4a 38%, #1b1b1b 62%, #000); box-shadow: 0 14px 30px -10px rgb(0 0 0 / 0.9); }
 .press-roll--back { width: 94%; margin: 0 auto -0.9rem; opacity: 0.7; }
-.press-roll span { position: absolute; inset: -100% 0; background: repeating-linear-gradient(180deg, transparent 0 8px, rgb(255 255 255 / 0.11) 8px 10px); animation: pr-spin 0.16s linear infinite, pr-slow 2s cubic-bezier(.22,.62,.28,1) both; }
-.pressbar { position: absolute; left: 0; right: 0; bottom: 0; height: 3rem; animation: fade-out 0.35s ease 3.2s both; display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding: 0 clamp(1rem, 3vw, 2.5rem); background: var(--color-paper); color: var(--color-ink); border-top: 1px solid var(--color-ink); font-family: var(--font-sans); font-size: 0.6875rem; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; }
+.press-roll span { position: absolute; inset: -100% 0; background: repeating-linear-gradient(180deg, transparent 0 8px, rgb(255 255 255 / 0.11) 8px 10px); animation: pr-spin 0.16s linear infinite, pr-slow 2.4s cubic-bezier(.5,0,.6,1) both; }
+.pressbar { position: absolute; left: 0; right: 0; bottom: 0; height: 3rem; animation: fade-out 0.35s ease 2.95s both; display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding: 0 clamp(1rem, 3vw, 2.5rem); background: var(--color-paper); color: var(--color-ink); border-top: 1px solid var(--color-ink); font-family: var(--font-sans); font-size: 0.6875rem; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; }
 .pressbar__brand { font-weight: 680; display: inline-flex; align-items: center; gap: 0.6rem; }
 .pressbar__status { display: inline-flex; align-items: center; gap: 0.6rem; letter-spacing: 0.06em; text-transform: none; font-size: 0.8125rem; font-weight: 560; }
 .pressbar__status strong { font-variant-numeric: tabular-nums; min-width: 4.6ch; display: inline-block; text-align: right; }
@@ -518,30 +560,11 @@ html.intro-seen :is(.pressrun, .pressroom) { display: none; }
 @keyframes pr-slow { to { animation-play-state: paused; opacity: 0.4; } }
 @keyframes blink { to { opacity: 0.2; } }
 @keyframes fade-out { to { opacity: 0; } }
-/* The run of pages: each comes out flat on the bed (horizontal), stands up to face you (vertical), then is thrown aside. */
-.press-feed { position: absolute; left: 0; right: 0; top: var(--nip, 17vh); bottom: 0; overflow: hidden; perspective: 1400px; perspective-origin: 50% 0; z-index: 1; }
-@media (max-width: 767px) { .press-feed { --nip: 14vh; } }
-.press-page { position: absolute; top: 0; left: 50%; width: min(70vw, 42rem); aspect-ratio: 10 / 13; margin-left: calc(min(70vw, 42rem) / -2); transform-origin: 50% 0; padding: clamp(0.8rem, 2.4vw, 1.6rem); background: var(--color-paper); color: var(--color-ink); border-top: clamp(0.4rem, 1vw, 0.7rem) solid var(--sa); box-shadow: 0 30px 60px -20px rgb(0 0 0 / 0.8); overflow: hidden; visibility: hidden;
-  animation: press-page 0.95s linear calc(var(--i) * 0.2s) both; }
-.press-page__flag { font-family: var(--font-black); font-size: clamp(1.3rem, 0.6rem + 3vw, 3rem); line-height: 1.2; text-align: center; }
-.press-page__meta { display: flex; justify-content: space-between; border-block: 3px double var(--color-ink); padding-block: 0.2rem; margin-top: 0.3rem; font-family: var(--font-sans); font-size: clamp(0.45rem, 0.3rem + 0.5vw, 0.68rem); font-weight: 600; letter-spacing: 0.16em; text-transform: uppercase; }
-.press-page__label { margin-top: 0.8em; font-family: var(--font-sans); font-weight: 680; letter-spacing: -0.04em; line-height: 0.95; font-size: clamp(1.8rem, 0.8rem + 5vw, 4.6rem); color: var(--sa); }
-.press-page__teaser { margin-top: 0.4em; font-family: var(--font-accent); font-style: italic; font-size: clamp(0.8rem, 0.5rem + 1.2vw, 1.5rem); line-height: 1.25; }
-.press-page__cols { display: grid; grid-template-columns: repeat(3, 1fr); gap: 4%; margin-top: 6%; height: 40%; }
-.press-page__cols span { background: repeating-linear-gradient(180deg, rgb(22 22 22 / 0.45) 0 2px, transparent 2px 9px); }
-.press-page__cols span:first-child { background: linear-gradient(var(--sa), var(--sa)) 0 0 / 100% 38% no-repeat, repeating-linear-gradient(180deg, rgb(22 22 22 / 0.45) 0 2px, transparent 2px 9px) 0 100% / 100% 58% no-repeat; opacity: 0.9; }
-@keyframes press-page {
-  0%   { visibility: visible; transform: translate(0, 0) rotate(0deg) rotateX(74deg) translateY(-100%) scale(0.76); animation-timing-function: cubic-bezier(.2,.7,.3,1); }
-  38%  { transform: translate(0, 0) rotate(0deg) rotateX(74deg) translateY(0%) scale(0.76); animation-timing-function: cubic-bezier(.5,0,.3,1); }
-  70%  { transform: translate(0, 1vh) rotate(0deg) rotateX(0deg) translateY(0%) scale(0.76); animation-timing-function: cubic-bezier(.5,0,.75,.4); }
-  100% { visibility: visible; transform: translate(var(--dx), 24vh) rotate(var(--rz)) rotateX(0deg) translateY(0%) scale(0.7); }
-}
-@keyframes nip-away { to { transform: translateY(-40vh); opacity: 0; } }
 html:not(.intro-seen) .vine-progress { opacity: 0; }
 /* Until the fonts are in, the press idles: the room and spinning rollers show, the paper waits unseen. */
 html:not(.intro-seen):not(.press-go) .sheet { visibility: hidden; }
-html:not(.intro-seen):not(.press-go) :is(.sheet, .sheet > main, .pressroom, .press-nip, .pressbar, .press-page),
-html:not(.intro-seen):not(.press-go) .sheet::before, html:not(.intro-seen):not(.press-go) .sheet::after { animation-play-state: paused; }
+html:not(.intro-seen):not(.press-go) :is(.sheet, .pressroom, .press-nip, .press-body, .pressbar, .press-page),
+html:not(.intro-seen):not(.press-go) .sheet::after { animation-play-state: paused; }
 
 /* ───────── Front page: broadsheet story grid ───────── */
 .stories { display: grid; grid-template-columns: 1fr; gap: 2rem 0; padding-block: 2rem; border-bottom: 1px solid var(--color-ink); }
@@ -718,7 +741,10 @@ html:not(.intro-seen):not(.press-go) .sheet::before, html:not(.intro-seen):not(.
 .letters .sec-head { border-color: var(--color-paper); }
 .letters .wanted { color: var(--color-paper); }
 .letters .wanted em { color: #e9a08f; }
-.letter-card { position: relative; max-width: 40rem; margin: 2.5rem auto 0; background: var(--color-paper); color: var(--color-ink); padding: clamp(1.5rem, 4vw, 2.5rem); box-shadow: 0 30px 60px -30px rgb(0 0 0 / 0.7); transform: rotate(-1deg) rotateX(calc(var(--py, 0) * -6deg)) rotateY(calc(var(--px, 0) * 8deg)); transition: transform 0.7s var(--ease-page); }
+.letter-card { position: relative; max-width: 40rem; margin: 2.5rem auto 0; background: var(--color-paper); color: var(--color-ink); padding: clamp(1.5rem, 4vw, 2.5rem); box-shadow: 0 30px 60px -30px rgb(0 0 0 / 0.7); }
+/* The card itself stays square to the page so its text and buttons render pixel-sharp; the hand-placed angle comes
+   from a second sheet tucked behind it, which turns a little with the pointer instead. */
+.letter-card::before { content: ""; position: absolute; inset: 0.4rem -0.4rem -0.6rem 0.5rem; z-index: -1; background: var(--color-paper-2); box-shadow: 0 20px 40px -24px rgb(0 0 0 / 0.6); transform: rotate(calc(2.2deg + var(--px, 0) * 1.5deg)); transition: transform 0.7s var(--ease-page); }
 .letter-card :focus-visible { outline-color: var(--color-ink); }
 .plane { position: absolute; right: -1rem; top: -2.5rem; width: 5.5rem; height: auto; fill: var(--color-paper); stroke: var(--color-ink); stroke-width: 1.4; stroke-linejoin: round; filter: drop-shadow(0 8px 8px rgb(0 0 0 / 0.35)); transition: transform 0.4s var(--ease-page); }
 .letter-card:hover .plane { transform: translate(-4px, -4px) rotate(-6deg); }
@@ -730,11 +756,17 @@ html:not(.intro-seen):not(.press-go) .sheet::before, html:not(.intro-seen):not(.
 .backpage { padding-block: 3.5rem 2rem; }
 /* Breathing room between the last section of a page and the back page, so they never look joined. */
 .sheet > footer.backpage { margin-top: clamp(4rem, 8vw, 7.5rem); }
+/* Contact icons on the back page: line drawings in round buttons. */
+.footer-icons { display: flex; gap: 0.6rem; margin-top: 1.25rem; }
+@media (min-width: 768px) { .footer-icons { justify-content: flex-end; } }
+.footer-icon { display: grid; place-items: center; width: 2.9rem; height: 2.9rem; border: 1px solid color-mix(in srgb, var(--color-paper) 55%, transparent); border-radius: 50%; color: var(--color-paper); transition: background-color 0.25s, color 0.25s, border-color 0.25s; }
+.footer-icon svg { width: 1.3rem; height: 1.3rem; fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
+.footer-icon:hover, .footer-icon:focus-visible { background: var(--color-paper); color: var(--color-ink); border-color: var(--color-paper); }
 /* The back-page name is set exactly like the front-page nameplate. */
 .backpage__name { font-size: clamp(2.8rem, 1rem + 8vw, 7rem); white-space: normal; }
 @media (min-width: 900px) { .backpage__name { font-size: clamp(3rem, -0.6rem + 6.4vw, 7rem); } }
 .colophon { display: flex; align-items: flex-start; gap: 1.25rem; margin-top: 2.5rem; padding-top: 1.25rem; border-top: 1px solid color-mix(in srgb, var(--color-paper) 30%, transparent); font-size: 0.8125rem; opacity: 0.85; }
-.colophon p { flex: 1; }
+.colophon p { flex: 1; text-align: center; }
 .reg { flex: none; width: 1.5rem; height: 1.5rem; border-radius: 50%; border: 1px solid currentColor; position: relative; opacity: 0.7; }
 .reg::before, .reg::after { content: ""; position: absolute; background: currentColor; }
 .reg::before { left: 50%; top: -0.35rem; bottom: -0.35rem; width: 1px; } .reg::after { top: 50%; left: -0.35rem; right: -0.35rem; height: 1px; }
@@ -747,7 +779,7 @@ details.faq[open] .faq__sign { transform: rotate(45deg); }
   .fan__clip { transition: none; }
   .plane.is-flying { animation: none; }
   .reveal { transform: none; }
-  .letter-card { transform: rotate(-1deg); }
+  .letter-card::before { transform: rotate(2.2deg); }
 }
 /* Letters: the card is paper, so its buttons are ink even inside the dark page. */
 .letter-card .btn-solid { background: var(--color-ink); color: var(--color-paper); border-color: var(--color-ink); }
@@ -770,8 +802,8 @@ main > .section:first-child, main > article.section:first-child { padding-top: 1
 .ad--formats { grid-column: 1 / -1; }
 .ad--formats .ad__list { columns: 4; } @media (max-width: 640px) { .ad--formats .ad__list { columns: 2; } }
 /* Letters on phones: no sideways scroll, a tidy email */
-.letters { overflow-x: clip; }
-@media (max-width: 480px) { .letter-card { transform: none; } .contact__email { font-size: 1.05rem; } }
+.letters { overflow-x: clip; isolation: isolate; }
+@media (max-width: 480px) { .contact__email { font-size: 1.05rem; } }
 
 .papercut.is-live .papercut__layer { animation-play-state: running; }
 

@@ -473,11 +473,15 @@ img { max-width: 100%; display: block; }
 ::view-transition-old(main), ::view-transition-new(main) { transform-origin: 0 50%; }
 
 /* ───────── The press run (intro on every full load) ───────── */
-.pressrun { position: fixed; inset: 0; z-index: 80; background: #0b0b0b; color: var(--color-paper); overflow: hidden; animation: pr-out 0.6s var(--ease-page) 2.15s forwards; }
+.pressrun { position: fixed; inset: 0; z-index: 80; color: var(--color-paper); overflow: hidden; pointer-events: auto; animation: pr-out 0.6s ease 2.35s forwards; }
+/* The dark press room is its own layer, so it can fade while the paper keeps moving. */
+.pressrun::before { content: ""; position: absolute; inset: 0; background: #0b0b0b; animation: room-out 0.8s ease 1.85s forwards; }
+.pressrun.is-leaving { animation: pr-out 0.35s ease forwards; }
 html.intro-seen .pressrun { display: none; }
 .press3d { position: absolute; inset: 0 0 3rem; perspective: 900px; perspective-origin: 50% 30%; display: grid; place-items: center; }
-.press3d__web { position: relative; width: min(62vw, 40rem); height: 150vh; transform: rotateX(48deg) translateZ(-60px); transform-origin: 50% 40%; overflow: hidden;
+.press3d__web { position: relative; width: min(62vw, 40rem); height: 150vh; transform: rotateX(48deg) translateZ(-60px); transform-origin: 50% 40%; overflow: hidden; animation: web-flatten 1s cubic-bezier(.65,0,.25,1) 1.55s forwards;
   -webkit-mask-image: linear-gradient(180deg, transparent 0%, #000 22%, #000 78%, transparent 100%); mask-image: linear-gradient(180deg, transparent 0%, #000 22%, #000 78%, transparent 100%); }
+.press3d__streaks { animation: fade 0.5s ease 1.4s reverse forwards !important; }
 .press3d__track { position: absolute; left: 0; right: 0; top: 0; display: flex; flex-direction: column; transform: translateY(0); animation: web-run 2s cubic-bezier(.2,.65,.25,1) forwards; }
 .press3d__sheet { flex: none; height: 60vh; background: var(--color-paper); color: var(--color-ink); padding: 3.2vh 2.4rem; border-bottom: 2px dashed rgb(0 0 0 / 0.25); text-align: center; overflow: hidden; }
 .ps-kicker { font-family: var(--font-sans); font-size: 0.6rem; font-weight: 800; letter-spacing: 0.4em; text-transform: uppercase; }
@@ -489,10 +493,10 @@ html.intro-seen .pressrun { display: none; }
 .ps-cols span { height: 8.5rem; background: repeating-linear-gradient(180deg, rgb(0 0 0 / 0.55) 0 3px, transparent 3px 9px); opacity: 0.55; }
 .press3d__roller { position: absolute; left: 50%; width: min(78vw, 50rem); height: 3.4rem; margin-left: calc(min(78vw, 50rem) / -2); border-radius: 1.7rem; overflow: hidden; z-index: 2;
   background: linear-gradient(180deg, #000, #444 40%, #151515 60%, #000); box-shadow: 0 18px 40px -12px rgb(0 0 0 / 0.9); }
-.press3d__roller--top { top: 14%; } .press3d__roller--bottom { bottom: 12%; }
+.press3d__roller--top { top: 14%; animation: roller-up 0.9s cubic-bezier(.65,0,.35,1) 1.45s forwards; } .press3d__roller--bottom { bottom: 12%; animation: roller-down 0.9s cubic-bezier(.65,0,.35,1) 1.45s forwards; }
 .press3d__roller span { position: absolute; inset: -100% 0; background: repeating-linear-gradient(180deg, transparent 0 8px, rgb(255 255 255 / 0.1) 8px 10px); animation: pr-spin 0.18s linear infinite, pr-slow 2s cubic-bezier(.2,.65,.25,1) forwards; }
 .press3d__streaks { position: absolute; inset: 0; pointer-events: none; background: repeating-linear-gradient(90deg, transparent 0 22vw, rgb(255 255 255 / 0.035) 22vw 22.4vw); animation: fade 0.6s ease 1.5s reverse forwards; }
-.pressbar { position: absolute; left: 0; right: 0; bottom: 0; height: 3rem; display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding: 0 clamp(1rem, 3vw, 2.5rem); background: var(--color-paper); color: var(--color-ink); border-top: 1px solid var(--color-ink); font-family: var(--font-sans); font-size: 0.6875rem; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; }
+.pressbar { position: absolute; left: 0; right: 0; bottom: 0; height: 3rem; animation: bar-away 0.6s cubic-bezier(.65,0,.35,1) 2.15s forwards; display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding: 0 clamp(1rem, 3vw, 2.5rem); background: var(--color-paper); color: var(--color-ink); border-top: 1px solid var(--color-ink); font-family: var(--font-sans); font-size: 0.6875rem; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; }
 .pressbar__brand { font-weight: 800; display: inline-flex; align-items: center; gap: 0.6rem; }
 .pressbar__status { display: inline-flex; align-items: center; gap: 0.6rem; letter-spacing: 0.06em; text-transform: none; font-size: 0.8125rem; font-weight: 600; }
 .pressbar__status strong { font-variant-numeric: tabular-nums; min-width: 4.6ch; display: inline-block; text-align: right; }
@@ -504,6 +508,14 @@ html.intro-seen .pressrun { display: none; }
 @keyframes pr-slow { to { animation-play-state: paused; opacity: 0.4; } }
 @keyframes blink { to { opacity: 0.2; } }
 @keyframes pr-out { 0% { opacity: 1; } 100% { opacity: 0; visibility: hidden; } }
+@keyframes room-out { to { opacity: 0; } }
+@keyframes web-flatten { to { transform: rotateX(0deg) translateZ(0) scale(2.6); } }
+@keyframes roller-up { to { transform: translateY(-45vh); opacity: 0; } }
+@keyframes roller-down { to { transform: translateY(45vh); opacity: 0; } }
+@keyframes bar-away { to { transform: translateY(100%); } }
+/* The page underneath settles into place as the paper lands (transform only, so content is never hidden). */
+html:not(.intro-seen) body > main, html:not(.intro-seen) .front .nameplate { animation: page-settle 1.1s cubic-bezier(.22,1,.36,1) 1.9s backwards; }
+@keyframes page-settle { from { transform: scale(1.015); } }
 
 /* ───────── Front page: broadsheet story grid ───────── */
 .stories { display: grid; grid-template-columns: 1fr; gap: 2rem 0; padding-block: 2rem; border-bottom: 1px solid var(--color-ink); }
@@ -681,3 +693,5 @@ main > .section:first-child, main > article.section:first-child { padding-top: 1
 .brand:hover .seal, .brand:focus-visible .seal { transform: rotate(-12deg); }
 .brand:hover .seal__d--spot { transform: translate(1px, 1px); }
 @media (prefers-reduced-motion: reduce) { .brand:hover .seal { transform: none; } }
+/* As the paper lands, its printed lines dissolve into blank newsprint, so only plain paper hands over to the real page. */
+.press3d__web::after { content: ""; position: absolute; inset: 0; background: var(--color-paper); opacity: 0; animation: fade 0.5s ease 1.9s forwards; pointer-events: none; }

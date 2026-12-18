@@ -28,6 +28,43 @@ const norm = (t: string) => t.replace(/[\u2018\u2019]/g, "'");
 const showQuote = !!d.quote && !(d.excerpt ?? []).some((p) => norm(p).includes(norm(d.quote!)));
 // Stage directions in scripts are set small: [like this].
 const parts = (p: string) => p.split(/(\[[^\]]+\])/);
+
+// Full text: only for her own writing (portfolio samples and her Medium essays).
+// Blocks: "## heading", "- list item", "> highlighted paragraph", otherwise a paragraph.
+type Block = { t: 'h' | 'cue' | 'scene' | 'p' | 'q' | 'src'; text: string; lead?: string; href?: string } | { t: 'ul'; items: string[] };
+const blocks: Block[] = [];
+const isScript = /script|thread|carousel/i.test(d.format);
+for (const raw of d.body ?? []) {
+  if (raw.startsWith('- ')) {
+    const last = blocks[blocks.length - 1];
+    if (last && last.t === 'ul') last.items.push(raw.slice(2)); else blocks.push({ t: 'ul', items: [raw.slice(2)] });
+    continue;
+  }
+  const h = raw.startsWith('## ') ? raw.slice(3).trim() : null;
+  const line = h ?? raw;
+  // Sources and bare links: set small, as a working link.
+  const src = line.match(/^(?:(Sources?):\s*)?(https?:\/\/\S+)$/);
+  // Short cue lines in scripts and carousels ("Hook:", "Slide 3:", "Body-") are set as labels.
+  const cue = line.match(/^([A-Za-z]{2,12}(?: \d{1,2})?)\s*[:\-]$/);
+  const numbered = line.match(/^(\d+\.)\s+(.*)$/);
+  if (src) blocks.push({ t: 'src', text: src[2], href: src[2], lead: src[1] });
+  else if (cue) blocks.push({ t: 'cue', text: cue[1] });
+  else if (h && isScript && /^\d+$/.test(h)) blocks.push({ t: 'cue', text: `Scene ${h}` });
+  else if (numbered) blocks.push({ t: 'p', lead: numbered[1], text: numbered[2] });
+  else if (h) blocks.push({ t: isScript ? 'scene' : 'h', text: h });
+  else if (raw.startsWith('> ')) blocks.push({ t: 'q', text: raw.slice(2) });
+  else {
+    // "1/13" thread counters and "Name:" speaker labels become a small lead-in.
+    const m = raw.match(/^(\d+\/\d+)\s+(.*)$/) ?? (isScript ? raw.match(/^([A-Z][A-Za-z]{1,15}(?: [A-Z][A-Za-z]{1,15})?):\s+(.*)$/) : null);
+    blocks.push(m ? { t: 'p', lead: m[1], text: m[2] } : { t: 'p', text: raw });
+  }
+}
+const full = blocks.length > 0;
+const words = (d.body ?? []).join(' ').split(/\s+/).length;
+const minutes = Math.max(1, Math.round(words / 230));
+const first = blocks[0];
+const dropcap = !!first && first.t === 'p' && !first.lead && first.text.length > 110;
+const extFull = d.kind === 'sample' ? 'Open the original document' : d.linkLabel;
 ---
 <Base section="work" page={i + 2} title={d.title} description={d.summary} og={`og/${w.id}.png`} jsonld={jsonld}>
   <article class="section pt-6" aria-labelledby="article-title">
@@ -40,30 +77,51 @@ const parts = (p: string) => p.split(/(\[[^\]]+\])/);
         <h1 id="article-title" class="article-title misreg" transition:name={`h-${w.id}`}>{d.title}</h1>
         <p class="article-deck">{d.summary}</p>
         <p class="byline">{byline(d)}</p>
+        {full ? (
+          <p class="readhere"><a href="#full-text" class="readhere__in">Read it here, in full <span class="arrow-down" aria-hidden="true">↓</span></a><span class="readhere__meta">{minutes} min read</span><a href={d.url} target="_blank" rel="noopener" class="readhere__out">{extFull} <span class="arrow-ne" aria-hidden="true">↗</span><span class="sr-only"> (opens in a new tab)</span></a></p>
+        ) : (
+          <p class="readhere"><span class="readhere__meta">Summary above; the full piece lives with the publisher</span><a href={d.url} target="_blank" rel="noopener" class="readhere__out">{ext} <span class="arrow-ne" aria-hidden="true">↗</span><span class="sr-only"> (opens in a new tab)</span></a></p>
+        )}
       </div>
       <div class="article-body">
         <div class="article-main">
-          {d.excerpt ? (
+          {full ? (
+            <section id="full-text" class="fulltext-wrap" aria-label="Full text">
+              <p class="kicker mb-4 text-grey">{d.kind === 'sample' ? 'The full sample, as she wrote it' : 'The full essay, as published'}</p>
+              <div class:list={['story fulltext measure', { dropcap, 'fulltext--script': isScript }]}>
+                {blocks.map((b) =>
+                  b.t === 'ul' ? <ul>{b.items.map((it) => <li>{it}</li>)}</ul>
+                  : b.t === 'h' ? <h2>{b.text}</h2>
+                  : b.t === 'cue' ? <p class="cue">{b.text}</p>
+                  : b.t === 'scene' ? <p class="scene">{b.text}</p>
+                  : b.t === 'src' ? <p class="src">{b.lead && <span class="lead-in">{b.lead}: </span>}<a href={b.href} target="_blank" rel="noopener">{b.text.replace(/^https?:\/\/(www\.)?/, '')}<span class="sr-only"> (opens in a new tab)</span></a></p>
+                  : b.t === 'q' ? <p class="hl">{b.text}</p>
+                  : <p>{b.lead && <span class="lead-in">{b.lead}</span>}{b.lead && ' '}{parts(b.text).map((x) => (x.startsWith('[') ? <span class="stage">{x}</span> : x))}</p>
+                )}
+              </div>
+              <p class="fulltext-end" aria-hidden="true">■</p>
+            </section>
+          ) : d.excerpt ? (
             <>
               <p class="kicker mb-3 text-grey">Opening lines, in her words</p>
               <div class="columns-2 story dropcap excerpt">{d.excerpt.map((p) => <p>{parts(p).map((s) => (s.startsWith('[') ? <span class="stage">{s}</span> : s))}</p>)}</div>
             </>
           ) : (
-            <div class="story dropcap excerpt measure">
-              <p>{d.summary}</p>
+            <div class="story excerpt measure source-note">
               {d.note && <p>{d.note}</p>}
-              <p>This page carries our summary only; the article itself belongs to {d.outlet}. Follow the link below to read it in full.</p>
+              <p>The full text belongs to {d.outlet}, so this page carries a summary; the button below opens the complete article where it was published.</p>
             </div>
           )}
-          <a href={d.url} target="_blank" rel="noopener" class="btn btn-solid mt-8 read-out">{ext} <span class="arrow-ne" aria-hidden="true">↗</span><span class="sr-only"> (opens in a new tab)</span></a>
+          <a href={d.url} target="_blank" rel="noopener" class="btn btn-solid mt-8 read-out">{full ? extFull : ext} <span class="arrow-ne" aria-hidden="true">↗</span><span class="sr-only"> (opens in a new tab)</span></a>
         </div>
-        <aside class="article-side">
+        <aside class:list={['article-side', { 'article-side--sticky': full }]}>
           {showQuote && <blockquote class="pullquote">{d.quote}</blockquote>}
           <dl class="factbox">
             <div><dt>Beat</dt><dd>{beat.name}</dd></div>
             <div><dt>Format</dt><dd>{d.format}</dd></div>
             <div><dt>{d.kind === 'sample' ? 'Status' : 'Publication'}</dt><dd>{d.kind === 'sample' ? 'Portfolio sample' : d.outlet}</dd></div>
             {d.date && <div><dt>Date</dt><dd>{d.date}</dd></div>}
+            {full && <div><dt>Length</dt><dd>About {words.toLocaleString('en-IN')} words, {minutes} min read</dd></div>}
             {d.note && d.excerpt && <div><dt>Note</dt><dd>{d.note}</dd></div>}
           </dl>
         </aside>

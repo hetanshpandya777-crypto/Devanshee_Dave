@@ -122,3 +122,8 @@ The jokes in the copy (the forecast, the price, the "synergy" correction, the co
   - "Guest contribution by Devanshee Dave · The Financial Express" for FE, where she is credited at the end;
   - "Written by Devanshee Dave for … (published without a byline)" for client blogs;
   - "Portfolio sample" for her sample docs.
+
+## Full text on article pages (round 5)
+- Her own writing is shown in full on its article page: the 13 portfolio samples (text from her sample docs, via `scripts/extract-samples.py`) and her two Medium essays (LIBOR, History Rhymes), stored as `body` in `src/data/work/*.json`.
+- Pieces owned by a publication or client (FiDi Times, Trade Treasury Payments, The Financial Express, GJM & Co., ZR Consultants) keep a summary plus a link; their text is not copied.
+- Every article page keeps a link to the original.

@@ -16,6 +16,7 @@ const work = defineCollection({
     summary: z.string(),
     quote: z.string().optional(),
     excerpt: z.array(z.string()).optional(),
+    body: z.array(z.string()).optional(),
     note: z.string().optional(),
     url: z.string().url(),
     linkLabel: z.string(),

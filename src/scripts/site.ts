@@ -16,14 +16,26 @@ function redirectOldHashes() {
   if (h in map && map[h]) location.replace(base + map[h]);
 }
 
-/* The intro: skip on any click or key; remove once played. */
+/* The intro: the press slows (the counter falls with it); any click or key skips it; it is removed once played. */
+let introDone = false;
 function intro() {
   const el = document.getElementById('intro');
-  if (!el || document.documentElement.classList.contains('intro-seen')) return;
-  const skip = () => document.documentElement.classList.add('intro-seen');
-  addEventListener('pointerdown', skip, { once: true });
-  addEventListener('keydown', skip, { once: true });
-  setTimeout(skip, 2600);
+  if (!el || introDone || document.documentElement.classList.contains('intro-seen')) { introDone = true; return; }
+  introDone = true;
+  const done = () => document.documentElement.classList.add('intro-seen');
+  addEventListener('pointerdown', done, { once: true });
+  addEventListener('keydown', done, { once: true });
+  setTimeout(done, 2800);
+  const n = el.querySelector('[data-press-count]');
+  if (!n) return;
+  const t0 = performance.now(), from = 12400, to = 1;
+  const tick = (t: number) => {
+    const k = Math.min(1, (t - t0) / 1900), e = 1 - Math.pow(1 - k, 3);
+    n.textContent = Math.round(from + (to - from) * e).toLocaleString('en-IN');
+    if (k < 1 && !document.documentElement.classList.contains('intro-seen')) requestAnimationFrame(tick);
+    else { const st = n.parentElement!; st.innerHTML = `<span class="pressbar__dot is-still"></span>Off the press · Edition No. ${st.dataset.edition}`; }
+  };
+  requestAnimationFrame(tick);
 }
 
 /* Live date on every dateline (the build date is the fallback). */

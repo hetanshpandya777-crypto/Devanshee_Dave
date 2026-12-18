@@ -64,11 +64,8 @@ const pageTurn = {
     <link rel="preload" href={url('fonts/pinyon-script.woff2')} as="font" type="font/woff2" crossorigin />
     {jsonld && <script type="application/ld+json" set:html={JSON.stringify(jsonld)} />}
     <script is:inline>
-      // The press-run intro plays once per session, never under reduced motion.
-      try {
-        if (sessionStorage.getItem('dd-intro') || matchMedia('(prefers-reduced-motion: reduce)').matches) document.documentElement.classList.add('intro-seen');
-        sessionStorage.setItem('dd-intro', '1');
-      } catch (e) {}
+      // The press-run intro plays on every full page load (refreshes included), never under reduced motion.
+      if (matchMedia('(prefers-reduced-motion: reduce)').matches) document.documentElement.classList.add('intro-seen');
       // View transitions replace <html>'s attributes on every page turn: keep the intro from replaying.
       document.addEventListener('astro:after-swap', () => document.documentElement.classList.add('intro-seen'));
     </script>

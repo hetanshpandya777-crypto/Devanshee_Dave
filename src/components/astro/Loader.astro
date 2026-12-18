@@ -1,26 +1,35 @@
 ---
-// "Going to press": the once-per-session intro. A roller sweeps over a fresh sheet and prints her name, the edition
-// stamp comes down, a sprig of ivy draws itself, and the sheet folds away. Transform/opacity only; ~2.2s; any click or
-// key skips it; the page underneath is already rendered (never delays content); off under reduced motion.
-import { nameplate } from '../../content/site';
+// "Press running": the intro on every full page load (not on in-site page turns). A paper web of her paper races
+// through the rollers, the press slows (the counter falls), the sheet stops on her front page and lifts away.
+// Transform/opacity only; ~2.6s; any click or key skips it; the page is already rendered underneath; off under reduced motion.
+import { hero, nameplate } from '../../content/site';
 const edition = __EDITION__;
+const sheets = Array.from({ length: 7 });
 ---
 <div class="pressrun" id="intro" aria-hidden="true" transition:persist="intro">
-  <div class="pressrun__stage">
-    <div class="pressrun__sheet">
-      <p class="pressrun__kicker">Vol. I · Going to press</p>
-      <p class="pressrun__name"><span class="pressrun__ink">{nameplate.name}</span><span class="pressrun__cover"></span></p>
-      <p class="pressrun__motto">{nameplate.motto}</p>
-      <svg class="pressrun__sprig" viewBox="0 0 220 60" fill="none">
-        <path d="M4 40 C40 10 70 58 110 32 S180 8 216 30" />
-        <path d="M40 30 q6 -16 18 -12 q-4 12 -18 12 Z M88 42 q10 12 22 4 q-10 -10 -22 -4 Z M140 20 q4 -16 18 -14 q-4 14 -18 14 Z M186 22 q12 8 22 0 q-10 -8 -22 0 Z" />
-      </svg>
-      <p class="pressrun__stamp">Edition<br /><strong>No. {edition}</strong></p>
+  <div class="press3d">
+    <div class="press3d__roller press3d__roller--top"><span></span></div>
+    <div class="press3d__web">
+      <div class="press3d__track">
+        {sheets.map((_, i) => (
+          <div class={`press3d__sheet ${i === sheets.length - 1 ? 'is-last' : ''}`}>
+            <p class="ps-kicker">The</p>
+            <p class="ps-name">{nameplate.name}</p>
+            <p class="ps-kicker">Dispatch · Edition No. {edition}</p>
+            <div class="ps-rule"></div>
+            <p class="ps-head">{hero.headline[0]}</p>
+            <p class="ps-band">{hero.headline[1]}</p>
+            <div class="ps-cols"><span></span><span></span><span></span></div>
+          </div>
+        ))}
+      </div>
     </div>
-    <div class="pressrun__roller"><span></span></div>
+    <div class="press3d__roller press3d__roller--bottom"><span></span></div>
+    <div class="press3d__streaks"></div>
   </div>
-  <p class="pressrun__status">
-    <span class="s1">Inking the rollers…</span><span class="s2">Setting type…</span><span class="s3">Going to press</span>
-    <span class="pressrun__count">Copies printed: 1 (yours) · click to skip</span>
-  </p>
+  <div class="pressbar">
+    <span class="pressbar__brand">The Dispatch</span>
+    <span class="pressbar__status" data-edition={edition}><span class="pressbar__dot"></span>Press running, <strong data-press-count>12,400</strong> copies an hour</span>
+    <span class="pressbar__skip">Click or press any key to skip</span>
+  </div>
 </div>

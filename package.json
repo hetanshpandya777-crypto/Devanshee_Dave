@@ -21,7 +21,7 @@
     "@fontsource-variable/montserrat": "^5.3.1",
     "@fontsource-variable/newsreader": "^5.3.1",
     "@fontsource/instrument-serif": "^5.3.1",
-    "@fontsource/unifrakturmaguntia": "^5.3.1",
+    "@fontsource/pinyon-script": "^5.3.1",
     "@tailwindcss/vite": "^4.3.5",
     "@types/node": "^26.6.12",
     "@types/react": "^19.3.4",

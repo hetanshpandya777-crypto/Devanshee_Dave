@@ -22,3 +22,8 @@ Tools: Playwright screenshots (`qa/shoot.mjs`, six widths: 375, 390, 768, 1024, 
 
 ## Final run
 Live numbers are recorded in the final report; local after staging: Performance 91–92, Accessibility 100, Best Practices 100, SEO 100 (TBT 150–170ms, CLS 0.011).
+
+## Round 3: multi-page edition (owner: pages, logos, Montserrat, calligraphy, normal cursor, moving ivy)
+- **Pages:** 8 pages on hash routes (#/, #/profile, #/beats, #/archive, #/method, #/record, #/garden, #/classifieds). Each has its own tab title.
+- **Errors and overflow:** 0 console errors and no horizontal overflow on any page at 375 or 1440.
+- **axe-core:** 0 violations on all 16 page and width combinations.

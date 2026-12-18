@@ -3,8 +3,7 @@ import { mkdirSync, copyFileSync } from 'node:fs';
 const out = 'public/fonts';
 mkdirSync(out, { recursive: true });
 const files = [
-  ['@fontsource/unifrakturmaguntia/files/unifrakturmaguntia-latin-400-normal.woff2', 'unifraktur-maguntia.woff2'],
-  ['@fontsource-variable/newsreader/files/newsreader-latin-wght-normal.woff2', 'newsreader-var.woff2'],
+  ['@fontsource/pinyon-script/files/pinyon-script-latin-400-normal.woff2', 'pinyon-script.woff2'],
   ['@fontsource-variable/newsreader/files/newsreader-latin-wght-italic.woff2', 'newsreader-var-italic.woff2'],
   ['@fontsource-variable/montserrat/files/montserrat-latin-wght-normal.woff2', 'montserrat-var.woff2'],
 ];

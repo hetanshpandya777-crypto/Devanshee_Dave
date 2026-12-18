@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { nav, person, ui } from '../../content/site';
-import { useScrollState } from '../../lib/hooks';
+import { pageHref, useScrollState } from '../../lib/hooks';
 
 function MenuIcon({ open }: { open: boolean }) {
   return (
@@ -29,29 +29,22 @@ export function Masthead({ active }: { active: string }) {
     if (!open && d.open) d.close();
   }, [open]);
 
-  const go = (id: string) => (e: React.MouseEvent) => {
-    e.preventDefault();
+  // Choosing a page from Contents: close the menu and let the link turn the page (the app moves focus there).
+  const pick = () => {
     navigating.current = true;
     setOpen(false);
-    requestAnimationFrame(() => {
-      const el = document.getElementById(id);
-      if (!el) return;
-      history.pushState(null, '', `#${id}`);
-      el.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
-      el.focus({ preventScroll: true });
-    });
   };
 
   return (
     <>
       <header className="tabs" data-hidden={hidden && !open}>
         <div className="wrap flex h-full items-stretch justify-between gap-4">
-          <a href="#cover" className="monogram" onClick={go('cover')}>
+          <a href={pageHref('')} className="monogram">
             Dd<span className="sr-only">, {person.name}: back to the front page</span>
           </a>
           <nav aria-label="Sections" className="tabs__list">
             {nav.map((n) => (
-              <a key={n.id} href={`#${n.id}`} className="tab" data-accent={n.accent} aria-current={active === n.id ? 'location' : undefined} onClick={go(n.id)}>
+              <a key={n.id} href={pageHref(n.path)} className="tab" data-accent={n.accent} aria-current={active === n.path ? 'page' : undefined}>
                 {n.short}
               </a>
             ))}
@@ -76,7 +69,7 @@ export function Masthead({ active }: { active: string }) {
       >
         <div className="wrap flex min-h-full flex-col pb-10">
           <div className="flex items-center justify-between" style={{ height: 'var(--head-h)' }}>
-            <span className="monogram">Dd</span>
+            <span className="monogram" aria-hidden="true">Dd</span>
             <button type="button" className="menu-btn" aria-expanded={open} aria-controls="contents" onClick={() => setOpen(false)}>
               {ui.close}
               <span className="menu-btn__icon"><MenuIcon open /></span>
@@ -87,7 +80,7 @@ export function Masthead({ active }: { active: string }) {
             <ol>
               {nav.map((n, i) => (
                 <li key={n.id} style={{ ['--i' as string]: i }}>
-                  <a href={`#${n.id}`} className="toc__item" data-accent={n.accent} aria-current={active === n.id ? 'location' : undefined} onClick={go(n.id)}>
+                  <a href={pageHref(n.path)} className="toc__item" data-accent={n.accent} aria-current={active === n.path ? 'page' : undefined} onClick={pick}>
                     <span className="toc__swatch" aria-hidden="true" />
                     <span className="t">{n.label}</span>
                   </a>

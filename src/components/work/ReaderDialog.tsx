@@ -2,7 +2,7 @@ import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { topics, ui } from '../../content/site';
 import type { Piece } from '../../content/types';
 import { pieceBySlug, readingOrder } from '../../content/work';
-import { closeReader, switchReader } from '../../lib/hooks';
+import { closeReader, parseHash, switchReader } from '../../lib/hooks';
 import { EndMark } from '../flora/Flora';
 import { Excerpt } from './Excerpt';
 
@@ -42,7 +42,7 @@ export function ReaderDialog({ slug }: { slug: string | null }) {
     const back = returnTo.current ?? document.getElementById('work');
     back?.focus({ preventScroll: !!returnTo.current });
     returnTo.current = null;
-    if (window.location.hash.startsWith('#work/')) closeReader();
+    if (parseHash(window.location.hash).read) closeReader();
   };
 
   const topic = piece ? topics.find((t) => t.id === piece.topic)?.name : '';
@@ -128,7 +128,7 @@ export function ReaderDialog({ slug }: { slug: string | null }) {
 
             <div className="mt-10 flex flex-wrap items-center gap-4">
               <a href={piece.url} target="_blank" rel="noopener" className="btn btn-solid">
-                {piece.linkLabel} <span className="arrow" aria-hidden="true">↗</span>
+                {piece.linkLabel} <span className="arrow-ne" aria-hidden="true">↗</span>
                 <span className="sr-only"> (opens in a new tab)</span>
               </a>
             </div>

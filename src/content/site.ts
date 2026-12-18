@@ -92,7 +92,7 @@ export const ui = {
   exploreWork: 'Explore my work',
   letsTalk: 'Let’s talk',
   allWork: 'All',
-  emptyFilter: 'Nothing is filed under this topic yet.',
+  emptyFilter: 'Nothing filed here yet. The intern has been notified.',
   showAll: 'Show all pieces',
   openPiece: 'Read',
   copyEmail: 'Copy email',
@@ -103,14 +103,24 @@ export const ui = {
   firstLines: 'First lines',
 };
 
-/** Newspaper sections, each with its own colour (set as --accent on the section). */
+/** Newspaper sections: each is its own page (#/path) with its own colour (set as --accent). */
 export const nav = [
-  { id: 'cover', label: 'Front page', short: 'Front', accent: 'ink' },
-  { id: 'about', label: 'The Profile', short: 'Profile', accent: 'olive' },
-  { id: 'writes', label: 'The Beats', short: 'Beats', accent: 'oxblood' },
-  { id: 'work', label: 'The Archive', short: 'Archive', accent: 'navy' },
-  { id: 'approach', label: 'The Method', short: 'Method', accent: 'ochre' },
-  { id: 'journey', label: 'The Record', short: 'Record', accent: 'teal' },
-  { id: 'garden', label: 'The Garden', short: 'Garden', accent: 'rose' },
-  { id: 'contact', label: 'Classifieds', short: 'Classifieds', accent: 'vermilion' },
+  { id: 'cover', path: '', label: 'Front page', short: 'Front', accent: 'ink', teaser: '' },
+  { id: 'about', path: 'profile', label: 'The Profile', short: 'Profile', accent: 'olive', teaser: 'Who writes like this? We tracked her down. She was at her desk.' },
+  { id: 'writes', path: 'beats', label: 'The Beats', short: 'Beats', accent: 'oxblood', teaser: 'Six subjects, one printing press. Give the drum a turn.' },
+  { id: 'work', path: 'archive', label: 'The Archive', short: 'Archive', accent: 'navy', teaser: 'Bylines, briefs and drafts. Bring tea; there is a lot of it.' },
+  { id: 'approach', path: 'method', label: 'The Method', short: 'Method', accent: 'ochre', teaser: 'How a piece gets made, from brief to byline. No sausages involved.' },
+  { id: 'journey', path: 'record', label: 'The Record', short: 'Record', accent: 'teal', teaser: 'Where the words have appeared, in order, with links for the sceptics.' },
+  { id: 'garden', path: 'garden', label: 'The Garden', short: 'Garden', accent: 'rose', teaser: 'Living ivy that follows your cursor. Go on, wave at it.' },
+  { id: 'contact', path: 'classifieds', label: 'Classifieds', short: 'Classifieds', accent: 'vermilion', teaser: 'Wanted: your story. Reward: plain words, delivered on deadline.' },
 ] as const;
+
+/** A little newspaper humour; none of it is a claim about her work. */
+export const humour = {
+  forecast: 'Forecast: clear skies, zero jargon',
+  price: 'Price: free. Tips accepted in strong verbs.',
+  correction: 'Corrections: an earlier draft of this page contained the word “synergy”. We regret the error.',
+  colophon: 'No adjectives were harmed in the making of this edition.',
+  spiked: 'This page was spiked by the editor.',
+  emptyFilter: 'Nothing filed here yet. The intern has been notified.',
+};

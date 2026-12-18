@@ -1,39 +1,64 @@
-import { useCallback, useEffect, useRef, useState, useSyncExternalStore } from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState, useSyncExternalStore } from 'react';
 
-/* Hash grammar: only "#work/<slug>" opens the reader. Every other hash is a plain section anchor. */
-const READER_PREFIX = '#work/';
+/* Routing (hash only; GitHub Pages has no SPA fallback).
+   #/            front page          #/archive          a section page
+   #/archive/read/<slug>              the reader, open over that page
+   Old one-page links (#work/<slug>, #about, …) still land in the right place. */
+const PAGES: Record<string, string> = { cover: '', about: 'profile', writes: 'beats', work: 'archive', approach: 'method', journey: 'record', garden: 'garden', 'off-beat': 'garden', contact: 'classifieds' };
+export interface Route { path: string; read: string | null }
+
+export function parseHash(hash: string): Route {
+  const h = decodeURIComponent(hash.replace(/^#\/?/, ''));
+  if (h.startsWith('work/')) return { path: 'archive', read: h.slice(5) || null };
+  if (h in PAGES) return { path: PAGES[h], read: null };
+  const parts = h.split('/').filter(Boolean);
+  const i = parts.indexOf('read');
+  if (i >= 0) return { path: parts.slice(0, i).join('/'), read: parts[i + 1] ?? null };
+  return { path: parts.join('/'), read: null };
+}
+
 const subscribeHash = (cb: () => void) => {
   window.addEventListener('hashchange', cb);
   return () => window.removeEventListener('hashchange', cb);
 };
 const getHash = () => window.location.hash;
 
+export function useRoute(): Route {
+  const hash = useSyncExternalStore(subscribeHash, getHash, () => '');
+  return useMemo(() => parseHash(hash), [hash]);
+}
+
+const href = (path: string, read?: string) => `#/${path}${read ? `${path ? '/' : ''}read/${read}` : ''}`;
+export const pageHref = (path: string) => `#/${path}`;
+const replaceHash = (h: string) => {
+  window.history.replaceState(null, '', `${window.location.pathname}${window.location.search}${h}`);
+  window.dispatchEvent(new HashChangeEvent('hashchange'));
+};
+
 let pushedByUs = false;
 
 export function useReaderSlug(): string | null {
-  const hash = useSyncExternalStore(subscribeHash, getHash, () => '');
-  return hash.startsWith(READER_PREFIX) ? decodeURIComponent(hash.slice(READER_PREFIX.length)) : null;
+  return useRoute().read;
 }
 
+/** Opens the reader over the current page; Back closes it. */
 export function openReader(slug: string) {
   pushedByUs = true;
-  window.location.hash = `work/${slug}`; // pushes a history entry, so Back closes the reader
+  window.location.hash = href(parseHash(window.location.hash).path, slug);
 }
 
 /** Moves the open reader to another piece without adding a history entry, so Back still closes it. */
 export function switchReader(slug: string) {
-  window.history.replaceState(null, '', `${window.location.pathname}${window.location.search}#work/${slug}`);
-  window.dispatchEvent(new HashChangeEvent('hashchange'));
+  replaceHash(href(parseHash(window.location.hash).path, slug));
 }
 
 export function closeReader() {
+  const { path } = parseHash(window.location.hash);
   if (pushedByUs && window.history.length > 1) {
     pushedByUs = false;
     window.history.back();
   } else {
-    // Arrived by deep link: drop the reader hash without leaving the page.
-    window.history.replaceState(null, '', `${window.location.pathname}${window.location.search}#work`);
-    window.dispatchEvent(new HashChangeEvent('hashchange'));
+    replaceHash(href(path)); // arrived by a direct link: drop the reader, stay on the page
   }
 }
 

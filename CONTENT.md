@@ -91,3 +91,18 @@ Summaries on the site are written in our own words from the research notes. Quot
 
 ## Not in source (left out; ask Devanshee)
 Education · city (only "India" is stated) · a confirmed LinkedIn URL from her (the one used comes from her author pages) · Instagram, X or Substack · client list beyond the companies above · employment dates other than the bylines · testimonials · metrics and results · personal interests stated in her own words · a short bio in her voice · whether the doc samples were commissioned, and for whom.
+
+## Logos (front page, "Published in and written for")
+These are self-hosted copies of each organisation's own logo file, downloaded on 18 Dec 2026 and used only to identify where her work appeared:
+
+| Organisation | Source |
+|---|---|
+| The Financial Express | Header SVG on financialexpress.com |
+| FiDi Times | fiditimes.com, `fidi-times-logo` |
+| Trade Treasury Payments | Header logo on tradetreasurypayments.com |
+| GJM & Co. | usa.gjmco.com, `Gjm_logo.svg` |
+| ZR Consultants | zrconsultants.co.uk, `zr-consultants-logo-2024` |
+| Medium | Wikimedia Commons, "Medium logo Wordmark Black.svg" |
+
+## Humour
+The jokes in the copy (the forecast, the price, the "synergy" correction, the colophon, the section teasers, the advertisement card) are editorial wit. None of them is a claim about her work.

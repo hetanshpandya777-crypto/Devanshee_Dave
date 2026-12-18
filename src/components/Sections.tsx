@@ -1,5 +1,5 @@
 import { useEffect, useRef } from 'react';
-import { approach, contact, formatsLine, journey, nav, person, profiles, ui } from '../content/site';
+import { approach, contact, formatsLine, humour, journey, nav, person, profiles, ui } from '../content/site';
 import { useCopy } from '../lib/hooks';
 import { LEAF, VEINS } from './flora/Flora';
 import { MagneticLink } from './ui/MagneticButton';
@@ -106,9 +106,9 @@ export function Contact() {
             </h2>
             <p className="mx-auto mt-6 max-w-[46ch] text-center text-[1.15rem] italic">{contact.text}</p>
             <div className="mt-8 flex flex-col items-center gap-5">
-              <a href={`mailto:${person.email}`} className="contact__email link-draw" data-cursor="Write">{person.email}</a>
+              <a href={`mailto:${person.email}`} className="contact__email link-draw">{person.email}</a>
               <div className="flex flex-wrap justify-center gap-3">
-                <MagneticLink href={`mailto:${person.email}`} className="btn btn-solid" cursor="Write">
+                <MagneticLink href={`mailto:${person.email}`} className="btn btn-solid">
                   Email me <span className="arrow" aria-hidden="true">→</span>
                 </MagneticLink>
                 <button type="button" className="btn btn-line" onClick={copy}>{status === 'copied' ? ui.copied : ui.copyEmail}</button>
@@ -129,7 +129,7 @@ export function Contact() {
                 {profiles.map((p) => (
                   <li key={p.url}>
                     <a href={p.url} {...ext} className="link-draw tap text-[1.25rem] font-medium">
-                      {p.label} <span className="arrow" aria-hidden="true">↗</span>
+                      {p.label} <span className="arrow-ne" aria-hidden="true">↗</span>
                       <NewTab />
                     </a>
                   </li>
@@ -160,11 +160,11 @@ export function Footer() {
             </ul>
           </nav>
           <div className="flex md:col-span-4 md:justify-end">
-            <a href="#cover" className="btn btn-line h-fit">{ui.backToTop} <span aria-hidden="true">↑</span></a>
+            <a href="#cover" className="btn btn-line h-fit">{ui.backToTop} <span className="arrow-up" aria-hidden="true">↑</span></a>
           </div>
         </div>
         <p className="mt-10 text-small opacity-80">
-          © {year} {person.name}. Published pieces belong to their publications. Set in UnifrakturMaguntia, Newsreader and Montserrat; printed on the web.
+          © {year} {person.name}. Published pieces belong to their publications. Set in Pinyon Script, Montserrat and Newsreader; printed on the web. {humour.colophon}
         </p>
       </div>
     </footer>

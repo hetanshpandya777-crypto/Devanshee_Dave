@@ -1,6 +1,5 @@
-import { useRef, useState } from 'react';
 import { about } from '../content/site';
-import { asset, finePointer } from '../lib/hooks';
+import { asset } from '../lib/hooks';
 import { SectionHead } from './ui/SectionHead';
 import { Reveal } from './ui/Reveal';
 
@@ -19,45 +18,23 @@ function withLinks(text: string) {
   });
 }
 
-/** Her portrait printed as a halftone; a colour lens follows the pointer, and a tap shows it in full colour. */
-function HalftonePortrait() {
-  const ref = useRef<HTMLButtonElement>(null);
-  const [lens, setLens] = useState<'off' | 'on' | 'full'>('off');
-  const move = (e: React.PointerEvent) => {
-    const el = ref.current;
-    if (!el || !finePointer()) return;
-    const r = el.getBoundingClientRect();
-    el.style.setProperty('--mx', `${e.clientX - r.left}px`);
-    el.style.setProperty('--my', `${e.clientY - r.top}px`);
-  };
+/** Her portrait, in colour, as supplied (cropped head to waist). */
+function Portrait() {
   return (
     <figure>
-      <button
-        ref={ref}
-        type="button"
-        className="halftone"
-        data-lens={lens}
-        aria-pressed={lens === 'full'}
-        aria-label={`${about.portraitAlt}. Printed as a halftone; press to see the photograph in colour.`}
-        onPointerEnter={() => finePointer() && lens !== 'full' && setLens('on')}
-        onPointerLeave={() => lens === 'on' && setLens('off')}
-        onPointerMove={move}
-        onClick={() => setLens((l) => (l === 'full' ? 'off' : 'full'))}
-        data-cursor="Colour"
-      >
-        <img src={asset('img/portrait-halftone.png')} width={768} height={960} alt="" loading="lazy" decoding="async" />
-        <img className="halftone__colour" src={asset('img/portrait-colour.webp')} width={768} height={960} alt="" loading="lazy" decoding="async" />
-      </button>
-      <figcaption className="caption">
-        Devanshee Dave. <span className="italic">Move over the photograph, or tap it, to see it in colour.</span>
-      </figcaption>
+      <picture className="photo">
+        <source type="image/avif" srcSet={`${asset('img/portrait-320.avif')} 320w, ${asset('img/portrait-384.avif')} 384w`} sizes="(min-width: 768px) 24rem, 90vw" />
+        <source type="image/webp" srcSet={`${asset('img/portrait-320.webp')} 320w, ${asset('img/portrait-384.webp')} 384w`} sizes="(min-width: 768px) 24rem, 90vw" />
+        <img src={asset('img/portrait-384.jpg')} width={384} height={480} alt={about.portraitAlt} loading="lazy" decoding="async" />
+      </picture>
+      <figcaption className="caption">Devanshee Dave.</figcaption>
     </figure>
   );
 }
 
 export function About() {
   return (
-    <section id="about" className="section" data-accent="olive" aria-labelledby="about-title" tabIndex={-1}>
+    <section id="about" className="section" data-accent="olive" aria-labelledby="about-title">
       <div className="wrap">
         <SectionHead id="about" dek="Meet the writer" />
         <h2 id="about-title" className="sec-title mt-6">
@@ -65,7 +42,7 @@ export function About() {
         </h2>
         <div className="mt-10 grid grid-cols-1 gap-10 md:grid-cols-12">
           <div className="md:col-span-5 lg:col-span-4">
-            <HalftonePortrait />
+            <Portrait />
           </div>
           <div className="md:col-span-7 lg:col-span-8">
             <Reveal>

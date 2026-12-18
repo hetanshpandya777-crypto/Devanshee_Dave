@@ -59,7 +59,7 @@ export function Services({ onPick }: { onPick: (id: TopicId) => void }) {
                       type="button"
                       className="beat-row"
                       data-on={i === n}
-                      data-cursor="See work"
+                     
                       onPointerEnter={() => { hold.current = true; show(n); }}
                       onFocus={() => { hold.current = true; show(n); }}
                       onBlur={() => (hold.current = false)}
@@ -90,8 +90,8 @@ export function Services({ onPick }: { onPick: (id: TopicId) => void }) {
               </div>
               <div className="press__shade" aria-hidden="true" />
               <div className="press__ctrl">
-                <button type="button" aria-label="Turn the press back one beat" onClick={() => { hold.current = true; show(i - 1); }}>↑</button>
-                <button type="button" aria-label="Turn the press forward one beat" onClick={() => { hold.current = true; show(i + 1); }}>↓</button>
+                <button type="button" aria-label="Turn the press back one beat" onClick={() => { hold.current = true; show(i - 1); }}><span className="arrow-up">↑</span></button>
+                <button type="button" aria-label="Turn the press forward one beat" onClick={() => { hold.current = true; show(i + 1); }}><span className="arrow-down">↓</span></button>
               </div>
               <p className="sr-only" aria-live="polite">{topics[i].name}</p>
             </div>

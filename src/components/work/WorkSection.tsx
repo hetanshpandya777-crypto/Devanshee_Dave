@@ -29,7 +29,7 @@ export function WorkFeature({ piece }: { piece: Piece }) {
             <p className="story mt-5">{piece.summary}</p>
           </div>
           <div>
-            <button type="button" className="btn btn-solid" data-cursor="Read" onClick={() => openReader(piece.slug)}>
+            <button type="button" className="btn btn-solid" onClick={() => openReader(piece.slug)}>
               Read the story <span className="arrow" aria-hidden="true">→</span>
             </button>
           </div>
@@ -56,7 +56,7 @@ function Clipping({ p, tilt }: { p: Piece; tilt: number }) {
     e.currentTarget.style.setProperty('--ty', '0deg');
   };
   return (
-    <button type="button" className="clipping" style={{ ['--tilt' as string]: `${tilt}deg` }} data-cursor="Read" onPointerMove={onMove} onPointerLeave={reset} onClick={() => openReader(p.slug)}>
+    <button type="button" className="clipping" style={{ ['--tilt' as string]: `${tilt}deg` }} onPointerMove={onMove} onPointerLeave={reset} onClick={() => openReader(p.slug)}>
       <span className="clipping__outlet">{p.outlet}</span>
       <span className="clipping__title">{p.title}</span>
       {p.quote && <span className="clipping__quote">“{p.quote}”</span>}
@@ -86,7 +86,7 @@ function WorkRow({ piece, onHover }: { piece: Piece; onHover: (p: Piece | null) 
       <button
         type="button"
         className="entry"
-        data-cursor="Read"
+       
         onClick={() => openReader(piece.slug)}
         onPointerEnter={() => onHover(piece)}
         onPointerLeave={() => onHover(null)}
@@ -99,7 +99,7 @@ function WorkRow({ piece, onHover }: { piece: Piece; onHover: (p: Piece | null) 
           <span className="entry__outlet">{piece.kind === 'written-for' ? `Written for ${piece.outlet}` : piece.outlet}</span>
           <span>{[piece.format, piece.date].filter(Boolean).join(', ')}</span>
         </span>
-        <span className="entry__go" aria-hidden="true">↗</span>
+        <span className="entry__go" aria-hidden="true"><span className="arrow-ne">↗</span></span>
       </button>
     </li>
   );

@@ -21,7 +21,7 @@ function build(h: number) {
 function VineArt({ h }: { h: number }) {
   const { segs, leaves } = build(h);
   return (
-    <svg className="ivy" viewBox={`0 0 32 ${h}`} preserveAspectRatio="xMidYMin meet" aria-hidden="true" focusable="false">
+    <svg className="ivy is-live vine-breeze" viewBox={`0 0 32 ${h}`} preserveAspectRatio="xMidYMin meet" aria-hidden="true" focusable="false">
       <path className="stem" d={pathOf(segs)} />
       {leaves.map((l, i) => {
         const p = pointOn(segs, l.t);

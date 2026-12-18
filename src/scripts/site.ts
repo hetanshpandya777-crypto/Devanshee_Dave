@@ -9,6 +9,7 @@ function redirectOldHashes() {
   const h = decodeURIComponent(location.hash.replace(/^#\/?/, ''));
   if (!h) return;
   const base = (document.querySelector('a.monogram') as HTMLAnchorElement | null)?.getAttribute('href') ?? '/';
+  if (location.pathname !== base) return; // only the old one-page front page used these hashes
   const m = h.match(/^(?:work|archive(?:\/read)?|read)\/([\w-]+)/) || h.match(/^[\w-]+\/read\/([\w-]+)/);
   if (m) return location.replace(`${base}work/${m[1]}/`);
   const map: Record<string, string> = { cover: '', about: 'about/', profile: 'about/', writes: 'services/', beats: 'services/', work: 'work/', archive: 'work/', approach: 'approach/', method: 'approach/', journey: 'experience/', record: 'experience/', garden: 'garden/', 'off-beat': 'garden/', contact: 'contact/', classifieds: 'contact/' };

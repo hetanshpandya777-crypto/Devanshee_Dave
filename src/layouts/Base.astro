@@ -69,6 +69,8 @@ const pageTurn = {
         if (sessionStorage.getItem('dd-intro') || matchMedia('(prefers-reduced-motion: reduce)').matches) document.documentElement.classList.add('intro-seen');
         sessionStorage.setItem('dd-intro', '1');
       } catch (e) {}
+      // View transitions replace <html>'s attributes on every page turn: keep the intro from replaying.
+      document.addEventListener('astro:after-swap', () => document.documentElement.classList.add('intro-seen'));
     </script>
     <ClientRouter />
   </head>

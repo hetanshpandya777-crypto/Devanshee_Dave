@@ -14,6 +14,8 @@ export default function PressDrum({ archive }: { archive: string }) {
   const [turns, setTurns] = useState(0); // keeps the drum turning forward instead of unwinding
   const hold = useRef(false);
   const press = useRef<HTMLDivElement>(null);
+  const current = useRef(0);
+  current.current = i;
 
   const show = (n: number) => {
     const next = ((n % topics.length) + topics.length) % topics.length;
@@ -24,6 +26,9 @@ export default function PressDrum({ archive }: { archive: string }) {
     setTurns((t) => t + delta);
   };
 
+  const advance = useRef(() => {});
+  advance.current = () => show(current.current + 1);
+
   // Turn on its own while on screen, unless the reader is choosing or prefers stillness.
   useEffect(() => {
     if (reducedMotion()) return;
@@ -31,13 +36,13 @@ export default function PressDrum({ archive }: { archive: string }) {
     const io = new IntersectionObserver(([e]) => (live = e.isIntersecting));
     if (press.current) io.observe(press.current);
     const t = window.setInterval(() => {
-      if (live && !hold.current && document.visibilityState === 'visible') show(i + 1);
+      if (live && !hold.current && document.visibilityState === 'visible') advance.current();
     }, 2800);
     return () => {
       io.disconnect();
       window.clearInterval(t);
     };
-  });
+  }, []);
 
   return (
     <div>

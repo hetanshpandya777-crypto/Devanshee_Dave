@@ -348,11 +348,6 @@ img { max-width: 100%; display: block; }
 .cursor[data-label] .cursor__dot { opacity: 0; }
 .cursor[data-hidden="true"] { opacity: 0; }
 
-/* ───────── Intro: the press run (once per session, transform only) ───────── */
-.intro { position: fixed; inset: 0; z-index: 80; background: var(--color-ink); color: var(--color-paper); display: grid; place-items: center; animation: curtain 0.75s var(--ease-page) 0.4s forwards; }
-.intro__mark { font-family: var(--font-black); font-size: clamp(3rem, 10vw, 7rem); line-height: 1.2; }
-@keyframes curtain { to { transform: translateY(-101%); visibility: hidden; } }
-html.intro-seen .intro { display: none; }
 .list-swap { animation: fade 0.4s var(--ease-page); }
 
 /* ───────── Reduced motion: still and fully visible ───────── */
@@ -367,11 +362,11 @@ html.intro-seen .intro { display: none; }
   .drum { transition: none; }
   .clipping { transform: rotate(var(--tilt, 0deg)) !important; transition: none; }
   .reader, .reader[open], .toc, .toc li { transform: none; transition: opacity 0.2s; }
-  .intro { display: none; }
+  .intro, .pressrun { display: none !important; }
   .list-swap { animation: none; }
   .tabs, .entry__title, .toc__item .t, .btn-line { transition: none; transform: none !important; }
 }
-@media print { .tabs, .cursor, .vine-progress, .intro, body::before { display: none !important; } }
+@media print { .tabs, .vine-progress, .pressrun { display: none !important; } }
 
 /* ───────── Front page: logos, overview, photo ───────── */
 .logostrip { padding-block: 1.1rem 1.3rem; border-block: 1px solid var(--color-ink); }
@@ -535,14 +530,16 @@ html.intro-seen .pressrun { display: none; }
 
 /* 3D set piece: paper-cut florals (layered depth parallax) */
 .papercut { position: relative; height: clamp(14rem, 30vw, 22rem); margin-top: 1.5rem; overflow: hidden; border: 1px solid var(--color-ink); background: var(--color-paper-2); perspective: 900px; }
-.papercut__layer { position: absolute; inset: -8% -4%; transform: translate3d(calc(var(--px, 0) * var(--z) * -44px), calc(var(--py, 0) * var(--z) * -32px), 0) scale(calc(1 + var(--z) * 0.04)); transition: transform 0.9s var(--ease-page); animation: cut-float 9s ease-in-out infinite alternate; animation-delay: calc(var(--k) * -2.2s); }
+.papercut__layer { position: absolute; inset: -8% -4%; will-change: transform; animation-play-state: paused; transform: translate3d(calc(var(--px, 0) * var(--z) * -44px), calc(var(--py, 0) * var(--z) * -32px), 0) scale(calc(1 + var(--z) * 0.04)); transition: transform 0.9s var(--ease-page); animation: cut-float 9s ease-in-out infinite alternate; animation-delay: calc(var(--k) * -2.2s); }
 .papercut__svg { width: 100%; height: 100%; }
 .papercut .ivy .stem { stroke-width: 2.4; }
-.papercut__layer.tone-paper-2 .leaf { fill: #e2dccf; stroke: none; } .papercut__layer.tone-paper-2 { filter: drop-shadow(0 6px 6px rgb(0 0 0 / 0.12)); }
-.papercut__layer.tone-sage .leaf { fill: #c9cdb8; stroke: none; } .papercut__layer.tone-sage { filter: drop-shadow(0 8px 8px rgb(0 0 0 / 0.16)); }
-.papercut__layer.tone-paper .leaf { fill: var(--color-paper); stroke: none; } .papercut__layer.tone-paper { filter: drop-shadow(0 10px 10px rgb(0 0 0 / 0.18)); }
-.papercut__layer.tone-olive .leaf { fill: var(--color-olive); stroke: none; } .papercut__layer.tone-olive .stem { stroke: var(--color-olive); } .papercut__layer.tone-olive { filter: drop-shadow(0 12px 12px rgb(0 0 0 / 0.22)); }
+.papercut__layer.tone-paper-2 .leaf { fill: #e2dccf; stroke: none; } 
+.papercut__layer.tone-sage .leaf { fill: #c9cdb8; stroke: none; } 
+.papercut__layer.tone-paper .leaf { fill: var(--color-paper); stroke: none; } 
+.papercut__layer.tone-olive .leaf { fill: var(--color-olive); stroke: none; } .papercut__layer.tone-olive .stem { stroke: var(--color-olive); } 
 .papercut .vein { stroke: rgb(0 0 0 / 0.15); }
+/* Cut-paper edge: a fine dark stroke instead of animated drop-shadows (much cheaper to composite). */
+.papercut .leaf { stroke: rgb(0 0 0 / 0.22) !important; stroke-width: 1 !important; }
 .papercut__caption { position: absolute; right: 1rem; bottom: 0.75rem; color: var(--color-grey); }
 @keyframes cut-float { from { translate: 0 -4px; } to { translate: 0 6px; } }
 
@@ -656,3 +653,5 @@ main > .section:first-child, main > article.section:first-child { padding-top: 1
 /* Letters on phones: no sideways scroll, a tidy email */
 .letters { overflow-x: clip; }
 @media (max-width: 480px) { .letter-card { transform: none; } .contact__email { font-size: 1.05rem; } }
+
+.papercut.is-live .papercut__layer { animation-play-state: running; }

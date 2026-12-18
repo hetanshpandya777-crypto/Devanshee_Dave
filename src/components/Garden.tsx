@@ -27,7 +27,7 @@ function useGarden(canvasRef: React.RefObject<HTMLCanvasElement | null>, replant
     const veinPath = new Path2D(VEINS);
     const still = reducedMotion();
 
-    let W = 0, H = 0, vines: Vine[] = [], blooms: Bloom[] = [], steps = 0, budget = BUDGET, raf = 0, live = false;
+    let W = 0, H = 0, vines: Vine[] = [], blooms: Bloom[] = [], steps = 0, budget = BUDGET, raf = 0, live = false, leafCount = 0, tick = 0;
     const t0 = performance.now();
     const pointer = { x: -999, y: -999, on: false };
 
@@ -39,7 +39,7 @@ function useGarden(canvasRef: React.RefObject<HTMLCanvasElement | null>, replant
     };
     const vine = (x: number, y: number, a: number, gen: number, life: number): Vine => ({ pts: [x, y], gen, ph: Math.random() * 10, a, life, since: 0, side: Math.random() < 0.5 ? 1 : -1, alive: true, leaves: [] });
     const seed = () => {
-      vines = []; blooms = []; steps = 0; budget = BUDGET;
+      vines = []; blooms = []; steps = 0; budget = BUDGET; leafCount = 0;
       const n = Math.max(4, Math.round(W / 230));
       for (let i = 0; i < n; i++) vines.push(vine(((i + 0.5) / n) * W + (Math.random() - 0.5) * 60, H + 4, -Math.PI / 2 + (Math.random() - 0.5) * 0.5, 0, 700 + Math.random() * 300));
       vines.push(vine(-4, H * 0.35, 0.1, 0, 520), vine(W + 4, H * 0.6, Math.PI - 0.1, 0, 520));
@@ -65,7 +65,9 @@ function useGarden(canvasRef: React.RefObject<HTMLCanvasElement | null>, replant
         const nx = x + Math.cos(v.a) * STEP, ny = y + Math.sin(v.a) * STEP;
         v.pts.push(nx, ny);
         v.since += STEP; v.life -= 1;
-        if (v.since > 34 + Math.random() * 16) { v.side = -v.side; v.leaves.push({ i: v.pts.length / 2 - 1, rot: v.a + Math.PI / 2 + v.side * 1.1, s: Math.max(0.3, 0.6 - v.gen * 0.07) }); v.since = 0; }
+        if (v.since > 34 + Math.random() * 16 && leafCount < 320) {
+          leafCount++; v.side = -v.side; v.leaves.push({ i: v.pts.length / 2 - 1, rot: v.a + Math.PI / 2 + v.side * 1.1, s: Math.max(0.3, 0.6 - v.gen * 0.07) }); v.since = 0;
+        }
         if (Math.random() < 0.004 && vines.length + born.length < MAX_VINES) born.push(vine(nx, ny, v.a + (Math.random() < 0.5 ? -1 : 1) * (0.7 + Math.random() * 0.5), v.gen + 1, v.life * 0.7));
         if (Math.random() < 0.0014 && blooms.length < 6 && v.gen > 0) blooms.push({ v: vi, i: v.pts.length / 2 - 1, s: 0.7 + Math.random() * 0.3 });
         if (v.life <= 0 || nx < -30 || nx > W + 30 || ny < -30 || ny > H + 30) v.alive = false;
@@ -88,11 +90,19 @@ function useGarden(canvasRef: React.RefObject<HTMLCanvasElement | null>, replant
       return [x + dx, y + dy];
     };
 
+    // Each leaf is drawn once into a small sprite, then stamped with drawImage (far cheaper than path fills per frame).
+    const R = 3, LW = 36, LH = 48;
+    const sprite = document.createElement('canvas');
+    sprite.width = LW * R; sprite.height = LH * R;
+    const sc = sprite.getContext('2d')!;
+    sc.scale(R, R); sc.translate(LW / 2, LH - 2); sc.scale(0.55, 0.55);
+    sc.fillStyle = paper; sc.fill(leafPath);
+    sc.lineWidth = 1.9; sc.strokeStyle = ink; sc.stroke(leafPath);
+    sc.globalAlpha = 0.65; sc.lineWidth = 1.2; sc.stroke(veinPath);
     const drawLeaf = (x: number, y: number, rot: number, s: number) => {
-      ctx.save(); ctx.translate(x, y); ctx.rotate(rot); ctx.scale(s, s);
-      ctx.fillStyle = paper; ctx.fill(leafPath);
-      ctx.lineWidth = 1.05 / s; ctx.strokeStyle = ink; ctx.stroke(leafPath);
-      ctx.globalAlpha = 0.65; ctx.lineWidth = 0.7 / s; ctx.stroke(veinPath);
+      const k = s / 0.55;
+      ctx.save(); ctx.translate(x, y); ctx.rotate(rot);
+      ctx.drawImage(sprite, (-LW / 2) * k, (-LH + 2) * k, LW * k, LH * k);
       ctx.restore();
     };
     const drawRose = (x: number, y: number, s: number, spin: number) => {
@@ -124,9 +134,10 @@ function useGarden(canvasRef: React.RefObject<HTMLCanvasElement | null>, replant
       raf = 0;
       if (!live) return;
       const time = (performance.now() - t0) / 1000;
-      const n = steps < 380 ? 24 : 2; // the first stretch grows quickly, then a living pace
+      const n = steps < 380 ? 10 : 2; // the first stretch grows quickly, then a living pace
       for (let k = 0; k < n && steps < budget; k++) grow(time);
-      render(time);
+      // Fully grown and nobody touching it: a gentle 30 fps breeze is plenty.
+      if (steps < budget || pointer.on || (tick++ & 1) === 0) render(time);
       raf = requestAnimationFrame(frame);
     };
     const growAll = () => { while (steps < budget) grow(0); render(0); };

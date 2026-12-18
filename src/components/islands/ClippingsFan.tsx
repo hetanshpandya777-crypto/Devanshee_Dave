@@ -7,7 +7,7 @@ export default function ClippingsFan({ items }: { items: Item[] }) {
   const [i, setI] = useState(0);
   const stage = useRef<HTMLDivElement>(null);
   const n = items.length;
-  const go = (d: number) => setI((v) => (v + d + n) % n);
+  const go = (d: number) => setI((v) => (v + d + n) % n); // functional update: safe inside a once-only effect
 
   useEffect(() => {
     const el = stage.current;
@@ -30,7 +30,8 @@ export default function ClippingsFan({ items }: { items: Item[] }) {
     el.addEventListener('pointerdown', down); addEventListener('pointermove', move); addEventListener('pointerup', up);
     el.addEventListener('wheel', wheel, { passive: false }); el.addEventListener('click', click, true);
     return () => { el.removeEventListener('pointerdown', down); removeEventListener('pointermove', move); removeEventListener('pointerup', up); el.removeEventListener('wheel', wheel); el.removeEventListener('click', click, true); };
-  });
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [n]);
 
   return (
     <div className="fan-wrap" aria-hidden="true">

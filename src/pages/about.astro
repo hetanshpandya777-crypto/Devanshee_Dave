@@ -28,7 +28,7 @@ const facts = [
   <section class="section pt-6" aria-labelledby="about-title">
     <div class="wrap">
       <SecHead id="about" dek="Features" />
-      <div class="papercut" data-scene aria-hidden="true">
+      <div class="papercut" data-scene data-live aria-hidden="true">
         {layers.map((l, k) => (
           <div class={`papercut__layer tone-${l.tone}`} style={`--z:${l.z};--k:${k}`}>
             <Vine segs={l.segs} leaves={leaves(9 + k, 1.7 - k * 0.15)} viewBox="0 0 500 380" className="papercut__svg" />

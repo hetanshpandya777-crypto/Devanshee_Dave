@@ -3,6 +3,7 @@ import { FEATURE_SLUG, pieceBySlug, pieces } from '../content/work';
 import { asset, openReader, pageHref } from '../lib/hooks';
 import { Vine, type Seg } from './flora/Flora';
 import { MagneticLink } from './ui/MagneticButton';
+import { FrontFeatures, Ticker } from './FrontFeatures';
 
 // An engraved sprig either side of the nameplate, sitting above the line like the ornaments on an old masthead.
 const sprig: Seg[] = [
@@ -73,6 +74,8 @@ export function Hero() {
           </div>
         </div>
 
+        <Ticker />
+
         <div className="grid grid-cols-1 gap-y-10 py-8 lg:grid-cols-12">
           <article className="lg:col-span-4 lg:pr-8" aria-labelledby="lead-title">
             <p className="kicker">The lead story</p>
@@ -124,7 +127,9 @@ export function Hero() {
           </ul>
         </div>
 
-        <nav className="mt-12" aria-labelledby="edition-title">
+        <FrontFeatures />
+
+        <nav className="mt-14" aria-labelledby="edition-title">
           <h2 id="edition-title" className="sec-head">
             <span className="sec-head__tab"><span className="sec-head__swatch" aria-hidden="true" />Inside this edition</span>
           </h2>

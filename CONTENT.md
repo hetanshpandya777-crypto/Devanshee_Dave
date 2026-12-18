@@ -106,3 +106,10 @@ These are self-hosted copies of each organisation's own logo file, downloaded on
 
 ## Humour
 The jokes in the copy (the forecast, the price, the "synergy" correction, the colophon, the section teasers, the advertisement card) are editorial wit. None of them is a claim about her work.
+
+## Front-page features (round 4)
+- **Latest wires ticker:** titles of her 2026 published pieces, taken from the work list.
+- **Editorial offerings:** formats and counts come from work.ts. The "chai" line is a joke.
+- **Meet the writer:** every answer is assembled from her TTP author page (7.5+ years, markets, economy, investments), her Medium bio (verbatim), her bylines, and her Hinglish scripts. The page labels it as assembled from her profiles.
+- **Common inquiries:** answers repeat facts above. "Please do not water the screen" is a joke.
+- **Letters to the editor:** an invitation, with no invented letters. Testimonials and pricing were left out because no source has them.

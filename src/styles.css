@@ -397,3 +397,57 @@ html.intro-seen .intro { display: none; }
 @media (prefers-reduced-motion: reduce) { .vine-breeze { animation: none; } :is(a, button, .group) :is(.arrow, .arrow-ne, .arrow-up, .arrow-down) { transform: none !important; } }
 
 .overview__card--ad { background: repeating-linear-gradient(135deg, transparent 0 9px, color-mix(in srgb, var(--color-ink) 5%, transparent) 9px 10px); border: 1.5px dashed var(--color-ink); border-top-width: 5px; border-top-style: solid; }
+
+/* ───────── Front-page features ───────── */
+/* Wire ticker: transform-only marquee, paused on hover/focus, still under reduced motion. */
+.ticker { display: flex; align-items: stretch; border-bottom: 1px solid var(--color-ink); overflow: hidden; }
+.ticker__label { flex: none; display: flex; align-items: center; background: var(--color-vermilion); color: var(--color-paper); padding: 0.45rem 0.8rem; font-family: var(--font-sans); font-size: 0.6875rem; font-weight: 800; letter-spacing: 0.16em; text-transform: uppercase; }
+.ticker__viewport { overflow: hidden; flex: 1; -webkit-mask-image: linear-gradient(90deg, transparent, #000 4%, #000 96%, transparent); mask-image: linear-gradient(90deg, transparent, #000 4%, #000 96%, transparent); }
+.ticker__track { display: flex; width: max-content; animation: wire 70s linear infinite; }
+.ticker__viewport:hover .ticker__track, .ticker__viewport:focus .ticker__track, .ticker__viewport:focus-within .ticker__track { animation-play-state: paused; }
+.ticker__row { display: flex; flex: none; }
+.ticker__row li { white-space: nowrap; padding: 0.5rem 0 0.5rem 1.5rem; font-size: 0.9375rem; font-weight: 600; letter-spacing: -0.01em; }
+.ticker__row .kicker { color: var(--color-vermilion); margin-right: 0.35rem; }
+.ticker__dot { margin-left: 1.5rem; font-size: 0.6rem; vertical-align: 0.15em; }
+@keyframes wire { to { transform: translateX(-50%); } }
+
+/* Editorial offerings */
+.offers { display: grid; grid-template-columns: 1fr; gap: 1.25rem; }
+@media (min-width: 900px) { .offers { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+.offer { display: flex; flex-direction: column; align-items: center; text-align: center; gap: 0.75rem; border: 1px solid var(--color-ink); padding: 1.1rem 1.25rem 1.4rem; background: var(--color-paper); transition: transform 0.4s var(--ease-page), box-shadow 0.4s var(--ease-page); }
+.offer:hover { transform: translateY(-4px); box-shadow: 6px 6px 0 var(--accent); }
+.offer__head { align-self: stretch; border: 1px solid var(--color-ink); padding: 0.3rem; }
+.offer__icon { width: 4.5rem; height: 4.5rem; color: var(--accent); margin-block: 0.5rem; }
+.offer__name { font-size: 1.45rem; font-weight: 800; letter-spacing: -0.035em; line-height: 1.1; }
+.offer__line { color: var(--color-grey); max-width: 30ch; }
+
+/* Recent clippings band */
+.clips-band { padding: clamp(1.5rem, 3vw, 2.5rem); }
+.clips-band em { font-weight: 400; }
+.clips-band__list { display: grid; grid-template-columns: 1fr; gap: 2rem; margin-top: 1.75rem; }
+@media (min-width: 900px) { .clips-band__list { grid-template-columns: repeat(3, minmax(0, 1fr)); } .clips-band__list li + li { border-left: 1px solid color-mix(in srgb, var(--color-paper) 25%, transparent); padding-left: 2rem; } }
+
+/* The interview */
+.interview { border: 1px solid var(--color-ink); background: var(--color-paper); }
+.interview__title { text-align: center; font-size: clamp(1.8rem, 1.3rem + 2vw, 3rem); font-weight: 800; letter-spacing: -0.04em; padding: 0.6rem 1rem; border-bottom: 3px double var(--color-ink); }
+.interview__tag { position: relative; margin: -2.25rem 1rem 0 auto; width: max-content; max-width: 90%; background: var(--color-paper); border: 1px solid var(--color-ink); padding: 0.4rem 1rem 0.6rem; text-align: center; }
+.interview dt { font-size: 1.05rem; }
+.interview dd { color: var(--color-grey); }
+
+/* The method in brief */
+.method-em { color: #8a5f12; }
+.steps { display: grid; grid-template-columns: 1fr; border-left: 1px solid var(--color-ink); }
+@media (min-width: 640px) { .steps { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (min-width: 1100px) { .steps { grid-template-columns: repeat(5, minmax(0, 1fr)); } }
+.step { display: flex; flex-direction: column; gap: 0.4rem; padding: 1rem 1rem 1.2rem; border-right: 1px solid var(--color-ink); border-bottom: 1px solid var(--color-ink); }
+.step__name { font-weight: 800; font-size: 1.2rem; letter-spacing: -0.03em; }
+.step__name::before { content: ""; display: block; width: 1.6rem; height: 4px; background: var(--color-ochre); margin-bottom: 0.6rem; }
+.step__line { font-size: 0.9375rem; color: var(--color-grey); }
+
+/* Common inquiries */
+.faq__q { display: flex; width: 100%; align-items: center; justify-content: space-between; gap: 1rem; padding: 1rem 0; background: none; border: 0; color: inherit; font: inherit; font-size: 1.1rem; font-weight: 700; letter-spacing: -0.015em; text-align: left; cursor: pointer; min-height: 2.75rem; }
+.faq__q:hover { color: var(--accent); }
+.faq__sign { font-size: 1.5rem; font-weight: 400; line-height: 1; transition: transform 0.35s var(--ease-page); }
+.faq__sign.is-open { transform: rotate(45deg); }
+.faq__a { padding: 0 2.5rem 1.1rem 0; color: var(--color-grey); }
+@media (prefers-reduced-motion: reduce) { .ticker__track { animation: none; } .ticker__viewport { overflow-x: auto; } .offer:hover { transform: none; } }

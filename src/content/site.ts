@@ -124,3 +124,52 @@ export const humour = {
   spiked: 'This page was spiked by the editor.',
   emptyFilter: 'Nothing filed here yet. The intern has been notified.',
 };
+
+/* ───────── Front-page features (every fact traces to CONTENT.md) ───────── */
+
+/** Editorial offerings: what she writes, grouped by form. `formats` match the formats in work.ts; `example` opens in the reader. */
+export const offerings = [
+  {
+    name: 'Long reads & columns',
+    icon: 'nib',
+    line: 'Explainers, analysis and guest columns that take one hard idea and make it obvious.',
+    formats: ['Article', 'Analysis', 'Essay', 'Company blog'],
+    example: 'bonds-vs-fds',
+  },
+  {
+    name: 'Scripts & reels',
+    icon: 'reel',
+    line: 'YouTube and reel scripts in English and Hinglish, written to be said out loud.',
+    formats: ['Video script', 'YouTube script', 'Reel script'],
+    example: 'airline-economics',
+  },
+  {
+    name: 'Newsletters & social',
+    icon: 'letter',
+    line: 'Newsletters, threads and carousels for readers who scroll before they sip their chai.',
+    formats: ['Newsletter', 'Thread', 'Carousel'],
+    example: 'trump-tariffs-thread',
+  },
+] as const;
+
+/** "Meet the writer": every answer is assembled from her own profiles (noted on the page). */
+export const interview = [
+  { q: 'What does she cover?', a: 'Markets, the economy, investments and more, as a financial writer and editor with 7.5+ years of experience.' },
+  { q: 'Why words?', a: '“I like good strong words that mean something, so trying to share some of it.” (her Medium profile)' },
+  { q: 'Where can we read her?', a: 'Trade Treasury Payments, FiDi Times, a guest article in The Financial Express, and on Medium since 2017.' },
+  { q: 'In which languages?', a: 'English, and Hinglish for several of her video scripts.' },
+];
+
+/** Common inquiries (answers are facts from CONTENT.md, or plainly jokes). */
+export const faq = [
+  { q: 'What does she write about?', a: 'Six beats: personal finance, markets and investing, fintech and banking, crypto and blockchain, trade and treasury, and business and advisory writing.' },
+  { q: 'Which formats?', a: 'Long reads, news reports, newsletters, YouTube and reel scripts, threads and carousels.' },
+  { q: 'Can she write in Hinglish?', a: 'Yes. Several of the video scripts in her archive are written in Hinglish.' },
+  { q: 'How do I commission a piece?', a: 'Place a notice in the Classifieds, or write to her directly at devansheedave1995@gmail.com.' },
+  { q: 'Is the ivy real?', a: 'It is drawn live by your browser. Please do not water the screen.' },
+];
+
+export const letters = {
+  head: 'Letters to the editor',
+  body: 'Our letters page is empty and our editor is getting lonely. Have a story she should write, or one she should read? Write in.',
+};

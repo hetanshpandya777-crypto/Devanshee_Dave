@@ -1,7 +1,7 @@
 ---
 // "Off the press": the intro on every full page load (not on in-site page turns). The press prints a run of pages, one per
-// section, that slide out flat on the delivery bed one after another; the last page off is the real page, which slows to
-// a stop, stands up to face the reader and becomes the site. All motion is in styles.css (search "Off the press").
+// section, that slide out flat on the delivery bed one after another; the last page off is the real page: it comes out on
+// top of the pile with its own content running through the press, stops on its masthead, stands up and becomes the site. All motion is in styles.css (search "Off the press").
 // The sheet is .sheet in Base.astro; this file draws the press room behind it and the rollers and bar in front of it.
 // Transform/opacity only; ~2.5s; any click, key, wheel or touch skips it; off under reduced motion.
 import Logo from './Logo.astro';
@@ -9,8 +9,8 @@ import { nav, nameplate } from '../../content/site';
 const run = nav.filter((n) => n.id !== 'front').slice(0, 6);
 const edition = __EDITION__;
 ---
-<div class="pressroom" aria-hidden="true"></div>
-<div class="pressrun" id="intro" aria-hidden="true">
+<!-- The room and the run of pages sit below the real page (.sheet), so the front page always comes out on top. -->
+<div class="pressroom" aria-hidden="true">
   <div class="press-feed">
     {run.map((n, i) => (
       <div class="press-page" style={`--i:${i};--sa:var(--color-${n.accent})`}>
@@ -22,6 +22,8 @@ const edition = __EDITION__;
       </div>
     ))}
   </div>
+</div>
+<div class="pressrun" id="intro" aria-hidden="true">
   <div class="press-body"></div>
   <div class="press-nip"><span class="press-roll press-roll--back"><span></span></span><span class="press-roll press-roll--front"><span></span></span></div>
   <div class="pressbar">

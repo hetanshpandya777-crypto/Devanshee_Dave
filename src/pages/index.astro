@@ -216,12 +216,11 @@ const offerCount = (formats: readonly string[]) => work.filter((w) => formats.in
         <ol class="steps">{approach.map((s) => <li class="step"><span class="step__name">{s.name}</span><span class="step__line">{(s.text.match(/^[^.?]+[.?]/) ?? [s.text])[0]}</span></li>)}</ol>
       </section>
 
-      <section class="mt-14 grid grid-cols-1 gap-8 lg:grid-cols-12" aria-labelledby="faq-title">
-        <div class="lg:col-span-8" data-accent="teal">
-          <h2 id="faq-title" class="border-b-4 border-ink pb-3 text-[clamp(1.8rem,1.3rem+2vw,3rem)] font-[680] tracking-[-0.04em]">Common <em>inquiries</em></h2>
-          <div>{faq.map((f, i) => <details class="faq" open={i === 0}><summary class="faq__q">{f.q}<span class="faq__sign" aria-hidden="true">+</span></summary><p class="faq__a">{f.a}</p></details>)}</div>
-        </div>
-        <aside class="ad ad--double self-start lg:col-span-4" data-accent="vermilion" aria-labelledby="letters-title">
+      <!-- The heading sits on its own row, so the questions and the Letters box start on the same line. -->
+      <section class="mt-14 grid grid-cols-1 gap-x-8 gap-y-6 lg:grid-cols-12" aria-labelledby="faq-title" data-accent="teal">
+        <h2 id="faq-title" class="border-b-4 border-ink pb-3 text-[clamp(1.8rem,1.3rem+2vw,3rem)] font-[680] tracking-[-0.04em] lg:col-span-8">Common <em>inquiries</em></h2>
+        <div class="faq-list lg:col-span-8 lg:row-start-2">{faq.map((f, i) => <details class="faq" open={i === 0}><summary class="faq__q">{f.q}<span class="faq__sign" aria-hidden="true">+</span></summary><p class="faq__a">{f.a}</p></details>)}</div>
+        <aside class="ad ad--double self-start lg:col-span-4 lg:col-start-9 lg:row-start-2" data-accent="vermilion" aria-labelledby="letters-title">
           <p id="letters-title" class="ad__head">{letters.head}</p>
           <p class="text-center text-[1.15rem] italic">{letters.body}</p>
           <div class="mt-5 text-center"><a href={url('contact/')} class="btn btn-solid">Write in <span class="arrow" aria-hidden="true">→</span></a></div>

@@ -760,7 +760,7 @@ html:not(.intro-seen):not(.press-go) .sheet::after { animation-play-state: pause
 /* Breathing room between the last section of a page and the back page, so they never look joined. */
 .sheet > footer.backpage { margin-top: clamp(4rem, 8vw, 7.5rem); }
 /* Contact icons on the back page: line drawings in round buttons. */
-.footer-icons { display: flex; gap: 0.6rem; margin-top: 1.25rem; }
+.footer-icons { display: flex; flex-wrap: wrap; gap: 0.6rem; }
 @media (min-width: 768px) { .footer-icons { justify-content: flex-end; } }
 .footer-icon { display: grid; place-items: center; width: 2.9rem; height: 2.9rem; border: 1px solid color-mix(in srgb, var(--color-paper) 55%, transparent); border-radius: 50%; color: var(--color-paper); transition: background-color 0.25s, color 0.25s, border-color 0.25s; }
 .footer-icon svg { width: 1.3rem; height: 1.3rem; fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
@@ -774,6 +774,7 @@ html:not(.intro-seen):not(.press-go) .sheet::after { animation-play-state: pause
 .reg::before, .reg::after { content: ""; position: absolute; background: currentColor; }
 .reg::before { left: 50%; top: -0.35rem; bottom: -0.35rem; width: 1px; } .reg::after { top: 50%; left: -0.35rem; right: -0.35rem; height: 1px; }
 details.faq { border-bottom: 1px solid var(--color-hair); }
+@media (min-width: 1024px) { .faq-list, .faq-list + .ad { margin-top: -1.5rem; } }
 details.faq summary { list-style: none; } details.faq summary::-webkit-details-marker { display: none; }
 details.faq[open] .faq__sign { transform: rotate(45deg); }
 

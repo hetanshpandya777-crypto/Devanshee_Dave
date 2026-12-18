@@ -130,3 +130,6 @@ The jokes in the copy (the forecast, the price, the "synergy" correction, the co
 
 ## Front-page glossary (round 6)
 - "Jargon, in plain words" replaces the composing room. Its ten definitions (`glossary` in `src/content/site.ts`) are quoted word for word from her own pieces (portfolio samples and her Medium essays), each linked to the article page it comes from. A build-time check matched every quote against the stored text; the flash-crash line is an excerpt, marked with ellipses.
+
+## Phone (round 7)
+- +91 95377 58451, supplied by the site owner on 19 December 2026. Used only by the footer's WhatsApp (wa.me) and Call (tel:) icons.

@@ -1,33 +1,14 @@
 ---
-// "Press running": the intro on every full page load (not on in-site page turns). A paper web of her paper races
-// through the rollers, the press slows (the counter falls), the sheet stops on her front page and rolls up off the top.
-// Transform/opacity only; ~2.6s; any click or key skips it; the page is already rendered underneath; off under reduced motion.
-import { hero, nameplate } from '../../content/site';
+// "Off the press": the intro on every full page load (not on in-site page turns). The real page is the paper: it runs
+// out of the press between the rollers, slows as the counter falls, then tips up to face the reader and becomes the site.
+// The sheet is .sheet in Base.astro; this file draws the press room behind it and the rollers and bar in front of it.
+// Transform/opacity only; ~2.5s; any click, key, wheel or touch skips it; off under reduced motion.
 import Logo from './Logo.astro';
 const edition = __EDITION__;
-const sheets = Array.from({ length: 7 });
 ---
-<div class="pressrun" id="intro" aria-hidden="true" transition:persist="intro">
-  <div class="press3d">
-    <div class="press3d__roller press3d__roller--top"><span></span></div>
-    <div class="press3d__web">
-      <div class="press3d__track">
-        {sheets.map((_, i) => (
-          <div class={`press3d__sheet ${i === sheets.length - 1 ? 'is-last' : ''}`}>
-            <p class="ps-kicker">The</p>
-            <p class="ps-name">{nameplate.name}</p>
-            <p class="ps-kicker">Dispatch · Edition No. {edition}</p>
-            <div class="ps-rule"></div>
-            <p class="ps-head">{hero.headline[0]}</p>
-            <p class="ps-band">{hero.headline[1]}</p>
-            <div class="ps-cols"><span></span><span></span><span></span></div>
-          </div>
-        ))}
-      </div>
-    </div>
-    <div class="press3d__roller press3d__roller--bottom"><span></span></div>
-    <div class="press3d__streaks"></div>
-  </div>
+<div class="pressroom" aria-hidden="true"></div>
+<div class="pressrun" id="intro" aria-hidden="true">
+  <div class="press-nip"><span class="press-roll press-roll--back"><span></span></span><span class="press-roll press-roll--front"><span></span></span></div>
   <div class="pressbar">
     <span class="pressbar__brand"><Logo size="1.9rem" rim={false} /> The Dispatch</span>
     <span class="pressbar__status" data-edition={edition}><span class="pressbar__dot"></span>Press running, <strong data-press-count>12,400</strong> copies an hour</span>

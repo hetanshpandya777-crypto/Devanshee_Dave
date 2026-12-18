@@ -28,31 +28,38 @@ const facts = [
   <section class="section pt-6" aria-labelledby="about-title">
     <div class="wrap">
       <SecHead id="about" dek="Features" />
-      <div class="papercut" data-scene data-live aria-hidden="true">
-        {layers.map((l, k) => (
-          <div class={`papercut__layer tone-${l.tone}`} style={`--z:${l.z};--k:${k}`}>
-            <Vine segs={l.segs} leaves={leaves(9 + k, 1.7 - k * 0.15)} viewBox="0 0 500 380" className="papercut__svg" />
-          </div>
-        ))}
-        <p class="papercut__caption kicker">Paper-cut ivy</p>
+      <!-- The cover: the paper-cut ivy is the backdrop, with the headline, portrait and statement pasted over it. -->
+      <div class="profile-cover mt-6">
+        <div class="papercut papercut--bg" data-scene data-live aria-hidden="true">
+          {layers.map((l, k) => (
+            <div class={`papercut__layer tone-${l.tone}`} style={`--z:${l.z};--k:${k}`}>
+              <Vine segs={l.segs} leaves={leaves(9 + k, 1.7 - k * 0.15)} viewBox="0 0 500 380" fit="xMidYMid slice" className="papercut__svg" />
+            </div>
+          ))}
+        </div>
+        <div class="profile-cover__in">
+          <h1 id="about-title" class="sec-title profile-cover__title"><span>Good, strong <em>words</em></span></h1>
+          <figure class="profile-cover__photo">
+            <picture class="photo">
+              <source type="image/avif" srcset={`${url('img/portrait-320.avif')} 320w, ${url('img/portrait-384.avif')} 384w`} sizes="(min-width: 768px) 24rem, 90vw" />
+              <source type="image/webp" srcset={`${url('img/portrait-320.webp')} 320w, ${url('img/portrait-384.webp')} 384w`} sizes="(min-width: 768px) 24rem, 90vw" />
+              <img src={url('img/portrait-384.jpg')} width="384" height="480" alt={about.portraitAlt} decoding="async" />
+            </picture>
+            <figcaption class="caption">Devanshee Dave.</figcaption>
+          </figure>
+          <blockquote class="profile-cover__quote"><p class="pull"><span class="q">“</span>{about.statement}<span class="q">”</span></p><footer class="label mt-3">{about.statementSource}</footer></blockquote>
+        </div>
+        <p class="papercut__caption kicker" aria-hidden="true">Paper-cut ivy</p>
       </div>
-      <h1 id="about-title" class="sec-title mt-8">Good, strong <em>words</em></h1>
-      <div class="mt-10 grid grid-cols-1 gap-10 md:grid-cols-12">
-        <figure class="md:col-span-5 lg:col-span-4">
-          <picture class="photo">
-            <source type="image/avif" srcset={`${url('img/portrait-320.avif')} 320w, ${url('img/portrait-384.avif')} 384w`} sizes="(min-width: 768px) 24rem, 90vw" />
-            <source type="image/webp" srcset={`${url('img/portrait-320.webp')} 320w, ${url('img/portrait-384.webp')} 384w`} sizes="(min-width: 768px) 24rem, 90vw" />
-            <img src={url('img/portrait-384.jpg')} width="384" height="480" alt={about.portraitAlt} decoding="async" />
-          </picture>
-          <figcaption class="caption">Devanshee Dave.</figcaption>
-          <p class="kicker mt-6">The facts</p>
+      <div class="mt-12 grid grid-cols-1 gap-10 md:grid-cols-12">
+        <div class="md:col-span-5 lg:col-span-4">
+          <p class="kicker">The facts</p>
           <dl class="factbox mt-2">
             {facts.map(([k, v]) => <div><dt>{k}</dt><dd>{v}</dd></div>)}
           </dl>
-        </figure>
+        </div>
         <div class="md:col-span-7 lg:col-span-8">
-          <blockquote><p class="pull"><span class="q">“</span>{about.statement}<span class="q">”</span></p><footer class="label mt-3">{about.statementSource}</footer></blockquote>
-          <div class="story columns-2 dropcap mt-8">
+          <div class="story columns-2 dropcap">
             {about.paragraphs.map((p, i) => <p class={i ? 'mt-4' : ''}>{withLinks(p).map((s) => s.href ? <a href={s.href} target="_blank" rel="noopener" class="link-under">{s.text}<span class="sr-only"> (opens in a new tab)</span></a> : s.text)}</p>)}
           </div>
           <div class="mt-8 flex flex-wrap gap-3">

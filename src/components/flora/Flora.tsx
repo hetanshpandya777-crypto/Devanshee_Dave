@@ -95,15 +95,17 @@ export interface VineProps {
   style?: CSSProperties;
   /** Lean toward the pointer (sets --lean on the svg). */
   lean?: boolean;
+  /** preserveAspectRatio, e.g. 'xMidYMid slice' to fill a panel of any shape. */
+  fit?: string;
   children?: ReactNode;
 }
 
-export function Vine({ segs, leaves, roses = [], viewBox, className = '', style, lean = false, children }: VineProps) {
+export function Vine({ segs, leaves, roses = [], viewBox, className = '', style, lean = false, fit, children }: VineProps) {
   const ref = useRef<SVGSVGElement>(null);
   useLive(ref);
   useLean(ref, lean);
   return (
-    <svg ref={ref} className={`ivy ivy-grow ${className}`} viewBox={viewBox} aria-hidden="true" focusable="false" style={style}>
+    <svg ref={ref} className={`ivy ivy-grow ${className}`} viewBox={viewBox} preserveAspectRatio={fit} aria-hidden="true" focusable="false" style={style}>
       <g className="stem-g">
         <path className="stem" d={pathOf(segs)} />
       </g>

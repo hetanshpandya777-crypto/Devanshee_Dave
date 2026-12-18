@@ -4,13 +4,16 @@ import { reducedMotion } from '../lib/hooks';
 import { LEAF, VEINS } from './flora/Flora';
 import { SectionHead } from './ui/SectionHead';
 
-interface Leaf { i: number; rot: number; s: number }
-interface Vine { pts: number[]; gen: number; ph: number; a: number; life: number; since: number; side: number; alive: boolean; leaves: Leaf[] }
-interface Bloom { v: number; i: number; s: number }
+interface Leaf { i: number; rot: number; s: number; born: number }
+interface Vine {
+  pts: number[]; gen: number; ph: number; dir: number; amp: number; freq: number; side: number;
+  a: number; len: number; max: number; nextLeaf: number; nextBranch: number; alive: boolean; leaves: Leaf[]; w: number;
+}
+interface Bloom { v: number; i: number; s: number; born: number }
 
-const MAX_VINES = 26;
-const BUDGET = 1700; // growth steps per planting
+const MAX_VINES = 48;
 const STEP = 2;
+const rnd = (a: number, b: number) => a + Math.random() * (b - a);
 
 /** The Garden: engraved ivy that grows, then keeps living. Stems sway in a breeze, leaves flutter, the ivy bends away
     from the pointer, and a click or tap plants a new sprig. Still and fully grown under reduced motion. */
@@ -27,7 +30,7 @@ function useGarden(canvasRef: React.RefObject<HTMLCanvasElement | null>, replant
     const veinPath = new Path2D(VEINS);
     const still = reducedMotion();
 
-    let W = 0, H = 0, vines: Vine[] = [], blooms: Bloom[] = [], steps = 0, budget = BUDGET, raf = 0, live = false, leafCount = 0, tick = 0;
+    let W = 0, H = 0, vines: Vine[] = [], blooms: Bloom[] = [], steps = 0, budget = Infinity, raf = 0, live = false, leafCount = 0, tick = 0;
     const t0 = performance.now();
     const pointer = { x: -999, y: -999, on: false };
 
@@ -37,40 +40,51 @@ function useGarden(canvasRef: React.RefObject<HTMLCanvasElement | null>, replant
       canvas.width = Math.round(W * dpr); canvas.height = Math.round(H * dpr);
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     };
-    const vine = (x: number, y: number, a: number, gen: number, life: number): Vine => ({ pts: [x, y], gen, ph: Math.random() * 10, a, life, since: 0, side: Math.random() < 0.5 ? 1 : -1, alive: true, leaves: [] });
+    // Each stem follows a smooth meander (a sine of the distance grown), so stems wave gracefully and never knot.
+    // Main stems rise from the soil; side shoots leave them at an angle, arc outwards and curl at the tip.
+    const vine = (x: number, y: number, dir: number, gen: number, max: number, side = 1, w = 2): Vine => ({
+      pts: [x, y], gen, ph: rnd(0, 6.28), dir, amp: gen ? rnd(0.12, 0.22) : rnd(0.16, 0.26), freq: gen ? rnd(0.018, 0.03) : rnd(0.006, 0.011),
+      side, a: dir, len: 0, max, nextLeaf: rnd(10, 20), nextBranch: rnd(70, 110), alive: true, leaves: [], w,
+    });
     const seed = () => {
-      vines = []; blooms = []; steps = 0; budget = BUDGET; leafCount = 0;
-      const n = Math.max(4, Math.round(W / 230));
-      for (let i = 0; i < n; i++) vines.push(vine(((i + 0.5) / n) * W + (Math.random() - 0.5) * 60, H + 4, -Math.PI / 2 + (Math.random() - 0.5) * 0.5, 0, 700 + Math.random() * 300));
-      vines.push(vine(-4, H * 0.35, 0.1, 0, 520), vine(W + 4, H * 0.6, Math.PI - 0.1, 0, 520));
+      vines = []; blooms = []; steps = 0; budget = Infinity; leafCount = 0;
+      const n = Math.max(3, Math.round(W / 190));
+      for (let i = 0; i < n; i++) {
+        const x = ((i + 0.5) / n) * W + rnd(-0.12, 0.12) * (W / n);
+        vines.push(vine(x, H + 4, -Math.PI / 2 + rnd(-0.12, 0.12), 0, H * rnd(0.55, 0.92), i % 2 ? 1 : -1, rnd(1.8, 2.3)));
+      }
     };
 
-    // Growth: each living vine adds one point per step.
+    // Growth: each living stem adds one point per step.
     const grow = (time: number) => {
       const born: Vine[] = [];
       vines.forEach((v, vi) => {
         if (!v.alive) return;
         const n = v.pts.length;
         const x = v.pts[n - 2], y = v.pts[n - 1];
-        let turn = Math.sin(time * 0.6 + v.ph) * 0.02 + (Math.random() - 0.5) * 0.1;
-        const up = Math.atan2(Math.sin(-Math.PI / 2 - v.a), Math.cos(-Math.PI / 2 - v.a));
-        turn += up * 0.012;
-        if (pointer.on) {
-          const dist = Math.hypot(pointer.x - x, pointer.y - y);
-          let d = Math.atan2(pointer.y - y, pointer.x - x) - v.a;
-          d = Math.atan2(Math.sin(d), Math.cos(d));
-          turn += dist > 90 ? d * 0.05 : -Math.sign(d || 1) * 0.07;
-        }
-        v.a += turn;
+        const t = v.len / v.max;
+        // Meander about the stem's direction; shoots curl over at the tip like a tendril.
+        v.a = v.dir + v.amp * Math.sin(v.len * v.freq + v.ph) + (v.gen ? v.side * 2.4 * t ** 3 : v.side * 0.35 * t ** 2);
         const nx = x + Math.cos(v.a) * STEP, ny = y + Math.sin(v.a) * STEP;
         v.pts.push(nx, ny);
-        v.since += STEP; v.life -= 1;
-        if (v.since > 34 + Math.random() * 16 && leafCount < 320) {
-          leafCount++; v.side = -v.side; v.leaves.push({ i: v.pts.length / 2 - 1, rot: v.a + Math.PI / 2 + v.side * 1.1, s: Math.max(0.3, 0.6 - v.gen * 0.07) }); v.since = 0;
+        v.len += STEP;
+        if (v.len >= v.nextLeaf && leafCount < 320 && t < 0.97) {
+          leafCount++;
+          const side = v.leaves.length % 2 ? 1 : -1;
+          const s = (v.gen ? 0.42 : 0.6) * (1 - t * 0.45);
+          v.leaves.push({ i: v.pts.length / 2 - 1, rot: v.a + Math.PI / 2 + side * rnd(0.85, 1.15), s, born: time });
+          v.nextLeaf = v.len + (v.gen ? rnd(14, 20) : rnd(20, 28));
         }
-        if (Math.random() < 0.004 && vines.length + born.length < MAX_VINES) born.push(vine(nx, ny, v.a + (Math.random() < 0.5 ? -1 : 1) * (0.7 + Math.random() * 0.5), v.gen + 1, v.life * 0.7));
-        if (Math.random() < 0.0014 && blooms.length < 6 && v.gen > 0) blooms.push({ v: vi, i: v.pts.length / 2 - 1, s: 0.7 + Math.random() * 0.3 });
-        if (v.life <= 0 || nx < -30 || nx > W + 30 || ny < -30 || ny > H + 30) v.alive = false;
+        if (v.gen === 0 && v.len >= v.nextBranch && t < 0.8 && vines.length + born.length < MAX_VINES) {
+          const side = (v.nextBranch | 0) % 2 ? 1 : -1;
+          born.push(vine(nx, ny, v.a + side * rnd(0.6, 0.85), 1, rnd(70, 150) * (1 - t * 0.4), side, v.w * 0.55));
+          v.nextBranch = v.len + rnd(90, 140);
+        }
+        if (v.len >= v.max || nx < -30 || nx > W + 30 || ny < -30) {
+          v.alive = false;
+          // A rose opens at the end of some shoots.
+          if (v.gen === 1 && blooms.length < 7 && Math.random() < 0.35) blooms.push({ v: vi, i: v.pts.length / 2 - 1, s: rnd(0.6, 0.85), born: time });
+        }
       });
       vines.push(...born);
       steps++;
@@ -114,43 +128,58 @@ function useGarden(canvasRef: React.RefObject<HTMLCanvasElement | null>, replant
       ctx.restore();
     };
 
+    const grownIn = (born: number, time: number) => (still ? 1 : Math.min(1, Math.max(0, (time - born) / 0.7)) ** 0.6);
     const render = (time: number) => {
       ctx.clearRect(0, 0, W, H);
       ctx.strokeStyle = ink; ctx.lineCap = 'round'; ctx.lineJoin = 'round';
+      // Stems taper from the root to the tip: drawn in short runs, each a little finer than the last.
       for (const v of vines) {
         const n = v.pts.length / 2;
         if (n < 2) continue;
-        ctx.lineWidth = Math.max(0.55, 1.8 - v.gen * 0.4);
-        ctx.beginPath();
-        for (let k = 0; k < n; k += 2) { const [x, y] = at(v, k, time); if (k === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y); }
-        const [lx, ly] = at(v, n - 1, time); ctx.lineTo(lx, ly);
-        ctx.stroke();
+        const RUN = 16;
+        let [px, py] = at(v, 0, time);
+        for (let k0 = 0; k0 < n - 1; k0 += RUN) {
+          const k1 = Math.min(n - 1, k0 + RUN);
+          ctx.lineWidth = Math.max(0.5, v.w * (1 - (k0 / Math.max(n, v.max / STEP)) * 0.75));
+          ctx.beginPath(); ctx.moveTo(px, py);
+          for (let k = k0 + 2; k <= k1; k += 2) { [px, py] = at(v, k, time); ctx.lineTo(px, py); }
+          if ((k1 - k0) % 2) { [px, py] = at(v, k1, time); ctx.lineTo(px, py); }
+          ctx.stroke();
+        }
       }
-      for (const v of vines) for (const l of v.leaves) { const [x, y] = at(v, l.i, time); drawLeaf(x, y, l.rot + Math.sin(time * 1.6 + l.i * 0.37) * 0.14, l.s); }
-      for (const b of blooms) { const v = vines[b.v]; if (!v) continue; const [x, y] = at(v, b.i, time); drawRose(x, y, b.s, Math.sin(time * 0.5 + b.i) * 0.25); }
+      for (const v of vines) for (const l of v.leaves) {
+        const g = grownIn(l.born, time);
+        if (g <= 0) continue;
+        const [x, y] = at(v, l.i, time);
+        drawLeaf(x, y, l.rot + Math.sin(time * 1.4 + l.i * 0.37) * 0.1, l.s * g);
+      }
+      for (const b of blooms) { const v = vines[b.v]; if (!v) continue; const [x, y] = at(v, b.i, time); drawRose(x, y, b.s * grownIn(b.born, time), Math.sin(time * 0.5 + b.i) * 0.25); }
     };
 
     const frame = () => {
       raf = 0;
       if (!live) return;
       const time = (performance.now() - t0) / 1000;
-      const n = steps < 380 ? 10 : 2; // the first stretch grows quickly, then a living pace
-      for (let k = 0; k < n && steps < budget; k++) grow(time);
+      for (let k = 0; k < 4 && steps < budget; k++) grow(time); // about 240px a second: you can watch it climb
       // Fully grown and nobody touching it: a gentle 30 fps breeze is plenty.
       if (steps < budget || pointer.on || (tick++ & 1) === 0) render(time);
       raf = requestAnimationFrame(frame);
     };
-    const growAll = () => { while (steps < budget) grow(0); render(0); };
+    const growAll = () => { while (steps < budget && steps < 5000) grow(0); render(0); };
     const start = () => { if (still) growAll(); else if (!raf && live) raf = requestAnimationFrame(frame); };
 
     const local = (e: PointerEvent) => { const r = canvas.getBoundingClientRect(); return { x: e.clientX - r.left, y: e.clientY - r.top }; };
     const onMove = (e: PointerEvent) => { const p = local(e); pointer.x = p.x; pointer.y = p.y; pointer.on = true; };
     const onLeave = () => { pointer.on = false; };
+    // A click plants a sprig: a short stem that climbs from the spot, puts out a pair of shoots and flowers.
     const onDown = (e: PointerEvent) => {
       const p = local(e);
-      for (let k = 0; k < 3; k++) vines.push(vine(p.x, p.y, Math.random() * Math.PI * 2, 1, 160 + Math.random() * 120));
-      blooms.push({ v: vines.length - 1, i: 0, s: 0.9 });
-      budget = Math.max(budget, steps + 300);
+      if (vines.length >= MAX_VINES + 24) vines.splice(0, 3);
+      const sprig = vine(p.x, p.y, -Math.PI / 2 + rnd(-0.25, 0.25), 0, rnd(90, 150), Math.random() < 0.5 ? 1 : -1, 1.3);
+      sprig.nextBranch = rnd(30, 50);
+      vines.push(sprig);
+      blooms.push({ v: vines.length - 1, i: 0, s: 0.75, born: (performance.now() - t0) / 1000 });
+      budget = Infinity;
       if (still) growAll();
     };
     const host = canvas.parentElement!;
@@ -186,12 +215,12 @@ export function Garden() {
           <div className="p-4 sm:p-8 lg:p-12">
             <div className="garden__panel">
               <h2 id="garden-title" className="sec-title garden__title">The <em>garden</em></h2>
-              <p className="mt-5 text-[1.1rem] italic">{offBeat.intro} Click anywhere to plant a sprig.</p>
+              <p className="mt-5 text-[1.1rem] italic">{offBeat.intro} Click or tap anywhere to plant a sprig.</p>
               <ul className="mt-6 border-t border-ink">
                 {offBeat.pieces.map((p) => (
                   <li key={p.url} className="border-b border-hair">
                     <a href={p.url} target="_blank" rel="noopener" className="group block py-4 no-underline">
-                      <span className="block text-item leading-snug font-semibold transition-colors group-hover:text-[var(--accent)]">{p.title}</span>
+                      <span className="block text-item leading-snug font-[560] transition-colors group-hover:text-[var(--accent)]">{p.title}</span>
                       <span className="kicker text-grey">{p.where}, {p.date} <span className="arrow-ne" aria-hidden="true">↗</span></span>
                       <span className="sr-only"> (opens in a new tab)</span>
                     </a>

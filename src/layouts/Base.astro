@@ -62,23 +62,37 @@ const pageTurn = {
     <link rel="sitemap" href={url('sitemap-index.xml')} />
     <link rel="preload" href={url('fonts/montserrat-var.woff2')} as="font" type="font/woff2" crossorigin />
     <link rel="preload" href={url('fonts/pinyon-script.woff2')} as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href={url('fonts/newsreader-var-italic.woff2')} as="font" type="font/woff2" crossorigin />
     {jsonld && <script type="application/ld+json" set:html={JSON.stringify(jsonld)} />}
     <script is:inline>
       // The press-run intro plays on every full page load (refreshes included), never under reduced motion.
-      if (matchMedia('(prefers-reduced-motion: reduce)').matches) document.documentElement.classList.add('intro-seen');
+      // Also skipped when the address points at a spot on the page (#...), so the jump is not fought by the press.
+      if (matchMedia('(prefers-reduced-motion: reduce)').matches || location.hash) document.documentElement.classList.add('intro-seen');
       // View transitions replace <html>'s attributes on every page turn: keep the intro from replaying.
       document.addEventListener('astro:after-swap', () => document.documentElement.classList.add('intro-seen'));
+      // The press waits (rollers spinning) until the type is in, at most 2s, so the page never reflows while it runs.
+      (function () {
+        var h = document.documentElement, go;
+        window.__pressGo = new Promise(function (r) { go = function () { h.classList.add('press-go'); r(); }; });
+        if (h.classList.contains('intro-seen')) return go();
+        var f = document.fonts;
+        if (f && f.load) Promise.all([f.load('600 1em Montserrat'), f.load('italic 400 1em Newsreader'), f.load('1em "Pinyon Script"')]).then(go, go);
+        else go();
+        setTimeout(go, 2000);
+      })();
     </script>
     <ClientRouter />
   </head>
   <body data-accent={item.accent}>
     <a href="#main" class="skip-link">Skip to content</a>
     <Loader />
-    <Header section={section} folio={folio} />
-    <main id="main" tabindex="-1" class="outline-none" data-accent={item.accent} transition:animation={pageTurn}>
-      <slot />
-    </main>
-    <Footer folio={folio} />
+    <div class="sheet">
+      <Header section={section} folio={folio} />
+      <main id="main" tabindex="-1" class="outline-none" data-accent={item.accent} transition:animation={pageTurn}>
+        <slot />
+      </main>
+      <Footer folio={folio} />
+    </div>
     <div class="vine-progress" aria-hidden="true" transition:persist="vine"></div>
     <script>
       import '../scripts/site.ts';

@@ -4,6 +4,7 @@ import Dateline from '../components/astro/Dateline.astro';
 import { Vine, Fleuron, type Seg } from '../components/flora/Flora';
 import { about, approach, faq, hero, humour, interview, letters, nameplate, nav, offerings, person, topics } from '../content/site';
 import { allWork, FEATURE } from '../lib/work';
+import ComposingStick from '../components/islands/ComposingStick';
 import { url } from '../lib/url';
 import { SITE, BASE } from '../../site.config';
 
@@ -24,7 +25,6 @@ const logos = [
 ];
 const sprig: Seg[] = [[100, 70, 80, 50, 50, 80, 20, 58], [20, 58, 10, 52, 4, 44, 0, 38]];
 const sprigLeaves = [0.1, 0.25, 0.42, 0.6, 0.78, 0.92].map((t, i) => ({ t, side: (i % 2 ? 1 : -1) as 1 | -1, s: 0.62 - t * 0.12 }));
-const sorts = 'PLAIN WORDS'.split('');
 const home = `${SITE}${BASE}/`;
 const jsonld = {
   '@context': 'https://schema.org', '@type': 'Person', name: person.name, jobTitle: person.role,
@@ -128,18 +128,14 @@ const offerCount = (formats: readonly string[]) => work.filter((w) => formats.in
         </div>
       </div>
 
-      <!-- 3D set piece: the composing stick. Sorts are cast mirror-image, as real type is; point at one to print it the right way round. -->
+      <!-- 3D set piece: the composing stick. Visitors set their own line (mirror-image, as real type is) and pull a proof. -->
       <section class="stick-scene" data-scene aria-labelledby="stick-title">
         <div class="stick-scene__copy">
           <p class="kicker">From the composing room</p>
-          <h2 id="stick-title" class="text-[clamp(1.6rem,1.2rem+1.6vw,2.6rem)] font-extrabold tracking-[-0.04em]">Every line is <em>set by hand</em></h2>
-          <p class="mt-2 text-grey">Type is cast backwards. Hover or tap a sort to print it the right way round.</p>
+          <h2 id="stick-title" class="text-[clamp(1.6rem,1.2rem+1.6vw,2.6rem)] font-[680] tracking-[-0.04em]">Every line is <em>set by hand</em></h2>
+          <p class="mt-2 text-grey">Metal type is cast backwards, so a line sits mirror-image in the stick. Set a line of your own, then pull a proof to see it printed the right way round.</p>
         </div>
-        <div class="stick" aria-hidden="true">
-          {sorts.map((ch, i) => ch === ' ' ? <span class="sort sort--space" /> : (
-            <span class="sort" tabindex="-1" style={`--i:${i}`}><span class="sort__face">{ch}</span><span class="sort__top" /><span class="sort__side" /></span>
-          ))}
-        </div>
+        <ComposingStick client:visible />
       </section>
 
       <Fleuron className="mt-12" />
@@ -173,14 +169,14 @@ const offerCount = (formats: readonly string[]) => work.filter((w) => formats.in
 
       <section class="clips-band on-dark mt-14" aria-labelledby="recent-title">
         <div class="flex flex-wrap items-baseline justify-between gap-4 border-b border-paper/30 pb-4">
-          <h2 id="recent-title" class="text-[clamp(1.8rem,1.3rem+2vw,3rem)] font-extrabold tracking-[-0.04em]">Recent <em>clippings</em></h2>
+          <h2 id="recent-title" class="text-[clamp(1.8rem,1.3rem+2vw,3rem)] font-[680] tracking-[-0.04em]">Recent <em>clippings</em></h2>
           <a href={url('work/')} class="kicker link-draw">The full archive <span class="arrow" aria-hidden="true">→</span></a>
         </div>
         <ul class="clips-band__list">
           {clippings.map((w) => (
             <li>
               <p class="kicker opacity-80">{w.data.outlet}</p><p class="kicker mt-1 opacity-60">{w.data.date}</p>
-              <h3 class="mt-3 text-[1.3rem] leading-snug font-bold tracking-[-0.02em]"><a href={url(`work/${w.id}/`)} class="link-draw">{w.data.title}</a></h3>
+              <h3 class="mt-3 text-[1.3rem] leading-snug font-semibold tracking-[-0.02em]"><a href={url(`work/${w.id}/`)} class="link-draw">{w.data.title}</a></h3>
               <p class="mt-3 text-[0.975rem] opacity-85">{w.data.summary}</p>
             </li>
           ))}
@@ -196,11 +192,11 @@ const offerCount = (formats: readonly string[]) => work.filter((w) => formats.in
               <source type="image/webp" srcset={`${url('img/portrait-320.webp')} 320w, ${url('img/portrait-384.webp')} 384w`} sizes="(min-width: 768px) 20rem, 90vw" />
               <img src={url('img/portrait-384.jpg')} width="384" height="480" alt={about.portraitAlt} loading="lazy" decoding="async" />
             </picture>
-            <figcaption class="interview__tag"><span class="block font-[family-name:var(--font-black)] text-[1.9rem] leading-tight">Devanshee Dave</span><span class="kicker">Financial writer and editor</span></figcaption>
+            <figcaption class="interview__tag"><span class="block font-[family-name:var(--font-[760])] text-[1.9rem] leading-tight">Devanshee Dave</span><span class="kicker">Financial writer and editor</span></figcaption>
           </figure>
           <div class="md:col-span-8">
             <p class="kicker">Exclusive interview*</p>
-            <dl class="mt-4 space-y-5">{interview.map((x) => <div><dt class="font-bold">Q. {x.q}</dt><dd class="mt-1 text-grey">{x.a}</dd></div>)}</dl>
+            <dl class="mt-4 space-y-5">{interview.map((x) => <div><dt class="font-semibold">Q. {x.q}</dt><dd class="mt-1 text-grey">{x.a}</dd></div>)}</dl>
             <p class="label mt-6 italic">*Answers assembled from her own author pages and profiles. She was busy writing.</p>
             <a href={url('about/')} class="btn btn-line mt-6">Read the profile, page C1 <span class="arrow" aria-hidden="true">→</span></a>
           </div>
@@ -209,7 +205,7 @@ const offerCount = (formats: readonly string[]) => work.filter((w) => formats.in
 
       <section class="mt-14" aria-labelledby="brief-method">
         <div class="flex flex-wrap items-baseline justify-between gap-4 border-b-4 border-ink pb-3">
-          <h2 id="brief-method" class="text-[clamp(1.8rem,1.3rem+2vw,3rem)] font-extrabold tracking-[-0.04em]">The <em class="method-em">methodology</em></h2>
+          <h2 id="brief-method" class="text-[clamp(1.8rem,1.3rem+2vw,3rem)] font-[680] tracking-[-0.04em]">The <em class="method-em">methodology</em></h2>
           <a href={url('approach/')} class="kicker link-draw">The Editorial, page E1 <span class="arrow" aria-hidden="true">→</span></a>
         </div>
         <ol class="steps">{approach.map((s) => <li class="step"><span class="step__name">{s.name}</span><span class="step__line">{(s.text.match(/^[^.?]+[.?]/) ?? [s.text])[0]}</span></li>)}</ol>
@@ -217,7 +213,7 @@ const offerCount = (formats: readonly string[]) => work.filter((w) => formats.in
 
       <section class="mt-14 grid grid-cols-1 gap-8 lg:grid-cols-12" aria-labelledby="faq-title">
         <div class="lg:col-span-8" data-accent="teal">
-          <h2 id="faq-title" class="border-b-4 border-ink pb-3 text-[clamp(1.8rem,1.3rem+2vw,3rem)] font-extrabold tracking-[-0.04em]">Common <em>inquiries</em></h2>
+          <h2 id="faq-title" class="border-b-4 border-ink pb-3 text-[clamp(1.8rem,1.3rem+2vw,3rem)] font-[680] tracking-[-0.04em]">Common <em>inquiries</em></h2>
           <div>{faq.map((f, i) => <details class="faq" open={i === 0}><summary class="faq__q">{f.q}<span class="faq__sign" aria-hidden="true">+</span></summary><p class="faq__a">{f.a}</p></details>)}</div>
         </div>
         <aside class="ad ad--double self-start lg:col-span-4" data-accent="vermilion" aria-labelledby="letters-title">

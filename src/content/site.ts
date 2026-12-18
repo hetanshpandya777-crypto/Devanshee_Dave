@@ -75,7 +75,7 @@ export const journey = [
 ];
 
 export const offBeat = {
-  intro: 'Not everything is about money. On Medium she also writes stories, music lists and notes on rest. Move your pointer, or tap, and the ivy will follow.',
+  intro: 'Not everything is about money. On Medium she also writes stories, music lists and notes on rest. Move your pointer through the ivy and it leans out of your way.',
   pieces: [
     { title: 'Top 15 Underrated Gems of Music', where: 'ILLUMINATION', date: 'June 2020', url: 'https://medium.com/illumination/top-15-underrated-gems-of-music-cd6769ee45dc' },
     { title: 'Once Upon A Time In Pandemic', where: 'ILLUMINATION', date: 'May 2020', url: 'https://medium.com/illumination/once-upon-a-time-in-pandemic-61d75292e943' },

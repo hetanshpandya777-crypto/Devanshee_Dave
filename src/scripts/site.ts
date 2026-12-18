@@ -23,16 +23,20 @@ function intro() {
   if (!el || introDone || document.documentElement.classList.contains('intro-seen')) { introDone = true; return; }
   introDone = true;
   const done = () => document.documentElement.classList.add('intro-seen');
-  // Skipping fades the press away quickly instead of cutting to the page.
-  const skip = () => { el.classList.add('is-leaving'); setTimeout(done, 600); };
-  addEventListener('pointerdown', skip, { once: true });
-  addEventListener('keydown', skip, { once: true });
-  setTimeout(done, 3400);
-  const n = el.querySelector('[data-press-count]');
+  // Any click, key, wheel or touch skips straight to the page.
+  for (const ev of ['pointerdown', 'keydown', 'wheel', 'touchstart']) addEventListener(ev, done, { once: true, passive: true });
+  // The run starts once the fonts are in (see Base.astro); the counter and the end timer start with it.
+  const go = (window as unknown as { __pressGo?: Promise<void> }).__pressGo ?? Promise.resolve();
+  go.then(() => { setTimeout(done, 2500); count(); });
+}
+function count() {
+  const el = document.getElementById('intro');
+  if (!el) return;
+  const n = el.querySelector<HTMLElement>('[data-press-count]');
   if (!n) return;
   const t0 = performance.now(), from = 12400, to = 1;
   const tick = (t: number) => {
-    const k = Math.min(1, (t - t0) / 1900), e = 1 - Math.pow(1 - k, 3);
+    const k = Math.min(1, (t - t0) / 1800), e = 1 - Math.pow(1 - k, 3);
     n.textContent = Math.round(from + (to - from) * e).toLocaleString('en-IN');
     if (k < 1 && !document.documentElement.classList.contains('intro-seen')) requestAnimationFrame(tick);
     else { const st = n.parentElement!; st.innerHTML = `<span class="pressbar__dot is-still"></span>Off the press · Edition No. ${st.dataset.edition}`; }

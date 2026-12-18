@@ -21,4 +21,4 @@ Tools: Playwright screenshots (`qa/shoot.mjs`, six widths: 375, 390, 768, 1024, 
 - **Budgets:** initial JS about 106 KB gzip (target ≤120), CSS about 11.5 KB gzip (≤30). Motion's engine (26 KB) loads when the browser is idle.
 
 ## Final run
-See the final report in chat for post-deploy Lighthouse numbers against the live URL.
+Live numbers are recorded in the final report; local after staging: Performance 91–92, Accessibility 100, Best Practices 100, SEO 100 (TBT 150–170ms, CLS 0.011).

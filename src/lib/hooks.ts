@@ -38,7 +38,7 @@ export function closeReader() {
 }
 
 /** Which section is in view, for the Contents menu and the masthead. */
-export function useActiveSection(ids: string[]) {
+export function useActiveSection(ids: string[], version = 0) {
   const [active, setActive] = useState(ids[0]);
   useEffect(() => {
     const els = ids.map((id) => document.getElementById(id)).filter(Boolean) as HTMLElement[];
@@ -50,7 +50,7 @@ export function useActiveSection(ids: string[]) {
     );
     els.forEach((el) => io.observe(el));
     return () => io.disconnect();
-  }, [ids]);
+  }, [ids, version]);
   return active;
 }
 

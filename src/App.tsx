@@ -1,4 +1,4 @@
-import { lazy, Suspense, useCallback, useState } from 'react';
+import { lazy, Suspense, useCallback, useEffect, useState } from 'react';
 import { nav, ui } from './content/site';
 import type { TopicId } from './content/types';
 import { useActiveSection, useReaderSlug } from './lib/hooks';
@@ -15,8 +15,27 @@ import { Garden } from './components/Garden';
 const Cursor = lazy(() => import('./components/ui/Cursor'));
 const ids = nav.map((n) => n.id);
 
+/** Sets the edition in stages: the front page first, then one section per idle moment, so no single task blocks the page. */
+function useStagedSections(total: number) {
+  const [count, setCount] = useState(1);
+  useEffect(() => {
+    if (count >= total) {
+      // A link straight to a section (#work, #contact…) lands once that section exists.
+      const id = location.hash.slice(1);
+      if (id && !id.startsWith('work/')) document.getElementById(id)?.scrollIntoView();
+      return;
+    }
+    const idle = window.requestIdleCallback ?? ((cb: () => void) => window.setTimeout(cb, 1));
+    const cancel = window.cancelIdleCallback ?? window.clearTimeout;
+    const h = idle(() => setCount((c) => c + 1), { timeout: 400 });
+    return () => cancel(h);
+  }, [count, total]);
+  return count;
+}
+
 export default function App() {
-  const active = useActiveSection(ids);
+  const staged = useStagedSections(8);
+  const active = useActiveSection(ids, staged);
   const slug = useReaderSlug();
   const [filter, setFilter] = useState<Filter>('all');
 
@@ -37,15 +56,15 @@ export default function App() {
       <VineProgress />
       <main id="main" tabIndex={-1}>
         <Hero />
-        <About />
-        <Services onPick={pickTopic} />
-        <WorkSection filter={filter} setFilter={setFilter} />
-        <Approach />
-        <Timeline />
-        <Garden />
-        <Contact />
+        {staged > 1 && <About />}
+        {staged > 2 && <Services onPick={pickTopic} />}
+        {staged > 3 && <WorkSection filter={filter} setFilter={setFilter} />}
+        {staged > 4 && <Approach />}
+        {staged > 5 && <Timeline />}
+        {staged > 6 && <Garden />}
+        {staged > 7 && <Contact />}
       </main>
-      <Footer />
+      {staged > 7 && <Footer />}
       <ReaderDialog slug={slug} />
       <Suspense fallback={null}>
         <Cursor />

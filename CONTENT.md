@@ -113,3 +113,12 @@ The jokes in the copy (the forecast, the price, the "synergy" correction, the co
 - **Meet the writer:** every answer is assembled from her TTP author page (7.5+ years, markets, economy, investments), her Medium bio (verbatim), her bylines, and her Hinglish scripts. The page labels it as assembled from her profiles.
 - **Common inquiries:** answers repeat facts above. "Please do not water the screen" is a joke.
 - **Letters to the editor:** an invitation, with no invented letters. Testimonials and pricing were left out because no source has them.
+
+## Site metadata (v2, not claims about her)
+- **"Vol. I · Edition No. N"** in the dateline is the site's own publish count: the number of git commits at build time. It goes up with every publish.
+- **The live date** comes from the reader's own clock.
+- **Bylines on article pages** are generated from each piece's `kind`:
+  - "By Devanshee Dave · Published in …" where her name is on the piece;
+  - "Guest contribution by Devanshee Dave · The Financial Express" for FE, where she is credited at the end;
+  - "Written by Devanshee Dave for … (published without a byline)" for client blogs;
+  - "Portfolio sample" for her sample docs.

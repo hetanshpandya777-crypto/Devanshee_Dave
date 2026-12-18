@@ -1,0 +1,66 @@
+---
+import Base from '../layouts/Base.astro';
+import SecHead from '../components/astro/SecHead.astro';
+import { Vine, type Seg } from '../components/flora/Flora';
+import { about, person, profiles } from '../content/site';
+import { url } from '../lib/url';
+
+const withLinks = (t: string) => t.split(/(\[[^\]]+\]\([^)]+\))/).map((p) => { const m = p.match(/^\[([^\]]+)\]\(([^)]+)\)$/); return m ? { text: m[1], href: m[2] } : { text: p }; });
+// Paper-cut florals: four layers of cut ivy at different depths.
+const layers = [
+  { z: 0.2, segs: [[0, 300, 120, 220, 60, 120, 200, 60], [200, 60, 300, 20, 380, 90, 480, 30]] as Seg[], tone: 'paper-2' },
+  { z: 0.45, segs: [[20, 320, 160, 260, 120, 160, 260, 120], [260, 120, 360, 80, 420, 160, 500, 110]] as Seg[], tone: 'sage' },
+  { z: 0.75, segs: [[0, 340, 90, 290, 200, 300, 300, 230], [300, 230, 380, 180, 440, 240, 500, 200]] as Seg[], tone: 'paper' },
+  { z: 1, segs: [[40, 360, 140, 330, 230, 350, 330, 300], [330, 300, 400, 270, 450, 310, 500, 290]] as Seg[], tone: 'olive' },
+];
+const leaves = (n: number, s: number) => Array.from({ length: n }, (_, i) => ({ t: (i + 0.5) / n, side: (i % 2 ? 1 : -1) as 1 | -1, s: s * (1 - (i / n) * 0.35) }));
+const facts = [
+  ['Role', 'Reporter, Trade Treasury Payments'],
+  ['Previously', 'Writer, FiDi Times'],
+  ['Guest column', 'The Financial Express, June 2023'],
+  ['Writing since', '2017, on Medium'],
+  ['Experience', '7.5+ years as a financial writer and editor'],
+  ['Based in', person.location],
+  ['Writes in', 'English and Hinglish'],
+];
+---
+<Base section="about" title="The Profile · About" description="A feature profile of Devanshee Dave, a financial writer and editor from India covering markets, the economy and investments.">
+  <section class="section pt-6" aria-labelledby="about-title">
+    <div class="wrap">
+      <SecHead id="about" dek="Features" />
+      <div class="papercut" data-scene aria-hidden="true">
+        {layers.map((l, k) => (
+          <div class={`papercut__layer tone-${l.tone}`} style={`--z:${l.z};--k:${k}`}>
+            <Vine segs={l.segs} leaves={leaves(9 + k, 1.7 - k * 0.15)} viewBox="0 0 500 380" className="papercut__svg" />
+          </div>
+        ))}
+        <p class="papercut__caption kicker">Paper-cut ivy</p>
+      </div>
+      <h1 id="about-title" class="sec-title mt-8">Good, strong <em>words</em></h1>
+      <div class="mt-10 grid grid-cols-1 gap-10 md:grid-cols-12">
+        <figure class="md:col-span-5 lg:col-span-4">
+          <picture class="photo">
+            <source type="image/avif" srcset={`${url('img/portrait-320.avif')} 320w, ${url('img/portrait-384.avif')} 384w`} sizes="(min-width: 768px) 24rem, 90vw" />
+            <source type="image/webp" srcset={`${url('img/portrait-320.webp')} 320w, ${url('img/portrait-384.webp')} 384w`} sizes="(min-width: 768px) 24rem, 90vw" />
+            <img src={url('img/portrait-384.jpg')} width="384" height="480" alt={about.portraitAlt} decoding="async" />
+          </picture>
+          <figcaption class="caption">Devanshee Dave.</figcaption>
+          <p class="kicker mt-6">The facts</p>
+          <dl class="factbox mt-2">
+            {facts.map(([k, v]) => <div><dt>{k}</dt><dd>{v}</dd></div>)}
+          </dl>
+        </figure>
+        <div class="md:col-span-7 lg:col-span-8">
+          <blockquote><p class="pull"><span class="q">“</span>{about.statement}<span class="q">”</span></p><footer class="label mt-3">{about.statementSource}</footer></blockquote>
+          <div class="story columns-2 dropcap mt-8">
+            {about.paragraphs.map((p, i) => <p class={i ? 'mt-4' : ''}>{withLinks(p).map((s) => s.href ? <a href={s.href} target="_blank" rel="noopener" class="link-under">{s.text}<span class="sr-only"> (opens in a new tab)</span></a> : s.text)}</p>)}
+          </div>
+          <div class="mt-8 flex flex-wrap gap-3">
+            <a href={url('work/')} class="btn btn-solid">Read her work <span class="arrow" aria-hidden="true">→</span></a>
+            {profiles.map((p) => <a href={p.url} target="_blank" rel="noopener" class="btn btn-line">{p.label} <span class="arrow-ne" aria-hidden="true">↗</span><span class="sr-only"> (opens in a new tab)</span></a>)}
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</Base>

@@ -1,0 +1,88 @@
+---
+import { ClientRouter } from 'astro:transitions';
+import '../styles.css';
+import Header from '../components/astro/Header.astro';
+import Footer from '../components/astro/Footer.astro';
+import Loader from '../components/astro/Loader.astro';
+import { nav, person } from '../content/site';
+import { url } from '../lib/url';
+
+interface Props {
+  title?: string;
+  description: string;
+  section: (typeof nav)[number]['id'];
+  og?: string; // path under public/, e.g. og/gift-nifty.png
+  jsonld?: object | object[];
+  page?: number;
+}
+const { title, description, section, og = 'og.png', jsonld, page = 1 } = Astro.props;
+const item = nav.find((n) => n.id === section)!;
+const fullTitle = title ? `${title} · ${person.name}, ${person.role}` : `${person.name}, ${person.role}: plain words for complicated money`;
+const canonical = new URL(Astro.url.pathname, Astro.site).href;
+const ogUrl = new URL(url(og), Astro.site).href;
+const folio = `${item.letter}${page}`;
+
+// Page turn: the old sheet tips away, the new one slides in (Astro skips this under reduced motion).
+const pageTurn = {
+  forwards: {
+    old: { name: 'pageOut', duration: '0.4s', easing: 'cubic-bezier(.65,0,.35,1)', fillMode: 'both' },
+    new: { name: 'pageIn', duration: '0.55s', easing: 'cubic-bezier(.22,1,.36,1)', fillMode: 'both' },
+  },
+  backwards: {
+    old: { name: 'pageOutBack', duration: '0.4s', easing: 'cubic-bezier(.65,0,.35,1)', fillMode: 'both' },
+    new: { name: 'pageInBack', duration: '0.55s', easing: 'cubic-bezier(.22,1,.36,1)', fillMode: 'both' },
+  },
+};
+---
+<!doctype html>
+<html lang="en-IN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{fullTitle}</title>
+    <meta name="description" content={description} />
+    <meta name="author" content={person.name} />
+    <meta name="theme-color" content="#161616" />
+    <link rel="canonical" href={canonical} />
+    <meta property="og:type" content={section === 'work' && page > 1 ? 'article' : 'website'} />
+    <meta property="og:site_name" content={`The ${person.name} Dispatch`} />
+    <meta property="og:title" content={title ?? `${person.name}, ${person.role}`} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={ogUrl} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:locale" content="en_IN" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title ?? `${person.name}, ${person.role}`} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={ogUrl} />
+    <link rel="icon" href={url('favicon.svg')} type="image/svg+xml" />
+    <link rel="apple-touch-icon" href={url('apple-touch-icon.png')} />
+    <link rel="sitemap" href={url('sitemap-index.xml')} />
+    <link rel="preload" href={url('fonts/montserrat-var.woff2')} as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href={url('fonts/pinyon-script.woff2')} as="font" type="font/woff2" crossorigin />
+    {jsonld && <script type="application/ld+json" set:html={JSON.stringify(jsonld)} />}
+    <script is:inline>
+      // The press-run intro plays once per session, never under reduced motion.
+      try {
+        if (sessionStorage.getItem('dd-intro') || matchMedia('(prefers-reduced-motion: reduce)').matches) document.documentElement.classList.add('intro-seen');
+        sessionStorage.setItem('dd-intro', '1');
+      } catch (e) {}
+    </script>
+    <ClientRouter />
+  </head>
+  <body data-accent={item.accent}>
+    <a href="#main" class="skip-link">Skip to content</a>
+    <Loader />
+    <Header section={section} folio={folio} />
+    <main id="main" tabindex="-1" class="outline-none" data-accent={item.accent} transition:animation={pageTurn}>
+      <slot />
+    </main>
+    <Footer folio={folio} />
+    <div class="vine-progress" aria-hidden="true" transition:persist="vine"></div>
+    <script>
+      import '../scripts/site.ts';
+    </script>
+  </body>
+</html>

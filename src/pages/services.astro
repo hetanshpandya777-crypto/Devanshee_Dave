@@ -1,0 +1,45 @@
+---
+import Base from '../layouts/Base.astro';
+import SecHead from '../components/astro/SecHead.astro';
+import PressDrum from '../components/islands/PressDrum';
+import { formatsLine, topics } from '../content/site';
+import { allWork } from '../lib/work';
+import { url } from '../lib/url';
+const work = await allWork();
+const count = (id: string) => work.filter((w) => w.data.topic === id).length;
+const formats = [...new Set(work.map((w) => w.data.format))];
+---
+<Base section="services" title="Classifieds · What I write" description="Devanshee Dave’s beats set as classified ads: personal finance, markets, fintech, crypto, trade and treasury, and business and advisory writing.">
+  <section class="section pt-6" aria-labelledby="services-title">
+    <div class="wrap">
+      <SecHead id="services" dek="What I write" />
+      <div class="mt-6 grid grid-cols-1 items-end gap-6 lg:grid-cols-12">
+        <h1 id="services-title" class="sec-title lg:col-span-7">The <em>classifieds</em></h1>
+        <p class="text-grey italic lg:col-span-5">{formatsLine}</p>
+      </div>
+      <ul class="ads mt-10" data-accent="oxblood">
+        {topics.map((t) => (
+          <li class="ad ad--classified" data-tilt>
+            <p class="ad__head">Wanted: {t.name.toLowerCase()} writing</p>
+            <p class="ad__name">{t.name}</p>
+            <p class="ad__line">{t.line}</p>
+            <p class="ad__meta">{count(t.id)} {count(t.id) === 1 ? 'piece' : 'pieces'} on file</p>
+            <div class="ad__links">
+              <a href={`${url('work/')}?beat=${t.id}`} class="link-draw kicker">See the pieces <span class="arrow" aria-hidden="true">→</span></a>
+              <a href={url('contact/')} class="link-draw kicker">Reply to this ad <span class="arrow" aria-hidden="true">→</span></a>
+            </div>
+          </li>
+        ))}
+        <li class="ad ad--classified ad--formats" data-tilt>
+          <p class="ad__head">Formats available</p>
+          <ul class="ad__list">{formats.map((f) => <li>{f}</li>)}</ul>
+          <div class="ad__links"><a href={url('contact/')} class="link-draw kicker">Reply to this ad <span class="arrow" aria-hidden="true">→</span></a></div>
+        </li>
+      </ul>
+      <section class="mt-16" aria-label="The press">
+        <h2 class="kicker mb-4 border-b-4 border-ink pb-2">The press · the beats, on a turning drum</h2>
+        <PressDrum client:visible archive={url('work/')} />
+      </section>
+    </div>
+  </section>
+</Base>

@@ -1,0 +1,10 @@
+---
+import { nav } from '../../content/site';
+interface Props { id: string; dek?: string }
+const { id, dek } = Astro.props;
+const n = nav.find((x) => x.id === id)!;
+---
+<div class="sec-head">
+  <p class="sec-head__tab"><span class="sec-head__swatch" aria-hidden="true"></span>{n.label} · {n.plain}</p>
+  {dek && <p class="sec-head__dek hidden sm:block">{dek}</p>}
+</div>

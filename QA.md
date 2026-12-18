@@ -27,3 +27,37 @@ Live numbers are recorded in the final report; local after staging: Performance 
 - **Pages:** 8 pages on hash routes (#/, #/profile, #/beats, #/archive, #/method, #/record, #/garden, #/classifieds). Each has its own tab title.
 - **Errors and overflow:** 0 console errors and no horizontal overflow on any page at 375 or 1440.
 - **axe-core:** 0 violations on all 16 page and width combinations.
+
+## v2: multi-page Astro edition (18 Dec 2026)
+- **Build:** 34 pages (8 sections, 25 article pages and a 404) on Astro 6.4, using Vite 7 with Rollup's WebAssembly build, because Smart App Control blocks Vite 8's native bundler.
+- **axe-core (WCAG 2.2 AA):** 0 violations on 10 pages at 375 and 1440. The Profile fact box was fixed: a label had been placed inside the definition list.
+- **Fact-check:**
+  - corrected the "Long reads" count (now 18);
+  - corrected the Financial Express byline (now a guest contribution);
+  - documented the edition number as the site's publish count;
+  - kept the op-ed's process lines for her sign-off.
+- **Art director, round 1:** pages scored 5–8. Fixes applied:
+  - the full-page paper seam: the grain is now tiled into the background;
+  - the active tab covering its own label;
+  - dead space under the dateline;
+  - justified rivers: columns are now ragged;
+  - the I-bar drop cap: drop caps are now set in the cursive accent;
+  - classifieds now set as dense ruled ads;
+  - the Letters email breaking and the page scrolling sideways on phones;
+  - the pull-quote repeating the excerpt;
+  - the duplicate "synergy" joke;
+  - the stray end-mark;
+  - the paper-cut caption on touch.
+
+  Declined: cutting the front-page offerings, methodology and FAQ. The owner asked for a longer front page.
+- **Performance:**
+  - The fixed blended grain layer and the header's backdrop blur cost about 4s of main-thread time under 4× throttling. Both were removed.
+  - The Archive's islands now hydrate on idle.
+- **Lighthouse (mobile), local preview:**
+
+  | Page | Performance | Accessibility | Best Practices | SEO |
+  |---|---|---|---|---|
+  | Front | 96 | 100 | 100 | 100 |
+  | Archive | 94–96 | 100 | 100 | 100 |
+  | Article | 97 | 100 | 100 | 100 |
+  | Letters | 98 | 100 | 100 | 100 |

@@ -1,0 +1,27 @@
+---
+import Base from '../layouts/Base.astro';
+import SecHead from '../components/astro/SecHead.astro';
+import { contact, person, profiles } from '../content/site';
+---
+<Base section="contact" title="Letters · Contact" description="Write to Devanshee Dave: commissions, columns, explainers, scripts or a newsletter that needs a voice.">
+  <section class="letters on-dark" aria-labelledby="contact-title">
+    <div class="wrap section">
+      <SecHead id="contact" dek="Letters to the editor" />
+      <h1 id="contact-title" class="wanted mt-10">{contact.heading[0]} <em>{contact.heading[1]}</em></h1>
+      <div class="letter-card" data-scene>
+        <p class="kicker">Dear Devanshee,</p>
+        <p class="mt-3 text-[1.15rem] italic">{contact.text}</p>
+        <a href={`mailto:${person.email}`} class="contact__email link-draw mt-6 inline-block" data-mailto>{person.email.split('@')[0]}@<wbr />{person.email.split('@')[1]}</a>
+        <div class="mt-6 flex flex-wrap items-center gap-3">
+          <a href={`mailto:${person.email}`} class="btn btn-solid" data-mailto>Email me <span class="arrow" aria-hidden="true">→</span></a>
+          <button type="button" class="btn btn-line" data-copy={person.email} data-status="copy-status">Copy email</button>
+        </div>
+        <p id="copy-status" role="status" class="mt-3 min-h-[1.5em] text-small text-grey"></p>
+        <ul class="mt-4 flex flex-wrap gap-x-6 border-t border-hair pt-4">
+          {profiles.map((p) => <li><a href={p.url} target="_blank" rel="noopener" class="link-draw tap">{p.label} <span class="arrow-ne" aria-hidden="true">↗</span><span class="sr-only"> (opens in a new tab)</span></a></li>)}
+        </ul>
+        <svg class="plane" data-plane viewBox="0 0 120 80" aria-hidden="true"><path d="M4 40 L116 6 L70 74 L54 50 Z" /><path d="M116 6 L54 50 L48 72 L64 56" /></svg>
+      </div>
+    </div>
+  </section>
+</Base>

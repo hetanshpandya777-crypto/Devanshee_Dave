@@ -17,6 +17,9 @@ export const profiles = [
   { label: 'Medium', url: 'https://medium.com/@devansheedave' },
 ];
 
+/** Nameplate and motto (motto set by the brief). */
+export const nameplate = { the: 'The', name: 'Devanshee Dave', after: 'Dispatch', motto: 'A collection of thoughts, stories and words, thoughtfully put together.' };
+
 export const hero = {
   headline: ['Plain words for', 'complicated money.'],
   intro:
@@ -103,17 +106,18 @@ export const ui = {
   firstLines: 'First lines',
 };
 
-/** Newspaper sections: each is its own page (#/path) with its own colour (set as --accent). */
+/** The paper's sections: each is a real page with its own colour (data-accent), section letter (folio) and plain-language label. */
 export const nav = [
-  { id: 'cover', path: '', label: 'Front page', short: 'Front', accent: 'ink', teaser: '' },
-  { id: 'about', path: 'profile', label: 'The Profile', short: 'Profile', accent: 'olive', teaser: 'Who writes like this? We tracked her down. She was at her desk.' },
-  { id: 'writes', path: 'beats', label: 'The Beats', short: 'Beats', accent: 'oxblood', teaser: 'Six subjects, one printing press. Give the drum a turn.' },
-  { id: 'work', path: 'archive', label: 'The Archive', short: 'Archive', accent: 'navy', teaser: 'Bylines, briefs and drafts. Bring tea; there is a lot of it.' },
-  { id: 'approach', path: 'method', label: 'The Method', short: 'Method', accent: 'ochre', teaser: 'How a piece gets made, from brief to byline. No sausages involved.' },
-  { id: 'journey', path: 'record', label: 'The Record', short: 'Record', accent: 'teal', teaser: 'Where the words have appeared, in order, with links for the sceptics.' },
-  { id: 'garden', path: 'garden', label: 'The Garden', short: 'Garden', accent: 'rose', teaser: 'Living ivy that follows your cursor. Go on, wave at it.' },
-  { id: 'contact', path: 'classifieds', label: 'Classifieds', short: 'Classifieds', accent: 'vermilion', teaser: 'Wanted: your story. Reward: plain words, delivered on deadline.' },
+  { id: 'front', path: '', label: 'Front Page', plain: 'Home', short: 'Front', accent: 'ink', letter: 'A', teaser: '' },
+  { id: 'work', path: 'work/', label: 'The Archive', plain: 'Work', short: 'Archive', accent: 'navy', letter: 'B', teaser: 'Bylines, briefs and drafts. Bring tea; there is a lot of it.' },
+  { id: 'about', path: 'about/', label: 'The Profile', plain: 'About', short: 'Profile', accent: 'olive', letter: 'C', teaser: 'Who writes like this? We tracked her down. She was at her desk.' },
+  { id: 'services', path: 'services/', label: 'Classifieds', plain: 'What I write', short: 'Classifieds', accent: 'oxblood', letter: 'D', teaser: 'Six beats, set as classified ads. Reply to any of them.' },
+  { id: 'approach', path: 'approach/', label: 'The Editorial', plain: 'Approach', short: 'Editorial', accent: 'ochre', letter: 'E', teaser: 'An op-ed on how a piece gets made. No sausages involved.' },
+  { id: 'experience', path: 'experience/', label: 'The Record', plain: 'Experience', short: 'Record', accent: 'teal', letter: 'F', teaser: 'Where the words have appeared, in order, with links for the sceptics.' },
+  { id: 'garden', path: 'garden/', label: 'The Garden', plain: 'Off the beat', short: 'Garden', accent: 'rose', letter: 'G', teaser: 'Living ivy that follows your cursor. Go on, wave at it.' },
+  { id: 'contact', path: 'contact/', label: 'Letters', plain: 'Contact', short: 'Letters', accent: 'vermilion', letter: 'H', teaser: 'Letters to the editor. Have a story in mind? Write in.' },
 ] as const;
+export type NavItem = (typeof nav)[number];
 
 /** A little newspaper humour; none of it is a claim about her work. */
 export const humour = {
@@ -133,7 +137,7 @@ export const offerings = [
     name: 'Long reads & columns',
     icon: 'nib',
     line: 'Explainers, analysis and guest columns that take one hard idea and make it obvious.',
-    formats: ['Article', 'Analysis', 'Essay', 'Company blog'],
+    formats: ['Article', 'News report', 'Analysis', 'Essay', 'Company blog'],
     example: 'bonds-vs-fds',
   },
   {

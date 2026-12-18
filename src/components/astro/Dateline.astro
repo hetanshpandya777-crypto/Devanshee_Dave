@@ -1,0 +1,12 @@
+---
+import { humour, person } from '../../content/site';
+interface Props { folio: string }
+const { folio } = Astro.props;
+const edition = __EDITION__;
+const built = new Date().toLocaleDateString('en-IN', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' });
+---
+<div class="dateline">
+  <span><span data-today>{built}</span> · Vol. I · Edition No. {edition}</span>
+  <span class="motto">{humour.forecast}</span>
+  <span>{person.location} edition · Page <span class="folio-mark">{folio}</span></span>
+</div>

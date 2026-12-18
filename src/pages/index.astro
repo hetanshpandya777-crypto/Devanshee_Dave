@@ -1,0 +1,245 @@
+---
+import Base from '../layouts/Base.astro';
+import Dateline from '../components/astro/Dateline.astro';
+import { Vine, Fleuron, type Seg } from '../components/flora/Flora';
+import { about, approach, faq, hero, humour, interview, letters, nameplate, nav, offerings, person, topics } from '../content/site';
+import { allWork, FEATURE } from '../lib/work';
+import { url } from '../lib/url';
+import { SITE, BASE } from '../../site.config';
+
+const work = await allWork();
+const get = (id: string) => work.find((w) => w.id === id)!;
+const lead = get(FEATURE);
+const side = [get('bonds-vs-fds'), get('crypto-airdrops')];
+const small = [get('fathers-day-money'), get('stock-market-ballad'), get('qatar-pe-vc')];
+const clippings = ['eib-bbva-defence', 'armenia-iranian-gas', 'ai-financial-compliance'].map(get);
+const wires = work.filter((w) => w.data.kind === 'published' && /2026/.test(w.data.date ?? ''));
+const logos = [
+  { name: 'The Financial Express', src: 'img/logos/financial-express.svg', w: 200, h: 23, rem: 1.6 },
+  { name: 'FiDi Times', src: 'img/logos/fidi-times.webp', w: 400, h: 108, rem: 1.9 },
+  { name: 'Trade Treasury Payments', src: 'img/logos/trade-treasury-payments.webp', w: 300, h: 110, rem: 2.5 },
+  { name: 'Medium', src: 'img/logos/medium.svg', w: 160, h: 26, rem: 1.35 },
+  { name: 'GJM & Co.', src: 'img/logos/gjm.svg', w: 90, h: 70, rem: 2.3 },
+  { name: 'ZR Consultants', src: 'img/logos/zr-consultants.webp', w: 600, h: 111, rem: 1.9 },
+];
+const sprig: Seg[] = [[100, 70, 80, 50, 50, 80, 20, 58], [20, 58, 10, 52, 4, 44, 0, 38]];
+const sprigLeaves = [0.1, 0.25, 0.42, 0.6, 0.78, 0.92].map((t, i) => ({ t, side: (i % 2 ? 1 : -1) as 1 | -1, s: 0.62 - t * 0.12 }));
+const sorts = 'PLAIN WORDS'.split('');
+const home = `${SITE}${BASE}/`;
+const jsonld = {
+  '@context': 'https://schema.org', '@type': 'Person', name: person.name, jobTitle: person.role,
+  description: 'Financial writer and editor covering markets, the economy and investments.', url: home, image: `${home}img/portrait-384.jpg`,
+  email: `mailto:${person.email}`, homeLocation: { '@type': 'Place', name: 'India' },
+  worksFor: { '@type': 'Organization', name: 'Trade Treasury Payments', url: 'https://tradetreasurypayments.com/' },
+  sameAs: ['https://www.linkedin.com/in/devanshee-dave/', 'https://medium.com/@devansheedave', 'https://tradetreasurypayments.com/experts/devanshee-dave', 'https://www.fiditimes.com/author/devanshee-dave/'],
+};
+const offerCount = (formats: readonly string[]) => work.filter((w) => formats.includes(w.data.format)).length;
+---
+<Base section="front" description="The Devanshee Dave Dispatch: a financial writer and editor’s portfolio of articles, reports, scripts, newsletters and threads on personal finance, markets, fintech and trade." jsonld={jsonld}>
+  <section class="front" aria-labelledby="cover-title">
+    <div class="wrap">
+      <div class="nameplate">
+        <div class="ear"><p class="kicker">Today’s beats</p><p class="mt-1">Personal finance, markets, fintech and trade</p></div>
+        <h1 id="cover-title" class="nameplate__name">
+          <span class="nameplate__the">{nameplate.the}</span>
+          <span class="nameplate__inner">
+            <Vine segs={sprig} leaves={sprigLeaves} viewBox="-10 0 120 100" className="nameplate__sprig nameplate__sprig--l" />
+            {nameplate.name}
+            <Vine segs={sprig} leaves={sprigLeaves} viewBox="-10 0 120 100" className="nameplate__sprig nameplate__sprig--r" />
+          </span>
+          <span class="nameplate__after">{nameplate.after}</span>
+        </h1>
+        <div class="ear text-right"><p class="kicker">Motto</p><p class="mt-1 italic">{nameplate.motto}</p></div>
+      </div>
+      <Dateline folio="A1" />
+
+      <p class="lead-head mt-6 md:mt-8">
+        <span class="block">{hero.headline[0]}</span>
+        <span class="block"><span class="lead-band">{hero.headline[1]}</span></span>
+      </p>
+      <p class="byline mt-4">Devanshee Dave · {person.role}</p>
+      <div class="mt-4 grid grid-cols-1 items-end gap-6 border-b border-ink pb-6 lg:grid-cols-12">
+        <p class="fade-in italic text-[clamp(1.25rem,1.05rem+0.7vw,1.65rem)] leading-snug lg:col-span-8" style="--i:2">{hero.intro}</p>
+        <div class="fade-in flex flex-col gap-3 sm:flex-row lg:col-span-4 lg:justify-end" style="--i:3">
+          <a href={url('work/')} class="btn btn-solid">Explore my work <span class="arrow" aria-hidden="true">→</span></a>
+          <a href={url('contact/')} class="btn btn-line">Let’s talk</a>
+        </div>
+      </div>
+
+      <div class="ticker" role="region" aria-label="Latest wires: her most recent published headlines">
+        <span class="ticker__label">Latest wires</span>
+        <div class="ticker__viewport" tabindex="0">
+          <div class="ticker__track">
+            {[false, true].map((dup) => (
+              <ul class="ticker__row" aria-hidden={dup ? 'true' : undefined}>
+                {wires.map((w) => <li><span class="kicker">{w.data.outlet}</span> {w.data.title} <span class="ticker__dot" aria-hidden="true">◆</span></li>)}
+              </ul>
+            ))}
+          </div>
+        </div>
+      </div>
+
+      <!-- Top stories: varied story sizes on a broadsheet grid -->
+      <div class="stories">
+        <article class="story-lead" aria-labelledby="h-lead">
+          <p class="kicker accent-text" data-accent="navy">The lead story · {lead.data.format}</p>
+          <h2 id="h-lead" class="story-lead__title misreg" transition:name={`h-${lead.id}`}><a href={url(`work/${lead.id}/`)}>{lead.data.title}</a></h2>
+          <p class="dek mt-3">{lead.data.summary}</p>
+          <div class="columns-2 dropcap story mt-5 excerpt" data-accent="navy">{lead.data.excerpt?.map((p) => <p>{p}</p>)}</div>
+          <a class="jump" href={url(`work/${lead.id}/`)}>Continued on page B{work.indexOf(lead) + 2} <span class="arrow" aria-hidden="true">→</span></a>
+        </article>
+        <div class="story-side">
+          {side.map((w) => (
+            <article class="story-sm">
+              <p class="kicker">{topics.find((t) => t.id === w.data.topic)?.name}</p>
+              <h3 class="story-sm__title misreg" transition:name={`h-${w.id}`}><a href={url(`work/${w.id}/`)}>{w.data.title}</a></h3>
+              {w.data.quote && <p class="dek mt-2">“{w.data.quote}”</p>}
+              <a class="jump" href={url(`work/${w.id}/`)}>Read the story <span class="arrow" aria-hidden="true">→</span></a>
+            </article>
+          ))}
+          <div class="box mt-2">
+            <h2 class="box__head kicker">In her words</h2>
+            <ul>
+              {hero.coverLines.map((c) => (
+                <li><a class="coverline" href={url(`work/${c.slug}/`)}>
+                  <span class="coverline__q">“{c.quote}”</span><span class="coverline__go" aria-hidden="true"><span class="arrow">→</span></span>
+                  <span class="coverline__on">{c.on}</span>
+                </a></li>
+              ))}
+            </ul>
+          </div>
+        </div>
+        <div class="story-row">
+          {small.map((w) => (
+            <article class="story-xs">
+              <p class="kicker">{w.data.outlet}</p>
+              <h3 class="story-xs__title misreg" transition:name={`h-${w.id}`}><a href={url(`work/${w.id}/`)}>{w.data.title}</a></h3>
+              <p class="mt-2 text-small text-grey">{w.data.summary}</p>
+            </article>
+          ))}
+          <aside class="story-xs stop-press">
+            <p class="kicker">Stop press</p>
+            <p class="mt-2 italic">{humour.correction}</p>
+            <dl class="mt-4 grid grid-cols-2 gap-3 border-t border-ink pt-3">
+              <div><dt class="label">Years on the beat</dt><dd class="figure__n">7.5+</dd></div>
+              <div><dt class="label">In the archive</dt><dd class="figure__n">{work.length}</dd></div>
+            </dl>
+          </aside>
+        </div>
+      </div>
+
+      <!-- 3D set piece: the composing stick. Sorts are cast mirror-image, as real type is; point at one to print it the right way round. -->
+      <section class="stick-scene" data-scene aria-labelledby="stick-title">
+        <div class="stick-scene__copy">
+          <p class="kicker">From the composing room</p>
+          <h2 id="stick-title" class="text-[clamp(1.6rem,1.2rem+1.6vw,2.6rem)] font-extrabold tracking-[-0.04em]">Every line is <em>set by hand</em></h2>
+          <p class="mt-2 text-grey">Type is cast backwards. Hover or tap a sort to print it the right way round.</p>
+        </div>
+        <div class="stick" aria-hidden="true">
+          {sorts.map((ch, i) => ch === ' ' ? <span class="sort sort--space" /> : (
+            <span class="sort" tabindex="-1" style={`--i:${i}`}><span class="sort__face">{ch}</span><span class="sort__top" /><span class="sort__side" /></span>
+          ))}
+        </div>
+      </section>
+
+      <Fleuron className="mt-12" />
+
+      <div class="logostrip mt-6">
+        <p class="kicker w-full text-center">Published in and written for</p>
+        <ul class="logostrip__list">
+          {logos.map((l) => <li><img src={url(l.src)} alt={l.name} width={l.w} height={l.h} style={`height:${l.rem}rem`} loading="lazy" decoding="async" /></li>)}
+        </ul>
+      </div>
+
+      <section class="mt-14" aria-labelledby="offer-title" data-accent="oxblood">
+        <div class="text-center"><p class="kicker">Services, in newspaper terms</p><h2 id="offer-title" class="sec-title mt-2">The editorial <em>offerings</em></h2></div>
+        <ul class="offers mt-8">
+          {offerings.map((o) => (
+            <li class="offer" data-tilt>
+              <p class="offer__head kicker">{offerCount(o.formats)} pieces on file</p>
+              <svg class="offer__icon" viewBox="0 0 64 64" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round">
+                {o.icon === 'nib' && <g><path d="M32 6 L46 30 L32 58 L18 30 Z" /><path d="M32 58 L32 36" /><circle cx="32" cy="32" r="3.5" /><path d="M24 20 H40" /></g>}
+                {o.icon === 'reel' && <g><circle cx="32" cy="32" r="24" /><circle cx="32" cy="32" r="4" /><circle cx="45" cy="32" r="5.5" /><circle cx="36" cy="44.4" r="5.5" /><circle cx="21.5" cy="39.6" r="5.5" /><circle cx="21.5" cy="24.4" r="5.5" /><circle cx="36" cy="19.6" r="5.5" /></g>}
+                {o.icon === 'letter' && <g><rect x="8" y="16" width="48" height="34" /><path d="M8 16 L32 36 L56 16" /><path d="M8 50 L26 32 M56 50 L38 32" /></g>}
+              </svg>
+              <h3 class="offer__name">{o.name}</h3>
+              <p class="offer__line">{o.line}</p>
+              <a href={url(`work/${o.example}/`)} class="btn btn-line mt-auto">Read a sample <span class="arrow" aria-hidden="true">→</span></a>
+            </li>
+          ))}
+        </ul>
+        <p class="mt-6 text-center"><a class="jump" href={url('services/')}>All six beats in the Classifieds, page D1 <span class="arrow" aria-hidden="true">→</span></a></p>
+      </section>
+
+      <section class="clips-band on-dark mt-14" aria-labelledby="recent-title">
+        <div class="flex flex-wrap items-baseline justify-between gap-4 border-b border-paper/30 pb-4">
+          <h2 id="recent-title" class="text-[clamp(1.8rem,1.3rem+2vw,3rem)] font-extrabold tracking-[-0.04em]">Recent <em>clippings</em></h2>
+          <a href={url('work/')} class="kicker link-draw">The full archive <span class="arrow" aria-hidden="true">→</span></a>
+        </div>
+        <ul class="clips-band__list">
+          {clippings.map((w) => (
+            <li>
+              <p class="kicker opacity-80">{w.data.outlet}</p><p class="kicker mt-1 opacity-60">{w.data.date}</p>
+              <h3 class="mt-3 text-[1.3rem] leading-snug font-bold tracking-[-0.02em]"><a href={url(`work/${w.id}/`)} class="link-draw">{w.data.title}</a></h3>
+              <p class="mt-3 text-[0.975rem] opacity-85">{w.data.summary}</p>
+            </li>
+          ))}
+        </ul>
+      </section>
+
+      <section class="interview mt-14" aria-labelledby="interview-title" data-accent="olive">
+        <h2 id="interview-title" class="interview__title">Meet the writer</h2>
+        <div class="grid grid-cols-1 gap-8 p-5 sm:p-8 md:grid-cols-12">
+          <figure class="md:col-span-4">
+            <picture class="photo">
+              <source type="image/avif" srcset={`${url('img/portrait-320.avif')} 320w, ${url('img/portrait-384.avif')} 384w`} sizes="(min-width: 768px) 20rem, 90vw" />
+              <source type="image/webp" srcset={`${url('img/portrait-320.webp')} 320w, ${url('img/portrait-384.webp')} 384w`} sizes="(min-width: 768px) 20rem, 90vw" />
+              <img src={url('img/portrait-384.jpg')} width="384" height="480" alt={about.portraitAlt} loading="lazy" decoding="async" />
+            </picture>
+            <figcaption class="interview__tag"><span class="block font-[family-name:var(--font-black)] text-[1.9rem] leading-tight">Devanshee Dave</span><span class="kicker">Financial writer and editor</span></figcaption>
+          </figure>
+          <div class="md:col-span-8">
+            <p class="kicker">Exclusive interview*</p>
+            <dl class="mt-4 space-y-5">{interview.map((x) => <div><dt class="font-bold">Q. {x.q}</dt><dd class="mt-1 text-grey">{x.a}</dd></div>)}</dl>
+            <p class="label mt-6 italic">*Answers assembled from her own author pages and profiles. She was busy writing.</p>
+            <a href={url('about/')} class="btn btn-line mt-6">Read the profile, page C1 <span class="arrow" aria-hidden="true">→</span></a>
+          </div>
+        </div>
+      </section>
+
+      <section class="mt-14" aria-labelledby="brief-method">
+        <div class="flex flex-wrap items-baseline justify-between gap-4 border-b-4 border-ink pb-3">
+          <h2 id="brief-method" class="text-[clamp(1.8rem,1.3rem+2vw,3rem)] font-extrabold tracking-[-0.04em]">The <em class="method-em">methodology</em></h2>
+          <a href={url('approach/')} class="kicker link-draw">The Editorial, page E1 <span class="arrow" aria-hidden="true">→</span></a>
+        </div>
+        <ol class="steps">{approach.map((s) => <li class="step"><span class="step__name">{s.name}</span><span class="step__line">{(s.text.match(/^[^.?]+[.?]/) ?? [s.text])[0]}</span></li>)}</ol>
+      </section>
+
+      <section class="mt-14 grid grid-cols-1 gap-8 lg:grid-cols-12" aria-labelledby="faq-title">
+        <div class="lg:col-span-8" data-accent="teal">
+          <h2 id="faq-title" class="border-b-4 border-ink pb-3 text-[clamp(1.8rem,1.3rem+2vw,3rem)] font-extrabold tracking-[-0.04em]">Common <em>inquiries</em></h2>
+          <div>{faq.map((f, i) => <details class="faq" open={i === 0}><summary class="faq__q">{f.q}<span class="faq__sign" aria-hidden="true">+</span></summary><p class="faq__a">{f.a}</p></details>)}</div>
+        </div>
+        <aside class="ad ad--double self-start lg:col-span-4" data-accent="vermilion" aria-labelledby="letters-title">
+          <p id="letters-title" class="ad__head">{letters.head}</p>
+          <p class="text-center text-[1.15rem] italic">{letters.body}</p>
+          <div class="mt-5 text-center"><a href={url('contact/')} class="btn btn-solid">Write in <span class="arrow" aria-hidden="true">→</span></a></div>
+        </aside>
+      </section>
+
+      <nav class="mt-14" aria-labelledby="edition-title">
+        <h2 id="edition-title" class="sec-head"><span class="sec-head__tab"><span class="sec-head__swatch" aria-hidden="true"></span>Inside this edition</span></h2>
+        <ul class="overview">
+          {nav.slice(1).map((n) => (
+            <li data-accent={n.accent}><a href={url(n.path)} class="overview__card">
+              <span class="kicker">{n.letter}1 · {n.plain}</span>
+              <span class="overview__name">{n.label}</span><span class="overview__teaser">{n.teaser}</span>
+              <span class="kicker overview__go">Turn to page {n.letter}1 <span class="arrow" aria-hidden="true">→</span></span>
+            </a></li>
+          ))}
+          <li data-accent="ink"><a href={url('contact/')} class="overview__card overview__card--ad"><span class="kicker">Advertisement</span><span class="overview__name">This space is available for your story.</span><span class="kicker overview__go">Enquire within <span class="arrow" aria-hidden="true">→</span></span></a></li>
+        </ul>
+      </nav>
+    </div>
+  </section>
+</Base>

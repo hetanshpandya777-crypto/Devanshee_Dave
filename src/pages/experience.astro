@@ -1,0 +1,30 @@
+---
+import Base from '../layouts/Base.astro';
+import SecHead from '../components/astro/SecHead.astro';
+import { LEAF, VEINS } from '../components/flora/Flora';
+import { journey } from '../content/site';
+---
+<Base section="experience" title="The Record · Experience" description="Where Devanshee Dave’s writing has appeared, year by year: Medium, The Financial Express, company blogs, FiDi Times and Trade Treasury Payments.">
+  <section class="section pt-6" aria-labelledby="journey-title">
+    <div class="wrap">
+      <SecHead id="experience" dek="For the record" />
+      <div class="mt-6 grid grid-cols-1 gap-10 lg:grid-cols-12">
+        <div class="lg:col-span-5">
+          <h1 id="journey-title" class="sec-title">Where the words <em>appeared</em></h1>
+        </div>
+        <ol class="vine-line lg:col-span-7">
+          {journey.map((j) => (
+            <li class="journey-item reveal mb-8 grid gap-x-8 gap-y-2 border-b border-hair pb-8 pl-10 last:mb-0 last:border-b-0 sm:grid-cols-[12.5rem_1fr]">
+              <svg class="journey-bud ivy" viewBox="-20 -48 40 50" aria-hidden="true"><g transform="rotate(-70)"><path class="leaf" d={LEAF} /><path class="vein" d={VEINS} /></g></svg>
+              <p class="year">{j.year}</p>
+              <div>
+                <h2 class="text-item leading-snug">{j.url ? <a href={j.url} target="_blank" rel="noopener" class="link-draw">{j.title}<span class="sr-only"> (opens in a new tab)</span></a> : j.title}</h2>
+                <p class="mt-2 max-w-[48ch] text-grey">{j.text}</p>
+              </div>
+            </li>
+          ))}
+        </ol>
+      </div>
+    </div>
+  </section>
+</Base>

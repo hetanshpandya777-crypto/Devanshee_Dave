@@ -1,0 +1,86 @@
+---
+import Base from '../../layouts/Base.astro';
+import { topics } from '../../content/site';
+import { allWork, byline, type Work } from '../../lib/work';
+import { url } from '../../lib/url';
+import { SITE, BASE } from '../../../site.config';
+
+export async function getStaticPaths() {
+  const work = await allWork();
+  return work.map((w, i) => ({ params: { slug: w.id }, props: { w, i, work } }));
+}
+interface Props { w: Work; i: number; work: Work[] }
+const { w, i, work } = Astro.props;
+const d = w.data;
+const beat = topics.find((t) => t.id === d.topic)!;
+const more = work.filter((x) => x.data.topic === d.topic && x.id !== w.id).slice(0, 3);
+const prev = work[(i - 1 + work.length) % work.length], next = work[(i + 1) % work.length];
+const ext = d.kind === 'sample' ? 'Read the full sample' : `Read the full story on ${d.outlet}`;
+const home = `${SITE}${BASE}/`;
+const jsonld = [
+  { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [
+    { '@type': 'ListItem', position: 1, name: 'Front Page', item: home },
+    { '@type': 'ListItem', position: 2, name: 'The Archive', item: `${home}work/` },
+    { '@type': 'ListItem', position: 3, name: d.title, item: `${home}work/${w.id}/` } ] },
+];
+// Skip the pull-quote when the same line already sits in the opening lines.
+const norm = (t: string) => t.replace(/[\u2018\u2019]/g, "'");
+const showQuote = !!d.quote && !(d.excerpt ?? []).some((p) => norm(p).includes(norm(d.quote!)));
+// Stage directions in scripts are set small: [like this].
+const parts = (p: string) => p.split(/(\[[^\]]+\])/);
+---
+<Base section="work" page={i + 2} title={d.title} description={d.summary} og={`og/${w.id}.png`} jsonld={jsonld}>
+  <article class="section pt-6" aria-labelledby="article-title">
+    <div class="wrap">
+      <nav aria-label="Breadcrumb" class="crumbs">
+        <a href={url()}>Front Page</a><span aria-hidden="true">›</span><a href={url('work/')}>The Archive</a><span aria-hidden="true">›</span><span aria-current="page">{beat.name}</span>
+      </nav>
+      <div class="article-head">
+        <p class="kicker accent-text">{beat.name} · {d.format}{d.language ? ` · ${d.language}` : ''}</p>
+        <h1 id="article-title" class="article-title misreg" transition:name={`h-${w.id}`}>{d.title}</h1>
+        <p class="article-deck">{d.summary}</p>
+        <p class="byline">{byline(d)}</p>
+      </div>
+      <div class="article-body">
+        <div class="article-main">
+          {d.excerpt ? (
+            <>
+              <p class="kicker mb-3 text-grey">Opening lines, in her words</p>
+              <div class="columns-2 story dropcap excerpt">{d.excerpt.map((p) => <p>{parts(p).map((s) => (s.startsWith('[') ? <span class="stage">{s}</span> : s))}</p>)}</div>
+            </>
+          ) : (
+            <div class="story dropcap excerpt measure">
+              <p>{d.summary}</p>
+              {d.note && <p>{d.note}</p>}
+              <p>This page carries our summary only; the article itself belongs to {d.outlet}. Follow the link below to read it in full.</p>
+            </div>
+          )}
+          <a href={d.url} target="_blank" rel="noopener" class="btn btn-solid mt-8 read-out">{ext} <span class="arrow-ne" aria-hidden="true">↗</span><span class="sr-only"> (opens in a new tab)</span></a>
+        </div>
+        <aside class="article-side">
+          {showQuote && <blockquote class="pullquote">{d.quote}</blockquote>}
+          <dl class="factbox">
+            <div><dt>Beat</dt><dd>{beat.name}</dd></div>
+            <div><dt>Format</dt><dd>{d.format}</dd></div>
+            <div><dt>{d.kind === 'sample' ? 'Status' : 'Publication'}</dt><dd>{d.kind === 'sample' ? 'Portfolio sample' : d.outlet}</dd></div>
+            {d.date && <div><dt>Date</dt><dd>{d.date}</dd></div>}
+            {d.note && d.excerpt && <div><dt>Note</dt><dd>{d.note}</dd></div>}
+          </dl>
+        </aside>
+      </div>
+
+      {more.length > 0 && (
+        <section class="mt-16" aria-labelledby="more-title">
+          <h2 id="more-title" class="sec-head"><span class="sec-head__tab"><span class="sec-head__swatch" aria-hidden="true"></span>More from this beat</span></h2>
+          <ul class="more">{more.map((m) => (
+            <li><a href={url(`work/${m.id}/`)} class="more__card"><span class="kicker">{m.data.outlet}</span><span class="more__title">{m.data.title}</span><span class="kicker">Read <span class="arrow" aria-hidden="true">→</span></span></a></li>
+          ))}</ul>
+        </section>
+      )}
+      <nav class="prevnext" aria-label="More stories">
+        <a href={url(`work/${prev.id}/`)} rel="prev"><span class="kicker"><span class="arrow-back" aria-hidden="true">←</span> Previous story</span><span class="prevnext__t">{prev.data.title}</span></a>
+        <a href={url(`work/${next.id}/`)} rel="next" class="text-right"><span class="kicker">Next story <span class="arrow" aria-hidden="true">→</span></span><span class="prevnext__t">{next.data.title}</span></a>
+      </nav>
+    </div>
+  </article>
+</Base>

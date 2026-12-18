@@ -1,0 +1,158 @@
+// Site-wide behaviour. Runs on every page (Astro view transitions: init on astro:page-load, clean up on astro:before-swap).
+type Cleanup = () => void;
+let cleanups: Cleanup[] = [];
+const reduced = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
+const fine = () => matchMedia('(hover: hover) and (pointer: fine)').matches;
+
+/* Old one-page links (#work/<slug>, #/archive, #about …) land on the new pages. */
+function redirectOldHashes() {
+  const h = decodeURIComponent(location.hash.replace(/^#\/?/, ''));
+  if (!h) return;
+  const base = (document.querySelector('a.monogram') as HTMLAnchorElement | null)?.getAttribute('href') ?? '/';
+  const m = h.match(/^(?:work|archive(?:\/read)?|read)\/([\w-]+)/) || h.match(/^[\w-]+\/read\/([\w-]+)/);
+  if (m) return location.replace(`${base}work/${m[1]}/`);
+  const map: Record<string, string> = { cover: '', about: 'about/', profile: 'about/', writes: 'services/', beats: 'services/', work: 'work/', archive: 'work/', approach: 'approach/', method: 'approach/', journey: 'experience/', record: 'experience/', garden: 'garden/', 'off-beat': 'garden/', contact: 'contact/', classifieds: 'contact/' };
+  if (h in map && map[h]) location.replace(base + map[h]);
+}
+
+/* The intro: skip on any click or key; remove once played. */
+function intro() {
+  const el = document.getElementById('intro');
+  if (!el || document.documentElement.classList.contains('intro-seen')) return;
+  const skip = () => document.documentElement.classList.add('intro-seen');
+  addEventListener('pointerdown', skip, { once: true });
+  addEventListener('keydown', skip, { once: true });
+  setTimeout(skip, 2600);
+}
+
+/* Live date on every dateline (the build date is the fallback). */
+function today() {
+  const d = new Date().toLocaleDateString('en-IN', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' });
+  document.querySelectorAll('[data-today]').forEach((n) => (n.textContent = d));
+}
+
+/* Mark the current section in the tabs and the Sections menu. */
+function markActive() {
+  const path = location.pathname.replace(/\/+$/, '/');
+  document.querySelectorAll<HTMLAnchorElement>('[data-nav]').forEach((a) => {
+    const href = new URL(a.href).pathname;
+    const home = href.split('/').filter(Boolean).length <= 1;
+    const on = home ? path === href : path.startsWith(href);
+    if (on) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current');
+  });
+}
+
+/* Header: compacts away on scroll down, returns on scroll up (once; the header persists across pages). */
+let headerBound = false;
+function header() {
+  const bar = document.querySelector<HTMLElement>('[data-tabs]');
+  if (!bar || headerBound) return;
+  headerBound = true;
+  let last = scrollY;
+  addEventListener('scroll', () => {
+    const y = scrollY;
+    if (y < 120) bar.dataset.hidden = 'false';
+    else if (y > last + 6) bar.dataset.hidden = 'true';
+    else if (y < last - 6) bar.dataset.hidden = 'false';
+    last = y;
+  }, { passive: true });
+  const dlg = bar.querySelector<HTMLDialogElement>('#contents')!;
+  const open = bar.querySelector<HTMLButtonElement>('[data-menu-open]')!;
+  open.addEventListener('click', () => { dlg.showModal(); open.setAttribute('aria-expanded', 'true'); });
+  bar.querySelector('[data-menu-close]')!.addEventListener('click', () => dlg.close());
+  dlg.addEventListener('close', () => open.setAttribute('aria-expanded', 'false'));
+  dlg.querySelectorAll('a').forEach((a) => a.addEventListener('click', () => dlg.close()));
+}
+
+/* Ivy: grows once on first view, sways only while on screen. */
+function ivy() {
+  const io = new IntersectionObserver((es) => es.forEach((e) => {
+    e.target.classList.toggle('is-live', e.isIntersecting);
+    if (e.isIntersecting) e.target.classList.add('is-grown');
+  }), { rootMargin: '0px 0px -5% 0px' });
+  document.querySelectorAll('.ivy-grow, [data-live]').forEach((n) => io.observe(n));
+  cleanups.push(() => io.disconnect());
+}
+
+/* Reveal on scroll (stage items, fleurons that draw themselves). */
+function reveals() {
+  const io = new IntersectionObserver((es) => es.forEach((e) => e.isIntersecting && (e.target.classList.add('is-in'), io.unobserve(e.target))), { rootMargin: '0px 0px -12% 0px' });
+  document.querySelectorAll('.stage-item, .draw, .reveal').forEach((n) => io.observe(n));
+  cleanups.push(() => io.disconnect());
+}
+
+/* Pointer tilt / parallax for 3D pieces ([data-tilt] tilts itself; [data-depth] layers shift by depth). */
+function pointer3d() {
+  if (!fine() || reduced()) return;
+  const scenes = document.querySelectorAll<HTMLElement>('[data-scene]');
+  const handlers: [HTMLElement, (e: PointerEvent) => void, () => void][] = [];
+  scenes.forEach((scene) => {
+    const move = (e: PointerEvent) => {
+      const r = scene.getBoundingClientRect();
+      const x = (e.clientX - r.left) / r.width - 0.5, y = (e.clientY - r.top) / r.height - 0.5;
+      scene.style.setProperty('--px', x.toFixed(3));
+      scene.style.setProperty('--py', y.toFixed(3));
+    };
+    const leave = () => { scene.style.setProperty('--px', '0'); scene.style.setProperty('--py', '0'); };
+    scene.addEventListener('pointermove', move); scene.addEventListener('pointerleave', leave);
+    handlers.push([scene, move, leave]);
+  });
+  document.querySelectorAll<HTMLElement>('[data-tilt]').forEach((card) => {
+    const move = (e: PointerEvent) => {
+      const r = card.getBoundingClientRect();
+      card.style.setProperty('--ty', `${((e.clientX - r.left) / r.width - 0.5) * 12}deg`);
+      card.style.setProperty('--tx', `${-((e.clientY - r.top) / r.height - 0.5) * 10}deg`);
+    };
+    const leave = () => { card.style.setProperty('--tx', '0deg'); card.style.setProperty('--ty', '0deg'); };
+    card.addEventListener('pointermove', move); card.addEventListener('pointerleave', leave);
+    handlers.push([card, move, leave]);
+  });
+  cleanups.push(() => handlers.forEach(([el, m, l]) => { el.removeEventListener('pointermove', m); el.removeEventListener('pointerleave', l); }));
+}
+
+/* Copy email (+ the paper plane on the Letters page). */
+function letters() {
+  document.querySelectorAll<HTMLButtonElement>('[data-copy]').forEach((btn) => {
+    const status = document.getElementById(btn.dataset.status ?? '');
+    const send = () => document.querySelector('[data-plane]')?.classList.add('is-flying');
+    btn.addEventListener('click', async () => {
+      try { await navigator.clipboard.writeText(btn.dataset.copy!); btn.textContent = 'Copied'; if (status) status.textContent = `${btn.dataset.copy} is on your clipboard.`; send(); }
+      catch { if (status) status.textContent = 'Copy didn’t work. Select the address instead.'; }
+      setTimeout(() => { btn.textContent = 'Copy email'; document.querySelector('[data-plane]')?.classList.remove('is-flying'); }, 2600);
+    });
+  });
+  document.querySelectorAll('[data-mailto]').forEach((a) => a.addEventListener('click', () => document.querySelector('[data-plane]')?.classList.add('is-flying')));
+}
+
+/* The reading vine in the margin grows with scroll. */
+let vineBound = false;
+function vine() {
+  const el = document.querySelector<HTMLElement>('.vine-progress');
+  if (!el) return;
+  if (!el.dataset.ready) {
+    el.dataset.ready = '1';
+    const stem = (n: number) => `<svg viewBox="0 0 32 1000" preserveAspectRatio="none" class="ivy is-live vine-breeze"><path class="stem" d="M16 0 ${Array.from({ length: 8 }, (_, i) => `C${i % 2 ? 6 : 26} ${i * 125 + 40} ${i % 2 ? 26 : 6} ${i * 125 + 85} 16 ${i * 125 + 125}`).join(' ')}"/>${Array.from({ length: 8 }, (_, i) => `<g transform="translate(16 ${i * 125 + 62}) rotate(${i % 2 ? 60 : -60}) scale(.45)"><path class="leaf" d="M0 -6 C6 -5 13 -8 16 -14 C14 -17 11 -18 9 -19 C12 -22 14 -26 13 -30 C10 -31 7 -30 5 -30 C5 -36 3 -41 0 -44 C-3 -41 -5 -36 -5 -30 C-7 -30 -10 -31 -13 -30 C-14 -26 -12 -22 -9 -19 C-11 -18 -14 -17 -16 -14 C-13 -8 -6 -5 0 -6 Z"/></g>`).join('')}</svg>`;
+    el.innerHTML = `<div class="vine-progress__track">${stem(0)}</div><div class="vine-progress__clip"><div class="vine-progress__inner">${stem(1)}</div></div>`;
+  }
+  if (vineBound) return;
+  vineBound = true;
+  const on = () => { const max = document.documentElement.scrollHeight - innerHeight; el.style.setProperty('--p', String(max > 0 ? Math.min(1, scrollY / max) : 0)); };
+  addEventListener('scroll', on, { passive: true });
+  document.addEventListener('astro:page-load', on);
+  on();
+}
+
+function init() {
+  redirectOldHashes();
+  intro();
+  today();
+  markActive();
+  header();
+  ivy();
+  reveals();
+  pointer3d();
+  letters();
+  vine();
+}
+document.addEventListener('astro:page-load', init);
+document.addEventListener('astro:before-swap', () => { cleanups.forEach((c) => c()); cleanups = []; });

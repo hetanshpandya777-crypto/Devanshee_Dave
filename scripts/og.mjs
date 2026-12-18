@@ -23,10 +23,22 @@ const og = `<!doctype html><html><head>${head}</head><body style="width:1200px;h
 </body></html>`;
 const icon = `<!doctype html><html><head>${head}</head><body style="width:180px;height:180px;background:#161616;display:grid;place-items:center">
 <div style="color:#f2efe9;font-family:B;font-size:120px;line-height:1.3">D</div></body></html>`;
+// Per-article cards: kicker, headline, outlet. Data from the content collection (src/data/work/*.json).
+import { readdirSync, readFileSync } from 'node:fs';
+const esc = (t) => t.replace(/&/g, '&amp;').replace(/</g, '&lt;');
+const articles = readdirSync('src/data/work').filter((f) => f.endsWith('.json')).map((f) => ({ slug: f.replace('.json', ''), ...JSON.parse(readFileSync(`src/data/work/${f}`, 'utf8')) }));
+mkdirSync('public/og', { recursive: true });
+const card = (a) => `<!doctype html><html><head>${head}</head><body style="width:1200px;height:630px;padding:48px 64px;position:relative;display:flex;flex-direction:column">
+<div style="display:flex;gap:6px;position:absolute;top:0;left:64px">${['#161616','#4e5e2f','#7c1f2d','#1f3b63','#c08a28','#1d6566','#a8435f','#b13a27'].map(c=>`<span style="width:58px;height:12px;background:${c}"></span>`).join('')}</div>
+<div style="display:flex;justify-content:space-between;align-items:center;border-bottom:3px double #161616;padding:14px 0 10px"><span style="font-family:B;font-size:46px;line-height:1.2">Devanshee Dave</span><span class="k">The Archive</span></div>
+<div class="k" style="color:#1f3b63;margin-top:34px">${esc(a.kind === 'sample' ? 'Portfolio sample' : a.outlet)} · ${esc(a.format)}</div>
+<div style="font-weight:800;font-size:${a.title.length > 90 ? 50 : a.title.length > 60 ? 60 : 72}px;letter-spacing:-.045em;line-height:1.02;margin-top:16px">${esc(a.title)}</div>
+<div style="margin-top:auto;font-family:NI;font-style:italic;font-size:26px;color:#57534c;border-top:1px solid #161616;padding-top:14px">${esc(a.summary.length > 140 ? a.summary.slice(0, 137) + '…' : a.summary)}</div>
+</body></html>`;
 const b = await chromium.launch({ executablePath: existsSync(exe) ? exe : undefined });
-for (const [html, w, h, out] of [[og, 1200, 630, 'public/og.png'], [icon, 180, 180, 'public/apple-touch-icon.png']]) {
+for (const [html, w, h, out] of [[og, 1200, 630, 'public/og.png'], [icon, 180, 180, 'public/apple-touch-icon.png'], ...articles.map((a) => [card(a), 1200, 630, `public/og/${a.slug}.png`])]) {
   const p = await b.newPage({ viewport: { width: w, height: h } });
-  const file = `qa/tmp/${w}.html`; writeFileSync(file, html);
+  const file = `qa/tmp/${out.replace(/[\\/]/g, '_')}.html`; writeFileSync(file, html);
   await p.goto(pathToFileURL(file).href); await p.evaluate(() => document.fonts.ready); await p.waitForTimeout(400);
   await p.screenshot({ path: out }); await p.close();
 }

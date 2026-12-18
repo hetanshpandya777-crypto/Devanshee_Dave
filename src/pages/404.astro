@@ -1,0 +1,17 @@
+---
+import Base from '../layouts/Base.astro';
+import { url } from '../lib/url';
+---
+<Base section="front" title="Stop the presses" description="This page could not be found. It may have been spiked by the editor.">
+  <section class="section stop" aria-labelledby="stop-title">
+    <div class="wrap text-center">
+      <p class="kicker">Page not found · Extra! Extra!</p>
+      <h1 id="stop-title" class="lead-head mt-4"><span class="block">Stop the</span><span class="block"><span class="lead-band">presses.</span></span></h1>
+      <p class="mt-6 text-item italic">This page was spiked by the editor. The rest of the paper is still on the stands.</p>
+      <div class="mt-8 flex flex-wrap justify-center gap-3">
+        <a href={url()} class="btn btn-solid">The front page <span class="arrow" aria-hidden="true">→</span></a>
+        <a href={url('work/')} class="btn btn-line">The Archive</a>
+      </div>
+    </div>
+  </section>
+</Base>

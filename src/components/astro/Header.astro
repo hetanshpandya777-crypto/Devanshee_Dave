@@ -1,0 +1,53 @@
+---
+import { nav, person } from '../../content/site';
+import { url } from '../../lib/url';
+import Dateline from './Dateline.astro';
+interface Props { section: string; folio: string }
+const { section, folio } = Astro.props;
+---
+<header class="tabs" data-tabs transition:persist="tabs">
+  <div class="wrap flex h-full items-stretch justify-between gap-4">
+    <a href={url()} class="monogram">Dd<span class="sr-only">, {person.name}: the front page</span></a>
+    <nav aria-label="Sections" class="tabs__list">
+      {nav.map((n) => (
+        <a href={url(n.path)} class="tab" data-accent={n.accent} data-nav={n.id} title={`${n.label} · ${n.plain}`}>
+          {n.short}<span class="tab__plain">{n.plain}</span>
+        </a>
+      ))}
+    </nav>
+    <button type="button" class="menu-btn" aria-expanded="false" aria-controls="contents" data-menu-open>
+      Sections
+      <span class="menu-btn__icon"><svg width="14" height="14" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 4 H14 M2 8 H14 M2 12 H14" stroke="currentColor" stroke-width="1.6" /></svg></span>
+    </button>
+  </div>
+  <dialog id="contents" class="toc on-dark" aria-label="Sections">
+    <div class="wrap flex min-h-full flex-col pb-10">
+      <div class="flex items-center justify-between" style="height: var(--head-h)">
+        <span class="monogram" aria-hidden="true">Dd</span>
+        <button type="button" class="menu-btn" aria-expanded="true" aria-controls="contents" data-menu-close>
+          Close<span class="menu-btn__icon"><svg width="14" height="14" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 3 L13 13 M13 3 L3 13" stroke="currentColor" stroke-width="1.6" /></svg></span>
+        </button>
+      </div>
+      <p class="mt-6 font-[family-name:var(--font-black)] text-5xl leading-tight md:text-7xl">In this edition</p>
+      <nav aria-label="Sections" class="mt-8">
+        <ol>
+          {nav.map((n, i) => (
+            <li style={`--i:${i}`}>
+              <a href={url(n.path)} class="toc__item" data-accent={n.accent} data-nav={n.id}>
+                <span class="toc__swatch" aria-hidden="true"></span>
+                <span class="t">{n.label}</span>
+                <span class="toc__plain">{n.plain} · {n.letter}1</span>
+              </a>
+            </li>
+          ))}
+        </ol>
+      </nav>
+    </div>
+  </dialog>
+</header>
+{section !== 'front' && (
+  <div class="wrap pt-[calc(var(--head-h)+0.75rem)]">
+    <a href={url()} class="nameplate__mini">{person.name}</a>
+    <Dateline folio={folio} />
+  </div>
+)}

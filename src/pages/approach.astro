@@ -1,0 +1,32 @@
+---
+import Base from '../layouts/Base.astro';
+import SecHead from '../components/astro/SecHead.astro';
+import { LEAF, VEINS } from '../components/flora/Flora';
+import { approach } from '../content/site';
+---
+<Base section="approach" title="The Editorial · Approach" description="An op-ed on how Devanshee Dave approaches a piece: understand the reader, research, find the story, write, refine.">
+  <article class="section pt-6" aria-labelledby="approach-title">
+    <div class="wrap">
+      <SecHead id="approach" dek="Opinion" />
+      <p class="kicker mt-6 text-grey">The Editorial</p>
+      <h1 id="approach-title" class="sec-title mt-2 max-w-[18ch]">Plain words are a <em>courtesy</em> to the reader</h1>
+      <p class="byline mt-4">From the editor’s desk</p>
+      <div class="columns-2 story dropcap mt-8 opinion">
+        <p>Money is complicated enough without the writing making it worse. A reader who opens a piece on bonds, tax or tariffs has already decided to give it some attention; the least a writer can do is spend that attention well.</p>
+        <p>So every piece starts with the reader, not the topic, and goes through the same five steps whether it ends up as a long read, a short reel script or thirteen posts.</p>
+      </div>
+      <div class="method mt-14">
+        <svg class="method__stem ivy" viewBox="0 0 1000 24" preserveAspectRatio="none" aria-hidden="true"><path class="stem" d="M0 12 C125 2 250 22 375 12 S625 2 750 12 S1000 22 1000 12" /></svg>
+        <ol class="method__list">
+          {approach.map((s, i) => (
+            <li class="stage-item method__step" style={`transition-delay:${i * 90}ms`}>
+              <svg class="ivy method__leaf" viewBox="-20 -2 40 50" aria-hidden="true"><g transform="rotate(180)"><path class="leaf" d={LEAF} /><path class="vein" d={VEINS} /></g></svg>
+              <h2 class="method__name">{s.name}</h2>
+              <p class="story mt-4">{s.text}</p>
+            </li>
+          ))}
+        </ol>
+      </div>
+    </div>
+  </article>
+</Base>

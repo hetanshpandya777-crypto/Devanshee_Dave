@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://hetanshpandya777-crypto.github.io/Devanshee_Dave/sitemap-index.xml

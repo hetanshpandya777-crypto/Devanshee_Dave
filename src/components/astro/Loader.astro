@@ -1,0 +1,26 @@
+---
+// "Going to press": the once-per-session intro. A roller sweeps over a fresh sheet and prints her name, the edition
+// stamp comes down, a sprig of ivy draws itself, and the sheet folds away. Transform/opacity only; ~2.2s; any click or
+// key skips it; the page underneath is already rendered (never delays content); off under reduced motion.
+import { nameplate } from '../../content/site';
+const edition = __EDITION__;
+---
+<div class="pressrun" id="intro" aria-hidden="true" transition:persist="intro">
+  <div class="pressrun__stage">
+    <div class="pressrun__sheet">
+      <p class="pressrun__kicker">Vol. I · Going to press</p>
+      <p class="pressrun__name"><span class="pressrun__ink">{nameplate.name}</span><span class="pressrun__cover"></span></p>
+      <p class="pressrun__motto">{nameplate.motto}</p>
+      <svg class="pressrun__sprig" viewBox="0 0 220 60" fill="none">
+        <path d="M4 40 C40 10 70 58 110 32 S180 8 216 30" />
+        <path d="M40 30 q6 -16 18 -12 q-4 12 -18 12 Z M88 42 q10 12 22 4 q-10 -10 -22 -4 Z M140 20 q4 -16 18 -14 q-4 14 -18 14 Z M186 22 q12 8 22 0 q-10 -8 -22 0 Z" />
+      </svg>
+      <p class="pressrun__stamp">Edition<br /><strong>No. {edition}</strong></p>
+    </div>
+    <div class="pressrun__roller"><span></span></div>
+  </div>
+  <p class="pressrun__status">
+    <span class="s1">Inking the rollers…</span><span class="s2">Setting type…</span><span class="s3">Going to press</span>
+    <span class="pressrun__count">Copies printed: 1 (yours) · click to skip</span>
+  </p>
+</div>

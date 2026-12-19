@@ -66,8 +66,10 @@ const pageTurn = {
     {jsonld && <script type="application/ld+json" set:html={JSON.stringify(jsonld)} />}
     <script is:inline>
       // The press-run intro plays on every full page load (refreshes included), never under reduced motion.
-      // Also skipped when the address points at a spot on the page (#...), so the jump is not fought by the press.
-      if (matchMedia('(prefers-reduced-motion: reduce)').matches || location.hash) document.documentElement.classList.add('intro-seen');
+      // Also skipped for a real deep link to a spot on the page (#something), so the jump is not fought by the press.
+      // #main and #top are not deep links (they are the top of the page), so the press still runs for them.
+      var deep = location.hash.length > 1 && !/^#(main|top)$/.test(location.hash);
+      if (matchMedia('(prefers-reduced-motion: reduce)').matches || deep) document.documentElement.classList.add('intro-seen');
       // View transitions replace <html>'s attributes on every page turn: keep the intro from replaying.
       document.addEventListener('astro:after-swap', () => document.documentElement.classList.add('intro-seen'));
       // The press waits (rollers spinning) until the type is in, at most 2s, so the page never reflows while it runs.

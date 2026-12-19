@@ -44,6 +44,28 @@ function count() {
   requestAnimationFrame(tick);
 }
 
+/* In-page jumps (Back to the top, Skip to content, Read it here): scroll and move focus without leaving a #fragment in
+   the address, so a later refresh is a clean load and the press runs again. A leftover #main or #top is tidied away. */
+let jumpsBound = false;
+function jumps() {
+  if (/^#(main|top)$/.test(location.hash)) history.replaceState(history.state, '', location.pathname + location.search);
+  if (jumpsBound) return;
+  jumpsBound = true;
+  document.addEventListener('click', (e) => {
+    const a = (e.target as Element | null)?.closest?.('a[href^="#"]') as HTMLAnchorElement | null;
+    if (!a || e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+    const id = decodeURIComponent(a.getAttribute('href')!.slice(1));
+    const target = id ? document.getElementById(id) : document.body;
+    if (!target) return;
+    e.preventDefault();
+    const smooth = !matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (a.hasAttribute('data-to-top') || id === 'main' || id === 'top') scrollTo({ top: 0, behavior: smooth ? 'smooth' : 'auto' });
+    else target.scrollIntoView({ behavior: smooth ? 'smooth' : 'auto', block: 'start' });
+    if (!target.hasAttribute('tabindex')) target.setAttribute('tabindex', '-1');
+    target.focus({ preventScroll: true });
+  }, true);
+}
+
 /* Live date on every dateline (the build date is the fallback). */
 function today() {
   const d = new Date().toLocaleDateString('en-IN', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' });
@@ -163,6 +185,7 @@ function vine() {
 
 function init() {
   redirectOldHashes();
+  jumps();
   intro();
   today();
   markActive();

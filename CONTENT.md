@@ -133,3 +133,7 @@ The jokes in the copy (the forecast, the price, the "synergy" correction, the co
 
 ## Phone (round 7)
 - +91 95377 58451, supplied by the site owner on 19 December 2026. Used only by the footer's WhatsApp (wa.me) and Call (tel:) icons.
+
+## Intro page captures (round 8)
+- The opening paper strip uses real captures of six section pages (`public/press/{m,t,d}/1-6.webp`: phone, tablet, desktop). They are pictures of her own site, blurred for speed.
+- When those pages change, refresh them: run `npm run preview`, then `node scripts/press-shots.mjs http://localhost:4173/Devanshee_Dave/`, then publish.

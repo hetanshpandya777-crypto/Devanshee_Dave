@@ -1,26 +1,26 @@
 ---
-// "Off the press": the intro on every full page load (not on in-site page turns). The press prints a run of pages, one per
-// section, that slide out flat on the delivery bed one after another; the last page off is the real page: it comes out on
-// top of the pile with its own content running through the press, stops on its masthead, stands up and becomes the site. All motion is in styles.css (search "Off the press").
-// The sheet is .sheet in Base.astro; this file draws the press room behind it and the rollers and bar in front of it.
-// Transform/opacity only; ~2.5s; any click, key, wheel or touch skips it; off under reduced motion.
+// "Off the press": the intro on every full page load (not on in-site page turns). One continuous strip of paper races
+// out of the press: real captures of her section pages (public/press, made by scripts/press-shots.mjs), blurred by speed,
+// with the live page as the last stretch of the same strip. While it runs, the camera swings from looking along the
+// press bed to facing the paper; the strip slows, and the live page glides down into place and simply is the website.
+// All motion is in styles.css (search "Off the press"). Phone, tablet and desktop each get captures at their own size.
 import Logo from './Logo.astro';
-import { nav, nameplate } from '../../content/site';
-const run = nav.filter((n) => n.id !== 'front').slice(0, 6);
+import { url } from '../../lib/url';
 const edition = __EDITION__;
+const shots = [1, 2, 3, 4, 5, 6];
 ---
-<!-- The room and the run of pages sit below the real page (.sheet), so the front page always comes out on top. -->
 <div class="pressroom" aria-hidden="true">
-  <div class="press-feed">
-    {run.map((n, i) => (
-      <div class="press-page" style={`--i:${i};--sa:var(--color-${n.accent})`}>
-        <p class="press-page__flag">{nameplate.name}</p>
-        <p class="press-page__meta"><span>The Dispatch</span><span>Page {n.letter}1</span></p>
-        <p class="press-page__label">{n.label}</p>
-        <p class="press-page__teaser">{n.teaser}</p>
-        <div class="press-page__cols"><span></span><span></span><span></span></div>
-      </div>
-    ))}
+  <div class="press-dark"></div>
+  <div class="press-cam">
+    <div class="press-strip">
+      {shots.map((n) => (
+        <picture class="press-shot" style={`--j:${n}`}>
+          <source media="(max-width: 599px)" srcset={url(`press/m/${n}.webp`)} />
+          <source media="(max-width: 1023px)" srcset={url(`press/t/${n}.webp`)} />
+          <img src={url(`press/d/${n}.webp`)} alt="" decoding="async" />
+        </picture>
+      ))}
+    </div>
   </div>
 </div>
 <div class="pressrun" id="intro" aria-hidden="true">

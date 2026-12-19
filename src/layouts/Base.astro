@@ -87,11 +87,13 @@ const pageTurn = {
     <a href="#main" class="skip-link">Skip to content</a>
     <Loader />
     <div class="sheet">
+      <div class="sheet__run">
       <Header section={section} folio={folio} />
       <main id="main" tabindex="-1" class="outline-none" data-accent={item.accent} transition:animation={pageTurn}>
         <slot />
       </main>
       <Footer folio={folio} />
+      </div>
     </div>
     <div class="vine-progress" aria-hidden="true" transition:persist="vine"></div>
     <script>

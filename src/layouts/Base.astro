@@ -63,6 +63,7 @@ const pageTurn = {
     <link rel="preload" href={url('fonts/montserrat-var.woff2')} as="font" type="font/woff2" crossorigin />
     <link rel="preload" href={url('fonts/pinyon-script.woff2')} as="font" type="font/woff2" crossorigin />
     <link rel="preload" href={url('fonts/newsreader-var-italic.woff2')} as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href={url('fonts/newsreader-var.woff2')} as="font" type="font/woff2" crossorigin />
     {jsonld && <script type="application/ld+json" set:html={JSON.stringify(jsonld)} />}
     <script is:inline>
       // The press-run intro plays on every full page load (refreshes included), never under reduced motion.
@@ -78,7 +79,7 @@ const pageTurn = {
         window.__pressGo = new Promise(function (r) { go = function () { h.classList.add('press-go'); r(); }; });
         if (h.classList.contains('intro-seen')) return go();
         var f = document.fonts;
-        if (f && f.load) Promise.all([f.load('600 1em Montserrat'), f.load('italic 400 1em Newsreader'), f.load('1em "Pinyon Script"')]).then(go, go);
+        if (f && f.load) Promise.all([f.load('600 1em Montserrat'), f.load('italic 400 1em Newsreader'), f.load('400 1em Newsreader'), f.load('1em "Pinyon Script"')]).then(go, go);
         else go();
         setTimeout(go, 2000);
       })();

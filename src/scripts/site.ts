@@ -1,3 +1,4 @@
+import { floraUrl, leafFor } from '../components/flora/foliage';
 // Site-wide behaviour. Runs on every page (Astro view transitions: init on astro:page-load, clean up on astro:before-swap).
 type Cleanup = () => void;
 let cleanups: Cleanup[] = [];
@@ -223,8 +224,9 @@ function vine() {
   if (!el) return;
   if (!el.dataset.ready) {
     el.dataset.ready = '1';
-    const stem = (n: number) => `<svg viewBox="0 0 32 1000" preserveAspectRatio="none" class="ivy is-live vine-breeze"><path class="stem" d="M16 0 ${Array.from({ length: 8 }, (_, i) => `C${i % 2 ? 6 : 26} ${i * 125 + 40} ${i % 2 ? 26 : 6} ${i * 125 + 85} 16 ${i * 125 + 125}`).join(' ')}"/>${Array.from({ length: 8 }, (_, i) => `<g transform="translate(16 ${i * 125 + 62}) rotate(${i % 2 ? 60 : -60}) scale(.45)"><path class="leaf" d="M0 -6 C6 -5 13 -8 16 -14 C14 -17 11 -18 9 -19 C12 -22 14 -26 13 -30 C10 -31 7 -30 5 -30 C5 -36 3 -41 0 -44 C-3 -41 -5 -36 -5 -30 C-7 -30 -10 -31 -13 -30 C-14 -26 -12 -22 -9 -19 C-11 -18 -14 -17 -16 -14 C-13 -8 -6 -5 0 -6 Z"/></g>`).join('')}</svg>`;
-    el.innerHTML = `<div class="vine-progress__track">${stem(0)}</div><div class="vine-progress__clip"><div class="vine-progress__inner">${stem(1)}</div></div>`;
+    // The stem stretches to the page height; the real leaves are separate images so they never stretch with it.
+    const stem = () => `<svg viewBox="0 0 32 1000" preserveAspectRatio="none" class="ivy ivy--real"><path class="stem" vector-effect="non-scaling-stroke" d="M16 0 ${Array.from({ length: 8 }, (_, i) => `C${i % 2 ? 6 : 26} ${i * 125 + 40} ${i % 2 ? 26 : 6} ${i * 125 + 85} 16 ${i * 125 + 125}`).join(' ')}"/></svg>${Array.from({ length: 8 }, (_, i) => `<img class="vine-progress__leaf" src="${floraUrl(`${leafFor(i).id}-sm`)}" alt="" style="top:${((i * 125 + 62) / 10).toFixed(1)}%;--r:${i % 2 ? 62 : -62}deg">`).join('')}`;
+    el.innerHTML = `<div class="vine-progress__track">${stem()}</div><div class="vine-progress__clip"><div class="vine-progress__inner">${stem()}</div></div>`;
   }
   if (vineBound) return;
   vineBound = true;

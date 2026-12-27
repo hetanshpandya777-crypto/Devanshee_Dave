@@ -22,12 +22,13 @@ const small = [get('fathers-day-money'), get('stock-market-ballad'), get('qatar-
 const clippings = ['eib-bbva-defence', 'armenia-iranian-gas', 'ai-financial-compliance'].map(get);
 const wires = work.filter((w) => w.data.kind === 'published' && /2026/.test(w.data.date ?? ''));
 const sprig: Seg[] = [[100, 70, 80, 50, 50, 80, 20, 58], [20, 58, 10, 52, 4, 44, 0, 38]];
-const sprigLeaves = [0.1, 0.25, 0.42, 0.6, 0.78, 0.92].map((t, i) => ({ t, side: (i % 2 ? 1 : -1) as 1 | -1, s: 0.62 - t * 0.12 }));
+const sprigLeaves = [0.12, 0.34, 0.58, 0.84].map((t, i) => ({ t, side: (i % 2 ? 1 : -1) as 1 | -1, s: 0.95 - t * 0.2 }));
 const jsonld = graph(personSchema, ...serviceSchema);
 const offerCount = (formats: readonly string[]) => work.filter((w) => formats.includes(w.data.format)).length;
 ---
 <Base section="front" description={seo.description} jsonld={jsonld}>
   <section class="front" aria-labelledby="cover-title">
+    <div class="fold" aria-hidden="true"><span class="fold__label">Above the fold</span></div>
     <div class="wrap">
       <div class="nameplate">
         <div class="ear"><p class="kicker">Filed from</p><p class="mt-1">{person.location}, for readers in India, the U.K., the U.S. and Canada</p></div>
@@ -228,7 +229,7 @@ const offerCount = (formats: readonly string[]) => work.filter((w) => formats.in
       <!-- The heading sits on its own row, so the questions and the Letters box start on the same line. -->
       <section class="mt-14 grid grid-cols-1 gap-x-8 gap-y-6 lg:grid-cols-12" aria-labelledby="faq-title" data-accent="teal">
         <h2 id="faq-title" class="border-b-4 border-ink pb-3 text-[clamp(1.8rem,1.3rem+2vw,3rem)] font-[680] tracking-[-0.04em] lg:col-span-8">Common <em>inquiries</em></h2>
-        <div class="faq-list lg:col-span-8 lg:row-start-2">{faq.map((f, i) => <details class="faq" open={i === 0}><summary class="faq__q">{f.q}<span class="faq__sign" aria-hidden="true">+</span></summary><p class="faq__a">{f.a}</p></details>)}</div>
+        <dl class="qa lg:col-span-8 lg:row-start-2">{faq.map((f) => <div class="qa__item"><dt class="qa__q">Q. {f.q}</dt><dd class="qa__a">{f.a}</dd></div>)}</dl>
         <aside class="ad ad--double self-start lg:col-span-4 lg:col-start-9 lg:row-start-2" data-accent="vermilion" aria-labelledby="letters-title">
           <p id="letters-title" class="ad__head">{letters.head}</p>
           <p class="text-center text-[1.15rem] italic">{letters.body}</p>
@@ -238,16 +239,17 @@ const offerCount = (formats: readonly string[]) => work.filter((w) => formats.in
 
       <nav class="mt-14" aria-labelledby="edition-title">
         <h2 id="edition-title" class="sec-head"><span class="sec-head__tab"><span class="sec-head__swatch" aria-hidden="true"></span>Inside this edition</span></h2>
-        <ul class="overview">
-          {nav.slice(1).map((n) => (
-            <li data-accent={n.accent}><a href={url(n.path)} class="overview__card">
-              <span class="kicker">{n.letter}1 · {n.plain}</span>
-              <span class="overview__name">{n.label}</span><span class="overview__teaser">{n.teaser}</span>
-              <span class="kicker overview__go">Turn to page {n.letter}1 <span class="arrow" aria-hidden="true">→</span></span>
-            </a></li>
-          ))}
-          <li data-accent="ink"><a href={url('contact/')} class="overview__card overview__card--ad"><span class="kicker">Advertisement</span><span class="overview__name">This space is available for your story.</span><span class="kicker overview__go">Enquire within <span class="arrow" aria-hidden="true">→</span></span></a></li>
-        </ul>
+        <div class="inside">
+          <ol class="inside__list">
+            {nav.slice(1).map((n) => (
+              <li data-accent={n.accent}>
+                <a href={url(n.path)} class="inside__row"><span class="inside__swatch" aria-hidden="true"></span><span class="inside__name">{n.label}<span class="inside__plain"> · {n.plain}</span></span><span class="inside__dots" aria-hidden="true"></span><span class="inside__page"><span class="sr-only">page </span>{n.letter}1</span></a>
+                <p class="inside__teaser">{n.teaser}</p>
+              </li>
+            ))}
+          </ol>
+          <a href={url('contact/')} class="inside__ad"><span class="kicker">Advertisement</span><span class="inside__ad-t">This space is available for your story.</span><span class="kicker">Enquire within, page H1 <span class="arrow" aria-hidden="true">→</span></span></a>
+        </div>
       </nav>
     </div>
   </section>

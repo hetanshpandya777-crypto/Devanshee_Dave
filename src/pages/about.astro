@@ -7,7 +7,7 @@ import { url } from '../lib/url';
 import { graph, personSchema } from '../lib/schema';
 
 const withLinks = (t: string) => t.split(/(\[[^\]]+\]\([^)]+\))/).map((p) => { const m = p.match(/^\[([^\]]+)\]\(([^)]+)\)$/); return m ? { text: m[1], href: m[2] } : { text: p }; });
-// Paper-cut florals: four layers of cut ivy at different depths.
+// Real ivy in four layers at different depths: far layers small, soft and pale (depth of field), the nearest large and sharp.
 const layers = [
   { z: 0.2, segs: [[0, 300, 120, 220, 60, 120, 200, 60], [200, 60, 300, 20, 380, 90, 480, 30]] as Seg[], tone: 'paper-2' },
   { z: 0.45, segs: [[20, 320, 160, 260, 120, 160, 260, 120], [260, 120, 360, 80, 420, 160, 500, 110]] as Seg[], tone: 'sage' },
@@ -25,7 +25,7 @@ const leaves = (n: number, s: number) => Array.from({ length: n }, (_, i) => ({ 
         <div class="papercut papercut--bg" data-scene data-live aria-hidden="true">
           {layers.map((l, k) => (
             <div class={`papercut__layer tone-${l.tone}`} style={`--z:${l.z};--k:${k}`}>
-              <Vine segs={l.segs} leaves={leaves(9 + k, 1.7 - k * 0.15)} viewBox="0 0 500 380" fit="xMidYMid slice" className="papercut__svg" />
+              <Vine segs={l.segs} leaves={leaves(11 - k, 1.05 + k * 0.32)} viewBox="0 0 500 380" fit="xMidYMid slice" className="papercut__svg" size={k >= 2 ? 'lg' : 'sm'} />
             </div>
           ))}
         </div>
@@ -41,7 +41,7 @@ const leaves = (n: number, s: number) => Array.from({ length: n }, (_, i) => ({ 
           </figure>
           <blockquote class="profile-cover__quote"><p class="pull"><span class="q">“</span>{about.statement}<span class="q">”</span></p><footer class="label mt-3">{about.statementSource}</footer></blockquote>
         </div>
-        <p class="papercut__caption kicker" aria-hidden="true">Paper-cut ivy</p>
+        <p class="papercut__caption kicker" aria-hidden="true">Common ivy · Hedera helix</p>
       </div>
       <div class="mt-12 grid grid-cols-1 gap-10 md:grid-cols-12">
         <div class="md:col-span-7 lg:col-span-8">

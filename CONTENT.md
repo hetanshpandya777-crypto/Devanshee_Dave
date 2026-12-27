@@ -163,3 +163,10 @@ Choices made while applying the brief:
 - "Chart of Accounts" (GJM & Co.) fits none of the brief's tabs and is listed under "All" only.
 - The inquiry form opens the visitor's email app with the message written out (GitHub Pages cannot receive forms).
   The email address is written as HTML entities in the page source.
+
+## Real foliage and newsprint (27 December 2026)
+- Every ivy leaf, rose and the seed-to-tree sequence on the site is a real photograph (Unsplash, Pexels and Pixabay
+  licences: free commercial use, no attribution required). Sources, authors and the file mapping are in
+  `public/img/flora/CREDITS.md`; `src/components/flora/foliage.ts` lists each leaf's stalk point and size.
+- The newsprint texture (`public/img/newsprint.webp`) is generated, not photographed.
+- Body copy is set in Newsreader (upright, self-hosted) like a printed paper; headlines stay Montserrat.

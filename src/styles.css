@@ -4,8 +4,10 @@
    Pinyon Script for the nameplate · Montserrat for headlines, body and UI · Newsreader Italic as the cursive accent. */
 @font-face { font-family: "Pinyon Script"; src: url("/fonts/pinyon-script.woff2") format("woff2"); font-weight: 400; font-display: swap; }
 @font-face { font-family: "Newsreader"; src: url("/fonts/newsreader-var-italic.woff2") format("woff2-variations"); font-weight: 200 800; font-style: italic; font-display: swap; }
+@font-face { font-family: "Newsreader"; src: url("/fonts/newsreader-var.woff2") format("woff2-variations"); font-weight: 200 800; font-style: normal; font-display: swap; }
 @font-face { font-family: "Montserrat"; src: url("/fonts/montserrat-var.woff2") format("woff2-variations"); font-weight: 100 900; font-display: swap; }
 /* Metric-matched fallbacks keep the swap from shifting the layout. */
+@font-face { font-family: "Newsreader Text Fallback"; src: local("Georgia"); size-adjust: 96%; ascent-override: 98%; descent-override: 26%; line-gap-override: 0%; }
 @font-face { font-family: "Newsreader Fallback"; src: local("Georgia Italic"), local("Georgia"); size-adjust: 94%; ascent-override: 102%; descent-override: 27%; line-gap-override: 0%; }
 @font-face { font-family: "Montserrat Fallback"; src: local("Arial"); size-adjust: 113.4%; ascent-override: 85.4%; descent-override: 22.1%; line-gap-override: 0%; }
 @font-face { font-family: "Script Fallback"; src: local("Edwardian Script ITC"), local("Brush Script MT"), local("Georgia"); size-adjust: 100%; }
@@ -30,6 +32,7 @@
   --font-news: "Montserrat", "Montserrat Fallback", Arial, sans-serif;  /* headlines and body */
   --font-accent: "Newsreader", "Newsreader Fallback", Georgia, serif;   /* italic accent only */
   --font-sans: "Montserrat", "Montserrat Fallback", Arial, sans-serif;
+  --font-text: "Newsreader", "Newsreader Text Fallback", Georgia, serif;  /* body copy, as on newsprint */
 
   --text-fine: 0.75rem;
   --text-small: 0.875rem;
@@ -56,7 +59,7 @@
 /* ───────── Base ───────── */
 html { overflow-x: clip; scroll-behavior: smooth; scroll-padding-top: calc(var(--head-h) + 1rem); -webkit-text-size-adjust: 100%; }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
-body { background: var(--grain) 0 0 / 240px 240px, var(--color-paper); color: var(--color-ink); font-family: var(--font-news); font-size: clamp(1rem, 0.96rem + 0.15vw, 1.0625rem); line-height: 1.7; -webkit-font-smoothing: antialiased; overflow-x: clip; }
+body { background: url("/img/newsprint.webp") 0 0 / 640px 640px, var(--color-paper); color: var(--color-ink); font-family: var(--font-text); font-optical-sizing: auto; font-size: clamp(1.0625rem, 1rem + 0.2vw, 1.1875rem); line-height: 1.58; font-kerning: normal; font-variant-ligatures: common-ligatures oldstyle-nums; -webkit-font-smoothing: antialiased; overflow-x: clip; }
 ::selection { background: var(--color-ink); color: var(--color-paper); }
 strong, b { font-weight: 600; }
 h1, h2, h3 { font-family: var(--font-news); font-weight: 600; letter-spacing: -0.025em; text-wrap: balance; }
@@ -349,7 +352,7 @@ img { max-width: 100%; display: block; }
 .stage-item.is-in { transform: none; }
 
 /* ───────── The Record ───────── */
-.vine-line { position: relative; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='140' viewBox='0 0 16 140'%3E%3Cpath d='M8 0 C14 35 2 70 8 105 S10 140 8 140' fill='none' stroke='%23161616' stroke-width='1.2'/%3E%3C/svg%3E") repeat-y 0 0 / 16px 140px; }
+.vine-line { position: relative; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='140' viewBox='0 0 16 140'%3E%3Cpath d='M8 0 C14 35 2 70 8 105 S10 140 8 140' fill='none' stroke='%234a4128' stroke-width='2'/%3E%3Cpath d='M7.6 0 C13.6 35 1.6 70 7.6 105 S9.6 140 7.6 140' fill='none' stroke='%238d8558' stroke-width='.6' opacity='.8'/%3E%3C/svg%3E") repeat-y 0 0 / 16px 140px; }
 .journey-item { position: relative; }
 .journey-bud { position: absolute; left: -0.1rem; top: 0.15rem; width: 1.6rem; height: 2rem; overflow: visible; }
 .year { font-family: var(--font-news); font-weight: 680; letter-spacing: -0.04em; font-size: clamp(2rem, 1.5rem + 1.6vw, 3rem); line-height: 0.95; color: var(--accent); white-space: nowrap; }
@@ -508,11 +511,11 @@ img { max-width: 100%; display: block; }
    (the live page, the last stretch of the strip). The camera swings from looking along the press bed to facing the
    paper while the strip slows; the live page glides down into place and stops. Both end on the identity transform,
    so when the intro styles drop away nothing on screen moves. */
-:root { --nip: 17vh; --web: 0.74; --cam: 2400px; --grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .1 0 0 0 0 .1 0 0 0 0 .1 0 0 0 .07 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"); }
+:root { --nip: 17vh; --web: 0.74; --cam: 2400px; }
 @media (max-width: 767px) { :root { --nip: 14vh; --web: 0.84; } }
 html { scrollbar-gutter: stable; }
 html:not(.intro-seen) .sheet { position: relative; z-index: 1; height: 100vh; transform-origin: 50% 0; will-change: transform; animation: press-cam 2.5s linear both; }
-html:not(.intro-seen) .sheet__run { height: 100vh; overflow: hidden; background: var(--grain) 0 0 / 240px 240px, var(--color-paper); will-change: transform; box-shadow: 0 0 0 1px rgb(0 0 0 / 0.2), 0 30px 70px rgb(0 0 0 / 0.5); animation: press-run 2.5s cubic-bezier(.08,.52,.2,1) both; }
+html:not(.intro-seen) .sheet__run { height: 100vh; overflow: hidden; background: url("/img/newsprint.webp") 0 0 / 640px 640px, var(--color-paper); will-change: transform; box-shadow: 0 0 0 1px rgb(0 0 0 / 0.2), 0 30px 70px rgb(0 0 0 / 0.5); animation: press-run 2.5s cubic-bezier(.08,.52,.2,1) both; }
 @keyframes press-cam {
   0%   { transform: perspective(var(--cam)) translateY(var(--nip)) rotateX(50deg) scale(var(--web)); }
   22%  { transform: perspective(var(--cam)) translateY(var(--nip)) rotateX(46deg) scale(var(--web)); animation-timing-function: cubic-bezier(.5,0,.25,1); }
@@ -917,3 +920,109 @@ main > .section:first-child, main > article.section:first-child { padding-top: 1
 @media (min-width: 640px) { .hero-ctas .btn { white-space: nowrap; } }
 /* Five services + the formats ad fill a 3 × 2 grid on desktop, so the formats ad takes the sixth cell there. */
 @media (min-width: 1100px) { .ads > .ad--formats { grid-column: auto; } .ad--formats .ad__list { columns: 2; } }
+
+/* ═════════ Newsprint: set like a printed paper, not a web page ═════════ */
+/* Body copy is Newsreader, justified and hyphenated in ruled columns; paragraphs run on with an indent, as in print. */
+.columns-2 > p, .story > p, .fulltext > p, .excerpt > p, .qa__a, .pcard__line { text-align: justify; hyphens: auto; -webkit-hyphens: auto; hyphenate-limit-chars: 6 3 3; text-wrap: pretty; }
+.columns-2 > p + p, .story.columns-2 > p + p { margin-top: 0 !important; text-indent: 1.4em; }
+.columns-2 { column-gap: 2rem; }
+.fulltext { font-family: var(--font-text); font-size: clamp(1.0625rem, 1rem + 0.25vw, 1.1875rem); line-height: 1.6; }
+.fulltext > p + p { margin-top: 0; text-indent: 1.4em; }
+.fulltext > .cue + p, .fulltext > h2 + p, .fulltext > .scene + p, .fulltext > .hl + p, .fulltext > ul + p, .fulltext--script > p + p { text-indent: 0; }
+.fulltext--script > p + p { margin-top: 0.55em; }
+.dek, .story-xs p.text-grey, .clips-band__list p:not(.kicker) { font-family: var(--font-text); }
+.dropcap > p:first-child::first-letter { font-family: var(--font-text); font-style: normal; font-weight: 600; font-size: 3.65em; line-height: 0.78; padding: 0.06em 0.09em 0 0; }
+/* Headlines get the faintest ink spread so they sit in the paper rather than float on it. */
+.lead-head, .story-lead__title, .sec-title, .wanted, .story-sm__title, .figure__n, .statbar__n { text-shadow: 0 0 0.6px color-mix(in srgb, var(--color-ink) 35%, transparent); }
+.lead-band, .on-dark .wanted { text-shadow: none; }
+
+/* Printed photographs: the paper's grain shows through the ink. */
+.photo { position: relative; isolation: isolate; }
+.photo img { filter: contrast(1.04) saturate(0.9); }
+.photo::after { content: ""; position: absolute; inset: 0; background: url("/img/newsprint.webp") 0 0 / 320px 320px; mix-blend-mode: multiply; opacity: 0.85; pointer-events: none; }
+
+/* The fold. A broadsheet is folded across the middle; on the front page the crease sits where the first screen ends. */
+.front { position: relative; }
+.fold { position: absolute; left: 0; right: 0; top: 100svh; height: 26px; transform: translateY(-50%); pointer-events: none; z-index: 2;
+  background: linear-gradient(180deg, transparent 0, color-mix(in srgb, var(--color-ink) 4%, transparent) 40%, color-mix(in srgb, var(--color-ink) 9%, transparent) 49%, rgb(255 255 255 / 0.55) 51%, color-mix(in srgb, #fff 18%, transparent) 62%, transparent 100%); }
+.fold__label { position: absolute; right: var(--pad); top: -0.35rem; font-family: var(--font-sans); font-size: 0.5625rem; font-weight: 600; letter-spacing: 0.2em; text-transform: uppercase; color: var(--color-grey); opacity: 0.7; }
+@media (max-width: 767px) { .fold__label { display: none; } }
+
+/* The paper on the desk: on wide screens the edition is a sheet with edges, lying on a dark press bed. */
+@media (min-width: 1500px) {
+  html { background: #23211e; }
+  body { background: #201e1b; }
+  .sheet__run { max-width: 92rem; margin-inline: auto; background: url("/img/newsprint.webp") 0 0 / 640px 640px, var(--color-paper); box-shadow: 0 0 0 1px rgb(0 0 0 / 0.25), 0 30px 80px -20px rgb(0 0 0 / 0.65), 0 2px 6px rgb(0 0 0 / 0.3); }
+  .tabs { left: 50%; right: auto; width: min(100%, 92rem); translate: -50% 0; }
+  .vine-progress { left: calc(50% - 46rem - 2.4rem); }
+}
+
+/* Portfolio: an index page of briefs in ruled columns that read top to bottom, not a grid of web cards. */
+.pcards { display: block; columns: 1; column-gap: 2.5rem; column-rule: 1px solid var(--color-hair); border: 0; border-top: 3px double var(--color-ink); padding-top: 0.25rem; }
+@media (min-width: 640px) { .pcards { columns: 2; } }
+@media (min-width: 1100px) { .pcards { columns: 3; } }
+.pcard { break-inside: avoid; border: 0; border-bottom: 1px solid var(--color-hair); padding: 1rem 0 0.9rem; background: none; }
+.pcard:hover, .pcard:focus-within { background: none; }
+.pcard__title { font-size: 1.25rem; font-weight: 680; letter-spacing: -0.03em; line-height: 1.15; }
+.pcard__line { font-family: var(--font-text); font-size: 1rem; line-height: 1.5; color: var(--color-ink); -webkit-line-clamp: 3; }
+.pcard__foot { border-top: 0; padding-top: 0.2rem; }
+.pcard__out { min-height: 2.75rem; }
+
+/* Inside this edition: a printed index with dot leaders and page numbers. */
+.inside { display: grid; gap: 1.5rem 2.5rem; border-bottom: 3px double var(--color-ink); padding-block: 0.5rem 1.5rem; }
+@media (min-width: 900px) { .inside { grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); } }
+.inside__list { columns: 1; column-gap: 2.5rem; column-rule: 1px solid var(--color-hair); }
+@media (min-width: 640px) { .inside__list { columns: 2; } }
+.inside__list > li { break-inside: avoid; padding-block: 0.7rem 0.8rem; border-bottom: 1px solid var(--color-hair); }
+.inside__row { display: flex; align-items: baseline; gap: 0.5rem; text-decoration: none; min-height: 2.75rem; align-items: center; }
+.inside__swatch { width: 0.7rem; height: 0.7rem; background: var(--accent); flex: none; align-self: center; }
+.inside__name { font-family: var(--font-news); font-weight: 680; font-size: 1.15rem; letter-spacing: -0.025em; }
+.inside__plain { font-family: var(--font-text); font-weight: 400; font-size: 0.95rem; color: var(--color-grey); letter-spacing: 0; }
+.inside__dots { flex: 1; min-width: 1.5rem; align-self: center; margin-top: 0.4em; border-bottom: 2px dotted color-mix(in srgb, var(--color-ink) 45%, transparent); }
+.inside__page { font-family: var(--font-news); font-weight: 680; font-size: 1.15rem; font-variant-numeric: tabular-nums; }
+.inside__row:hover .inside__name, .inside__row:focus-visible .inside__name { color: var(--accent); }
+.inside__teaser { margin-top: 0.15rem; padding-left: 1.2rem; font-family: var(--font-text); font-style: italic; font-size: 0.95rem; line-height: 1.4; color: var(--color-grey); }
+.inside__ad { display: flex; flex-direction: column; justify-content: center; gap: 0.9rem; padding: 1.5rem; border: 4px double var(--color-ink); text-align: center; text-decoration: none; background: radial-gradient(circle at 1px 1px, color-mix(in srgb, var(--color-ink) 10%, transparent) 1px, transparent 1.5px) 0 0 / 6px 6px; }
+.inside__ad-t { font-family: var(--font-news); font-weight: 680; font-size: clamp(1.4rem, 1.1rem + 1vw, 2rem); letter-spacing: -0.03em; line-height: 1.1; }
+.inside__ad:hover .inside__ad-t { color: var(--color-vermilion); }
+
+/* Common inquiries: a Q&A column, set in print. */
+.qa { columns: 1; column-gap: 2.5rem; column-rule: 1px solid var(--color-hair); }
+@media (min-width: 768px) { .qa { columns: 2; } }
+.qa__item { break-inside: avoid; padding-block: 0.9rem 1rem; border-bottom: 1px solid var(--color-hair); }
+.qa__q { font-family: var(--font-news); font-weight: 680; font-size: 1.05rem; letter-spacing: -0.02em; line-height: 1.25; }
+.qa__a { margin-top: 0.35rem; font-size: 1rem; line-height: 1.55; }
+/* Column text sits a size below running text, as in print, so justified lines keep even spacing. */
+.columns-2 > p { font-size: 1.0625rem; line-height: 1.55; }
+@media (min-width: 768px) and (max-width: 1099px) { .columns-2 > p { font-size: 1rem; } }
+
+/* ═════════ Real foliage: photographed ivy on drawn stems, lying on the paper ═════════ */
+.ivy--real { filter: drop-shadow(0 1.5px 1.2px rgb(40 32 18 / 0.32)) drop-shadow(0 6px 8px rgb(40 32 18 / 0.12)); }
+.ivy--real .stem { stroke: #4a4128; stroke-width: 2.1; }
+.ivy--real .stem--hi { stroke: #8d8558; stroke-width: 0.7; opacity: 0.75; transform: translate(-0.3px, -0.4px); }
+.ivy--real image { image-rendering: auto; }
+.endmark { width: auto; height: 1.15em; }
+/* About cover: depth of field across the four ivy layers. */
+.papercut { background: radial-gradient(ellipse at 30% 40%, #ebe6db 0, #e2dccf 60%, #d9d2c2 100%); }
+.papercut__layer.tone-paper-2 { filter: blur(2.6px) saturate(0.55) brightness(1.12); opacity: 0.55; }
+.papercut__layer.tone-sage { filter: blur(1.3px) saturate(0.75) brightness(1.05); opacity: 0.8; }
+.papercut__layer.tone-paper { filter: blur(0.35px); }
+.papercut__layer .ivy--real .stem { stroke-width: 3; }
+/* Editorial: real plants on the soil line, growing as the row comes into view. */
+.plant__shadow { fill: rgb(40 30 15 / 0.28); filter: blur(2px); }
+.plant__grow { transform-box: fill-box; transform-origin: 50% var(--oy, 100%); scale: 0.08 0.04; opacity: 0; filter: drop-shadow(0 1px 1px rgb(40 30 15 / 0.25));
+  transition: scale 1.5s cubic-bezier(.2,.9,.25,1) calc(var(--g, 0s) + 0.15s), opacity 0.6s ease calc(var(--g, 0s) + 0.15s); }
+.plant__grow--drop { scale: 1; translate: 0 -46px; transition: translate 0.75s cubic-bezier(.5,0,.6,1.3) calc(var(--g, 0s) + 0.1s), opacity 0.3s ease calc(var(--g, 0s) + 0.1s); }
+.method__step.is-in .plant__grow { scale: 1; opacity: 1; translate: 0 0; }
+.plant__sway { transform-box: view-box; transform-origin: 80px 118px; }
+@media (prefers-reduced-motion: reduce) { .plant__grow { transition: none; scale: 1; opacity: 1; translate: none; } }
+.journey-bud { width: auto; height: 1.9rem; left: -0.2rem; top: 0.1rem; transform: rotate(var(--r, -68deg)); transform-origin: 50% 90%; filter: drop-shadow(0 1px 1px rgb(40 30 15 / 0.3)); }
+.vine-progress__leaf { position: absolute; left: 50%; width: auto; height: 2.1rem; translate: -50% -88%; transform: rotate(var(--r, 0deg)); transform-origin: 50% 90%; filter: drop-shadow(0 1px 1px rgb(40 30 15 / 0.3)); }
+.vine-progress__track .vine-progress__leaf { filter: grayscale(1); }
+.fleuron__art { width: 8rem; }
+.nameplate__sprig { width: 0.78em; top: -0.12em; }
+.nameplate__sprig--l { left: -0.6em; } .nameplate__sprig--r { right: -0.6em; }
+.journey-bud { height: 2.5rem; left: -0.55rem; top: -0.1rem; }
+.plant { max-width: 15rem; }
+.plant { width: min(100%, 13.5rem); }
+.papercut__caption { z-index: 2; background: var(--color-paper); padding: 0.2rem 0.5rem; box-shadow: 0 1px 3px rgb(40 30 15 / 0.2); }

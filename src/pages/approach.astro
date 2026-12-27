@@ -1,24 +1,20 @@
 ---
 import Base from '../layouts/Base.astro';
 import SecHead from '../components/astro/SecHead.astro';
-import { LEAF, VEINS } from '../components/flora/Flora';
+import { floraUrl, STAGES } from '../components/flora/foliage';
 import { approach } from '../content/site';
 
-// The five steps as a plant growing from seed to tree. Each step gets one stage, drawn in the same 160×130 box on the
-// same soil line, so the plant visibly grows from left to right. Stems draw themselves and leaves unfurl in order
-// when the row comes into view; once grown, each plant sways a little. Leaves point up from their base at (0, 0).
-type Leaf = [x: number, y: number, rot: number, s: number, tone?: 0 | 1];
-interface Stage { caption: string; stems: { d: string; w: number }[]; leaves: Leaf[]; seed?: boolean; shell?: boolean; bloom?: [number, number] }
+// The five steps as a plant growing from seed to tree, in real photographs: an acorn, the acorn sending down its root,
+// a seedling, a sapling and a young tree. Each stands on the same soil line (y = 118) in a 160 × 152 box; below the
+// line is a shallow cut through the earth, so roots show as they would in a garden cross-section.
+// `h` is the photo's height in box units, `ground` the fraction of the photo (from the top) that sits on the soil line.
+interface Stage { caption: string; h: number; ground: number; drop?: boolean }
 const stages: Stage[] = [
-  { caption: 'The seed goes in', seed: true, stems: [{ d: 'M80 116 q-2 5 1 9', w: 1.2 }], leaves: [] },
-  { caption: 'First shoots', shell: true, stems: [{ d: 'M80 118 C80 108 76 100 80 90', w: 1.6 }], leaves: [[80, 91, -58, 0.3], [80, 91, 58, 0.3, 1]] },
-  { caption: 'Taking root', stems: [{ d: 'M80 118 C77 100 85 82 80 62', w: 1.9 }], leaves: [[79, 101, -72, 0.27], [82, 86, 70, 0.3, 1], [80, 63, -38, 0.36, 1], [80, 63, 38, 0.36]] },
-  { caption: 'Branching out', stems: [{ d: 'M80 118 C77 94 85 70 80 40', w: 2.3 }, { d: 'M81 80 C92 73 100 66 107 56', w: 1.5 }],
-    leaves: [[81, 102, 74, 0.27], [79, 88, -72, 0.3, 1], [96, 69, -20, 0.27], [107, 57, 40, 0.32, 1], [80, 62, -66, 0.31], [80, 41, -30, 0.38, 1], [80, 41, 30, 0.38]] },
-  { caption: 'In full leaf', bloom: [103, 34], stems: [
-      { d: 'M80 118 C76 100 84 80 80 58', w: 3.2 }, { d: 'M80 76 C67 66 58 56 49 44', w: 1.9 }, { d: 'M80 70 C93 59 102 51 113 42', w: 1.9 }, { d: 'M80 60 C80 50 79 38 80 24', w: 1.7 }],
-    leaves: [[49, 45, -50, 0.36], [58, 55, -88, 0.3, 1], [44, 30, -20, 0.34, 1], [113, 43, 50, 0.36, 1], [104, 52, 88, 0.3], [118, 28, 22, 0.33],
-      [80, 25, 0, 0.38, 1], [66, 22, -28, 0.33], [94, 20, 26, 0.33], [62, 40, -60, 0.32], [97, 40, 62, 0.3, 1], [56, 30, -42, 0.3], [70, 36, -12, 0.3, 1], [88, 34, 10, 0.3]] },
+  { caption: 'The seed goes in', h: 29, ground: 0.86, drop: true },
+  { caption: 'First shoots', h: 40, ground: 0.5 },
+  { caption: 'Taking root', h: 96, ground: 0.7 },
+  { caption: 'Branching out', h: 104, ground: 0.92 },
+  { caption: 'In full leaf', h: 112, ground: 0.985 },
 ];
 ---
 <Base section="approach" title="The Editorial · Approach" description="An op-ed on how Devanshee Dave approaches a piece: understand the reader, research, find the story, write, refine.">
@@ -36,30 +32,19 @@ const stages: Stage[] = [
         <ol class="method__list">
           {approach.map((s, i) => {
             const st = stages[i];
-            let k = 0;
             return (
               <li class="stage-item method__step" style={`transition-delay:${i * 90}ms;--g:${(i * 0.45).toFixed(2)}s`}>
-                <svg class="plant" viewBox="0 0 160 130" aria-hidden="true">
-                  <path class="plant__soil" d="M4 118 Q80 110 156 118" />
-                  <path class="plant__soil plant__soil--fine" d="M24 123 h10 M60 125 h7 M98 124 h12 M128 122 h6" />
+                <svg class="plant" viewBox="0 0 160 152" aria-hidden="true">
+                  <defs><linearGradient id={`earth-${i}`} x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7a5f3c" stop-opacity="0.22" /><stop offset="1" stop-color="#7a5f3c" stop-opacity="0" /></linearGradient></defs>
+                  <rect x="4" y="118" width="152" height="32" fill={`url(#earth-${i})`} />
+                  <path class="plant__soil plant__soil--fine" d="M14 128 h9 M40 133 h6 M70 126 h11 M104 131 h7 M130 127 h12 M22 140 h6 M58 143 h9 M95 139 h6 M122 144 h10" />
+                  <ellipse class="plant__shadow" cx="80" cy="118" rx={14 + i * 7} ry="3" />
                   <g class="plant__sway">
-                    {st.stems.map((m) => <path class="plant__stem" d={m.d} pathLength="1" style={`stroke-width:${m.w};--d:${(k++ * 0.18).toFixed(2)}s`} />)}
-                    {st.seed && <ellipse class="plant__seed" cx="80" cy="112" rx="9.5" ry="5.8" transform="rotate(-18 80 112)" />}
-                    {st.shell && <><path class="plant__shell" d="M70 117 q3 -7 9 -5" /><path class="plant__shell" d="M90 117 q-3 -7 -9 -5" /></>}
-                    {st.leaves.map(([x, y, r, sc, tone]) => (
-                      <g transform={`translate(${x} ${y}) rotate(${r}) scale(${sc})`}>
-                        <g class={`plant__leaf${tone ? ' plant__leaf--sage' : ''}`} style={`--d:${(0.45 + k++ * 0.07).toFixed(2)}s`}><path class="leaf" d={LEAF} /><path class="vein" d={VEINS} /></g>
-                      </g>
-                    ))}
-                    {st.bloom && (
-                      <g transform={`translate(${st.bloom[0]} ${st.bloom[1]})`}>
-                        <g class="plant__bloom" style={`--d:${(0.45 + k++ * 0.07 + 0.2).toFixed(2)}s`}>
-                          {[0, 72, 144, 216, 288].map((a) => <ellipse cx="0" cy="-5" rx="3.6" ry="5.2" transform={`rotate(${a})`} />)}
-                          <circle r="2.2" />
-                        </g>
-                      </g>
-                    )}
+                    <g class={`plant__grow${st.drop ? ' plant__grow--drop' : ''}`} style={`--oy:${(st.ground * 100).toFixed(1)}%`}>
+                      <image href={floraUrl(STAGES[i].id)} x={(80 - (st.h * STAGES[i].w) / STAGES[i].h / 2).toFixed(1)} y={(118 - st.ground * st.h).toFixed(1)} width={((st.h * STAGES[i].w) / STAGES[i].h).toFixed(1)} height={st.h} preserveAspectRatio="none" />
+                    </g>
                   </g>
+                  <path class="plant__soil" d="M4 118 Q80 113 156 118" />
                 </svg>
                 <p class="kicker method__stage">{st.caption}</p>
                 <h2 class="method__name">{s.name}</h2>

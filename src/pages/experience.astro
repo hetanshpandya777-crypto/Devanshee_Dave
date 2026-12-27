@@ -1,7 +1,7 @@
 ---
 import Base from '../layouts/Base.astro';
 import SecHead from '../components/astro/SecHead.astro';
-import { LEAF, VEINS } from '../components/flora/Flora';
+import { floraUrl, leafFor } from '../components/flora/foliage';
 import { career, journey } from '../content/site';
 ---
 <Base section="experience" title="Experience" description="Devanshee Dave’s career: freelance financial writer and editor since 2023, content manager at 80 dB Communications, global finance writer for U.S., U.K. and Canadian brands, book editor, and her start in accounting, journalism and economics.">
@@ -14,9 +14,9 @@ import { career, journey } from '../content/site';
           <p class="mt-4 max-w-[34ch] text-grey italic">Condensed highlights, newest first.</p>
         </div>
         <ol class="vine-line lg:col-span-7">
-          {career.map((c) => (
+          {career.map((c, i) => (
             <li class="journey-item reveal mb-8 grid gap-x-8 gap-y-2 border-b border-hair pb-8 pl-10 last:mb-0 last:border-b-0 sm:grid-cols-[11rem_1fr]">
-              <svg class="journey-bud ivy" viewBox="-20 -48 40 50" aria-hidden="true"><g transform="rotate(-70)"><path class="leaf" d={LEAF} /><path class="vein" d={VEINS} /></g></svg>
+              <img class="journey-bud" src={floraUrl(`${leafFor(i + 2).id}-sm`)} alt="" width={Math.round((112 * leafFor(i + 2).w) / leafFor(i + 2).h)} height="112" loading="lazy" decoding="async" style={`--r:${i % 2 ? 62 : -68}deg`} />
               <p class="year year--range">{c.when}</p>
               <div>
                 <h2 class="text-item leading-snug">{c.role}{c.org && <span class="career__org">, {c.org}</span>}</h2>

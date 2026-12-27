@@ -1,21 +1,21 @@
 import { useEffect, useRef } from 'react';
 import { offBeat } from '../content/site';
 import { reducedMotion } from '../lib/hooks';
-import { LEAF, VEINS } from './flora/Flora';
+import { floraUrl, LEAVES, ROSES } from './flora/foliage';
 import { SectionHead } from './ui/SectionHead';
 
-interface Leaf { i: number; rot: number; s: number; born: number }
+interface Leaf { i: number; rot: number; s: number; born: number; n: number; f: boolean }
 interface Vine {
   pts: number[]; gen: number; ph: number; dir: number; amp: number; freq: number; side: number;
   a: number; len: number; max: number; nextLeaf: number; nextBranch: number; alive: boolean; leaves: Leaf[]; w: number;
 }
-interface Bloom { v: number; i: number; s: number; born: number }
+interface Bloom { v: number; i: number; s: number; born: number; k: number }
 
 const MAX_VINES = 48;
 const STEP = 2;
 const rnd = (a: number, b: number) => a + Math.random() * (b - a);
 
-/** The Garden: engraved ivy that grows, then keeps living. Stems sway in a breeze, leaves flutter, the ivy bends away
+/** The Garden: real ivy (photographed leaves and roses on drawn stems) that grows, then keeps living. Stems sway in a breeze, leaves flutter, the ivy bends away
     from the pointer, and a click or tap plants a new sprig. Still and fully grown under reduced motion. */
 function useGarden(canvasRef: React.RefObject<HTMLCanvasElement | null>, replantRef: React.RefObject<() => void>) {
   useEffect(() => {
@@ -23,11 +23,6 @@ function useGarden(canvasRef: React.RefObject<HTMLCanvasElement | null>, replant
     const ctx = canvas?.getContext('2d');
     if (!canvas || !ctx) return;
     const css = getComputedStyle(canvas);
-    const ink = css.getPropertyValue('--color-ink').trim() || '#161616';
-    const paper = css.getPropertyValue('--color-paper').trim() || '#f2efe9';
-    const rose = css.getPropertyValue('--color-rose').trim() || '#a8435f';
-    const leafPath = new Path2D(LEAF);
-    const veinPath = new Path2D(VEINS);
     const still = reducedMotion();
 
     let W = 0, H = 0, vines: Vine[] = [], blooms: Bloom[] = [], steps = 0, budget = Infinity, raf = 0, live = false, leafCount = 0, tick = 0;
@@ -35,7 +30,7 @@ function useGarden(canvasRef: React.RefObject<HTMLCanvasElement | null>, replant
     const pointer = { x: -999, y: -999, on: false };
 
     const size = () => {
-      const dpr = Math.min(window.devicePixelRatio || 1, 1.5);
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
       W = canvas.clientWidth; H = canvas.clientHeight;
       canvas.width = Math.round(W * dpr); canvas.height = Math.round(H * dpr);
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
@@ -72,7 +67,7 @@ function useGarden(canvasRef: React.RefObject<HTMLCanvasElement | null>, replant
           leafCount++;
           const side = v.leaves.length % 2 ? 1 : -1;
           const s = (v.gen ? 0.42 : 0.6) * (1 - t * 0.45);
-          v.leaves.push({ i: v.pts.length / 2 - 1, rot: v.a + Math.PI / 2 + side * rnd(0.85, 1.15), s, born: time });
+          v.leaves.push({ i: v.pts.length / 2 - 1, rot: v.a + Math.PI / 2 + side * rnd(0.85, 1.15), s, born: time, n: (leafCount * 5 + 3) % LEAVES.length, f: side < 0 });
           v.nextLeaf = v.len + (v.gen ? rnd(14, 20) : rnd(20, 28));
         }
         if (v.gen === 0 && v.len >= v.nextBranch && t < 0.8 && vines.length + born.length < MAX_VINES) {
@@ -83,7 +78,7 @@ function useGarden(canvasRef: React.RefObject<HTMLCanvasElement | null>, replant
         if (v.len >= v.max || nx < -30 || nx > W + 30 || ny < -30) {
           v.alive = false;
           // A rose opens at the end of some shoots.
-          if (v.gen === 1 && blooms.length < 7 && Math.random() < 0.35) blooms.push({ v: vi, i: v.pts.length / 2 - 1, s: rnd(0.6, 0.85), born: time });
+          if (v.gen === 1 && blooms.length < 7 && Math.random() < 0.35) blooms.push({ v: vi, i: v.pts.length / 2 - 1, s: rnd(0.6, 0.85), born: time, k: blooms.length % 3 });
         }
       });
       vines.push(...born);
@@ -104,34 +99,38 @@ function useGarden(canvasRef: React.RefObject<HTMLCanvasElement | null>, replant
       return [x + dx, y + dy];
     };
 
-    // Each leaf is drawn once into a small sprite, then stamped with drawImage (far cheaper than path fills per frame).
-    const R = 3, LW = 36, LH = 48;
-    const sprite = document.createElement('canvas');
-    sprite.width = LW * R; sprite.height = LH * R;
-    const sc = sprite.getContext('2d')!;
-    sc.scale(R, R); sc.translate(LW / 2, LH - 2); sc.scale(0.55, 0.55);
-    sc.fillStyle = paper; sc.fill(leafPath);
-    sc.lineWidth = 1.9; sc.strokeStyle = ink; sc.stroke(leafPath);
-    sc.globalAlpha = 0.65; sc.lineWidth = 1.2; sc.stroke(veinPath);
-    const drawLeaf = (x: number, y: number, rot: number, s: number) => {
-      const k = s / 0.55;
-      ctx.save(); ctx.translate(x, y); ctx.rotate(rot);
-      ctx.drawImage(sprite, (-LW / 2) * k, (-LH + 2) * k, LW * k, LH * k);
-      ctx.restore();
+    // Each real leaf and rose is drawn once into a sprite with its shadow baked in, then stamped with drawImage
+    // (far cheaper than a canvas shadow per leaf per frame). Until the photos have loaded, only the stems draw.
+    type Sprite = { c: HTMLCanvasElement; ax: number; ay: number; w: number; h: number };
+    const SR = 2, PAD = 6;
+    const bake = (img: HTMLImageElement, w: number, h: number, ax: number, ay: number): Sprite => {
+      const c = document.createElement('canvas');
+      c.width = Math.ceil((w + PAD * 2) * SR); c.height = Math.ceil((h + PAD * 2) * SR);
+      const g = c.getContext('2d')!;
+      g.scale(SR, SR); g.shadowColor = 'rgba(40, 30, 15, 0.34)'; g.shadowBlur = 3; g.shadowOffsetY = 1.5;
+      g.imageSmoothingQuality = 'high'; g.drawImage(img, PAD, PAD, w, h);
+      return { c, ax: PAD + ax * w, ay: PAD + ay * h, w: w + PAD * 2, h: h + PAD * 2 };
     };
-    const drawRose = (x: number, y: number, s: number, spin: number) => {
-      ctx.save(); ctx.translate(x, y); ctx.rotate(spin); ctx.scale(s, s);
-      ctx.fillStyle = rose; ctx.globalAlpha = 0.2; ctx.beginPath(); ctx.arc(0, 0, 17, 0, Math.PI * 2); ctx.fill();
-      ctx.globalAlpha = 1; ctx.strokeStyle = rose; ctx.lineWidth = 1.3 / s;
-      for (let k = 0; k < 5; k++) { const a = (k * 72 - 90) * (Math.PI / 180); ctx.beginPath(); ctx.ellipse(Math.cos(a) * 9, Math.sin(a) * 9, 9, 6, a + Math.PI / 2, 0, Math.PI * 2); ctx.stroke(); }
-      ctx.beginPath(); for (let r = 1; r < 7; r += 0.25) { const a = r * 1.7; ctx.lineTo(Math.cos(a) * r, Math.sin(a) * r); } ctx.stroke();
+    let leafSprites: Sprite[] = [], roseSprites: Sprite[] = [];
+    const load = (src: string) => new Promise<HTMLImageElement>((ok, no) => { const im = new Image(); im.decoding = 'async'; im.onload = () => ok(im); im.onerror = no; im.src = src; });
+    const LEAF_H = 62; // px at s = 0.6 (a grown leaf on a main stem)
+    Promise.all([...LEAVES.map((L) => load(floraUrl(`${L.id}-sm`))), ...[ROSES.open, ROSES.half, ROSES.bud].map((R) => load(floraUrl(R.id)))])
+      .then((imgs) => {
+        leafSprites = LEAVES.map((L, k) => { const h = LEAF_H * L.k; return bake(imgs[k], (h * L.w) / L.h, h, L.ax, L.ay); });
+        roseSprites = [ROSES.open, ROSES.half, ROSES.bud].map((R, k) => { const h = 46; return bake(imgs[LEAVES.length + k], (h * R.w) / R.h, h, 0.5, 0.55); });
+        if (still || !live) render(0);
+      })
+      .catch(() => {});
+    const drawSprite = (sp: Sprite, x: number, y: number, rot: number, k: number, flip = false) => {
+      ctx.save(); ctx.translate(x, y); ctx.rotate(rot); ctx.scale(flip ? -k : k, k);
+      ctx.drawImage(sp.c, -sp.ax, -sp.ay, sp.w, sp.h);
       ctx.restore();
     };
 
     const grownIn = (born: number, time: number) => (still ? 1 : Math.min(1, Math.max(0, (time - born) / 0.7)) ** 0.6);
     const render = (time: number) => {
       ctx.clearRect(0, 0, W, H);
-      ctx.strokeStyle = ink; ctx.lineCap = 'round'; ctx.lineJoin = 'round';
+      ctx.lineCap = 'round'; ctx.lineJoin = 'round';
       // Stems taper from the root to the tip: drawn in short runs, each a little finer than the last.
       for (const v of vines) {
         const n = v.pts.length / 2;
@@ -140,20 +139,23 @@ function useGarden(canvasRef: React.RefObject<HTMLCanvasElement | null>, replant
         let [px, py] = at(v, 0, time);
         for (let k0 = 0; k0 < n - 1; k0 += RUN) {
           const k1 = Math.min(n - 1, k0 + RUN);
-          ctx.lineWidth = Math.max(0.5, v.w * (1 - (k0 / Math.max(n, v.max / STEP)) * 0.75));
-          ctx.beginPath(); ctx.moveTo(px, py);
-          for (let k = k0 + 2; k <= k1; k += 2) { [px, py] = at(v, k, time); ctx.lineTo(px, py); }
-          if ((k1 - k0) % 2) { [px, py] = at(v, k1, time); ctx.lineTo(px, py); }
-          ctx.stroke();
+          const lw = Math.max(0.7, v.w * 1.25 * (1 - (k0 / Math.max(n, v.max / STEP)) * 0.7));
+          const path = new Path2D(); path.moveTo(px, py);
+          for (let k = k0 + 2; k <= k1; k += 2) { [px, py] = at(v, k, time); path.lineTo(px, py); }
+          if ((k1 - k0) % 2) { [px, py] = at(v, k1, time); path.lineTo(px, py); }
+          // Bark, then a thin light edge on the upper side: reads as a round, woody stem.
+          ctx.strokeStyle = '#4a4128'; ctx.lineWidth = lw; ctx.stroke(path);
+          if (lw > 1.1) { ctx.save(); ctx.translate(-0.35, -0.45); ctx.strokeStyle = 'rgba(150, 142, 96, 0.75)'; ctx.lineWidth = lw * 0.32; ctx.stroke(path); ctx.restore(); }
         }
       }
       for (const v of vines) for (const l of v.leaves) {
         const g = grownIn(l.born, time);
         if (g <= 0) continue;
         const [x, y] = at(v, l.i, time);
-        drawLeaf(x, y, l.rot + Math.sin(time * 1.4 + l.i * 0.37) * 0.1, l.s * g);
+        const sp = leafSprites[l.n];
+        if (sp) drawSprite(sp, x, y, l.rot + Math.sin(time * 1.4 + l.i * 0.37) * 0.1, (l.s / 0.6) * g, l.f);
       }
-      for (const b of blooms) { const v = vines[b.v]; if (!v) continue; const [x, y] = at(v, b.i, time); drawRose(x, y, b.s * grownIn(b.born, time), Math.sin(time * 0.5 + b.i) * 0.25); }
+      for (const b of blooms) { const v = vines[b.v], sp = roseSprites[b.k]; if (!v || !sp) continue; const [x, y] = at(v, b.i, time); drawSprite(sp, x, y, Math.sin(time * 0.5 + b.i) * 0.12, b.s * grownIn(b.born, time)); }
     };
 
     const frame = () => {
@@ -178,7 +180,7 @@ function useGarden(canvasRef: React.RefObject<HTMLCanvasElement | null>, replant
       const sprig = vine(p.x, p.y, -Math.PI / 2 + rnd(-0.25, 0.25), 0, rnd(90, 150), Math.random() < 0.5 ? 1 : -1, 1.3);
       sprig.nextBranch = rnd(30, 50);
       vines.push(sprig);
-      blooms.push({ v: vines.length - 1, i: 0, s: 0.75, born: (performance.now() - t0) / 1000 });
+      blooms.push({ v: vines.length - 1, i: 0, s: 0.75, born: (performance.now() - t0) / 1000, k: 0 });
       budget = Infinity;
       if (still) growAll();
     };

@@ -4,6 +4,7 @@ import SecHead from '../components/astro/SecHead.astro';
 import { Vine, type Seg } from '../components/flora/Flora';
 import { about, person, profiles } from '../content/site';
 import { url } from '../lib/url';
+import { graph, personSchema } from '../lib/schema';
 
 const withLinks = (t: string) => t.split(/(\[[^\]]+\]\([^)]+\))/).map((p) => { const m = p.match(/^\[([^\]]+)\]\(([^)]+)\)$/); return m ? { text: m[1], href: m[2] } : { text: p }; });
 // Paper-cut florals: four layers of cut ivy at different depths.
@@ -14,17 +15,8 @@ const layers = [
   { z: 1, segs: [[40, 360, 140, 330, 230, 350, 330, 300], [330, 300, 400, 270, 450, 310, 500, 290]] as Seg[], tone: 'olive' },
 ];
 const leaves = (n: number, s: number) => Array.from({ length: n }, (_, i) => ({ t: (i + 0.5) / n, side: (i % 2 ? 1 : -1) as 1 | -1, s: s * (1 - (i / n) * 0.35) }));
-const facts = [
-  ['Role', 'Reporter, Trade Treasury Payments'],
-  ['Previously', 'Writer, FiDi Times'],
-  ['Guest column', 'The Financial Express, June 2023'],
-  ['Writing since', '2017, on Medium'],
-  ['Experience', '7.5+ years as a financial writer and editor'],
-  ['Based in', person.location],
-  ['Writes in', 'English and Hinglish'],
-];
 ---
-<Base section="about" title="The Profile · About" description="A feature profile of Devanshee Dave, a financial writer and editor from India covering markets, the economy and investments.">
+<Base section="about" title="About" description="Devanshee Dave is a financial journalist, editor and content strategist from Ahmedabad with 9.7+ years across capital markets, trade finance, fintech and personal finance. Education, certifications and the industries she covers." jsonld={graph(personSchema)}>
   <section class="section pt-6" aria-labelledby="about-title">
     <div class="wrap">
       <SecHead id="about" dek="Features" />
@@ -52,21 +44,33 @@ const facts = [
         <p class="papercut__caption kicker" aria-hidden="true">Paper-cut ivy</p>
       </div>
       <div class="mt-12 grid grid-cols-1 gap-10 md:grid-cols-12">
-        <div class="md:col-span-5 lg:col-span-4">
-          <p class="kicker">The facts</p>
-          <dl class="factbox mt-2">
-            {facts.map(([k, v]) => <div><dt>{k}</dt><dd>{v}</dd></div>)}
-          </dl>
-        </div>
         <div class="md:col-span-7 lg:col-span-8">
-          <div class="story columns-2 dropcap">
+          <p class="kicker">In her own words</p>
+          <div class="story columns-2 dropcap mt-3">
             {about.paragraphs.map((p, i) => <p class={i ? 'mt-4' : ''}>{withLinks(p).map((s) => s.href ? <a href={s.href} target="_blank" rel="noopener" class="link-under">{s.text}<span class="sr-only"> (opens in a new tab)</span></a> : s.text)}</p>)}
           </div>
+          <h2 class="kicker mt-10">Core industries covered</h2>
+          <ul class="pills mt-3">{about.industries.map((t) => <li class="pill">{t}</li>)}</ul>
           <div class="mt-8 flex flex-wrap gap-3">
-            <a href={url('work/')} class="btn btn-solid">Read her work <span class="arrow" aria-hidden="true">→</span></a>
+            <a href={url('work/')} class="btn btn-solid">Explore Portfolio <span class="arrow" aria-hidden="true">→</span></a>
             {profiles.map((p) => <a href={p.url} target="_blank" rel="noopener" class="btn btn-line">{p.label} <svg class="arrow-ne" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M3.5 12.5L12.5 3.5M5.5 3.5L12.5 3.5L12.5 10.5" /></svg><span class="sr-only"> (opens in a new tab)</span></a>)}
           </div>
         </div>
+        <aside class="credentials md:col-span-5 lg:col-span-4" aria-labelledby="cred-title">
+          <h2 id="cred-title" class="credentials__head">Education &amp; certifications</h2>
+          <h3 class="kicker mt-4">Education</h3>
+          <ul class="credentials__list">
+            {about.education.map((e) => <li><p class="credentials__t">{e.title}</p><p class="credentials__w">{e.where}</p>{e.note && <p class="credentials__n">{e.note}</p>}</li>)}
+          </ul>
+          <h3 class="kicker mt-5">Certifications</h3>
+          <ul class="credentials__list">
+            {about.certifications.map((c) => <li><p class="credentials__t">{c.title}</p>{c.note && <p class="credentials__n">{c.note}</p>}</li>)}
+          </ul>
+          <dl class="factbox mt-5">
+            <div><dt>Languages</dt><dd>{about.languages.join(', ')}</dd></div>
+            <div><dt>Based in</dt><dd>{person.location} <span class="text-grey">({person.reach.toLowerCase()})</span></dd></div>
+          </dl>
+        </aside>
       </div>
     </div>
   </section>

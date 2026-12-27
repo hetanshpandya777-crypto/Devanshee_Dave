@@ -3,6 +3,7 @@
   "kind": "sample",
   "format": "Thread",
   "topic": "trade",
+  "section": "trade",
   "outlet": "Portfolio sample",
   "summary": "Thirteen posts on a 26 per cent US tariff: how it compares with other countries, which Indian sectors are hit and which are spared, and where India might gain on Vietnam and China.",
   "quote": "at least India’s 26% is better than Vietnam’s 46%.",

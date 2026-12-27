@@ -165,6 +165,57 @@ function letters() {
   document.querySelectorAll('[data-mailto]').forEach((a) => a.addEventListener('click', () => document.querySelector('[data-plane]')?.classList.add('is-flying')));
 }
 
+/* The inquiry form on the Letters page. The site is static (GitHub Pages), so "Send Inquiry" checks the fields and opens
+   the visitor's email app with the inquiry written out. The message also appears on the page with a copy button, for
+   visitors without an email app. A filled-in hidden field (bots fill every field) quietly stops the send. */
+function inquiry() {
+  const form = document.querySelector<HTMLFormElement>('[data-inquiry]');
+  if (!form) return;
+  const to = (document.querySelector<HTMLAnchorElement>('[data-mailto]')?.href ?? '').replace(/^mailto:/, '');
+  const type = new URLSearchParams(location.search).get('type');
+  const select = form.elements.namedItem('type') as HTMLSelectElement;
+  if (type && [...select.options].some((o) => o.value === type)) select.value = type;
+  const field = (n: string) => form.elements.namedItem(n) as HTMLInputElement | HTMLTextAreaElement;
+  const err = (el: HTMLInputElement, msg: string) => {
+    el.setAttribute('aria-invalid', msg ? 'true' : 'false');
+    const out = document.getElementById(`${el.id}-err`);
+    if (out) out.textContent = msg;
+  };
+  const check = (focus = true) => {
+    const name = field('name') as HTMLInputElement, email = field('email') as HTMLInputElement;
+    const e1 = name.value.trim() ? '' : 'Enter your name.';
+    const e2 = !email.value.trim() ? 'Enter your work email.' : /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.value.trim()) ? '' : 'Enter an email address like name@company.com.';
+    err(name, e1); err(email, e2);
+    if (focus) { if (e1) name.focus(); else if (e2) email.focus(); }
+    return !e1 && !e2;
+  };
+  ['name', 'email'].forEach((n) => field(n).addEventListener('blur', () => { if (field(n).getAttribute('aria-invalid') === 'true') check(false); }));
+  form.addEventListener('submit', (e) => {
+    e.preventDefault();
+    if (field('website').value) return;
+    if (!check()) return;
+    const v = (n: string) => field(n).value.trim();
+    const subject = `Project inquiry${v('type') ? `: ${v('type')}` : ''} from ${v('name')}`;
+    const lines = [`Name: ${v('name')}`, `Work email: ${v('email')}`];
+    if (v('company')) lines.push(`Company / publication: ${v('company')}`);
+    if (v('type')) lines.push(`Project type: ${v('type')}`);
+    lines.push('', 'Project brief & timeline:', v('brief') || '(to follow)');
+    const body = lines.join('\n');
+    location.href = `mailto:${to}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+    document.querySelector('[data-plane]')?.classList.add('is-flying');
+    const done = form.querySelector<HTMLElement>('[data-inquiry-done]')!;
+    (form.querySelector('[data-inquiry-text]') as HTMLTextAreaElement).value = `To: ${to}\nSubject: ${subject}\n\n${body}`;
+    form.querySelector('[data-inquiry-status]')!.textContent = 'Your inquiry is written out in your email app. Press send there to deliver it.';
+    done.hidden = false;
+  });
+  form.querySelector('[data-inquiry-copy]')?.addEventListener('click', async (e) => {
+    const btn = e.currentTarget as HTMLButtonElement, text = form.querySelector('[data-inquiry-text]') as HTMLTextAreaElement;
+    try { await navigator.clipboard.writeText(text.value); btn.textContent = 'Copied'; }
+    catch { text.select(); btn.textContent = 'Press Ctrl+C to copy'; }
+    setTimeout(() => (btn.textContent = 'Copy message'), 2600);
+  });
+}
+
 /* The reading vine in the margin grows with scroll. */
 let vineBound = false;
 function vine() {
@@ -194,6 +245,7 @@ function init() {
   reveals();
   pointer3d();
   letters();
+  inquiry();
   vine();
 }
 document.addEventListener('astro:page-load', init);

@@ -2,11 +2,12 @@
 import Base from '../layouts/Base.astro';
 import Dateline from '../components/astro/Dateline.astro';
 import { Vine, Fleuron, type Seg } from '../components/flora/Flora';
-import { about, approach, faq, glossary, hero, humour, interview, letters, nameplate, nav, offerings, person, topics } from '../content/site';
+import { about, approach, faq, glossary, hero, humour, interview, letters, nameplate, nav, offerings, person, seo, topics } from '../content/site';
+import { featured, logoHeight } from '../content/logos';
+import { graph, personSchema, serviceSchema } from '../lib/schema';
 import { allWork, FEATURE } from '../lib/work';
 import Glossary from '../components/islands/Glossary';
 import { url } from '../lib/url';
-import { SITE, BASE } from '../../site.config';
 
 const work = await allWork();
 // Glossary cards: her definition, plus the title and outlet of the piece it comes from.
@@ -20,32 +21,17 @@ const side = [get('bonds-vs-fds'), get('crypto-airdrops')];
 const small = [get('fathers-day-money'), get('stock-market-ballad'), get('qatar-pe-vc')];
 const clippings = ['eib-bbva-defence', 'armenia-iranian-gas', 'ai-financial-compliance'].map(get);
 const wires = work.filter((w) => w.data.kind === 'published' && /2026/.test(w.data.date ?? ''));
-const logos = [
-  { name: 'The Financial Express', src: 'img/logos/financial-express.svg', w: 200, h: 23, rem: 1.6 },
-  { name: 'FiDi Times', src: 'img/logos/fidi-times.webp', w: 400, h: 108, rem: 1.9 },
-  { name: 'Trade Treasury Payments', src: 'img/logos/trade-treasury-payments.webp', w: 300, h: 110, rem: 2.5 },
-  { name: 'Medium', src: 'img/logos/medium.svg', w: 160, h: 26, rem: 1.35 },
-  { name: 'GJM & Co.', src: 'img/logos/gjm.svg', w: 90, h: 70, rem: 2.3 },
-  { name: 'ZR Consultants', src: 'img/logos/zr-consultants.webp', w: 600, h: 111, rem: 1.9 },
-];
 const sprig: Seg[] = [[100, 70, 80, 50, 50, 80, 20, 58], [20, 58, 10, 52, 4, 44, 0, 38]];
 const sprigLeaves = [0.1, 0.25, 0.42, 0.6, 0.78, 0.92].map((t, i) => ({ t, side: (i % 2 ? 1 : -1) as 1 | -1, s: 0.62 - t * 0.12 }));
-const home = `${SITE}${BASE}/`;
-const jsonld = {
-  '@context': 'https://schema.org', '@type': 'Person', name: person.name, jobTitle: person.role,
-  description: 'Financial writer and editor covering markets, the economy and investments.', url: home, image: `${home}img/portrait-384.jpg`,
-  email: `mailto:${person.email}`, homeLocation: { '@type': 'Place', name: 'India' },
-  worksFor: { '@type': 'Organization', name: 'Trade Treasury Payments', url: 'https://tradetreasurypayments.com/' },
-  sameAs: ['https://www.linkedin.com/in/devanshee-dave/', 'https://medium.com/@devansheedave', 'https://tradetreasurypayments.com/experts/devanshee-dave', 'https://www.fiditimes.com/author/devanshee-dave/'],
-};
+const jsonld = graph(personSchema, ...serviceSchema);
 const offerCount = (formats: readonly string[]) => work.filter((w) => formats.includes(w.data.format)).length;
 ---
-<Base section="front" description="The Devanshee Dave Dispatch: a financial writer and editor’s portfolio of articles, reports, scripts, newsletters and threads on personal finance, markets, fintech and trade." jsonld={jsonld}>
+<Base section="front" description={seo.description} jsonld={jsonld}>
   <section class="front" aria-labelledby="cover-title">
     <div class="wrap">
       <div class="nameplate">
-        <div class="ear"><p class="kicker">Today’s beats</p><p class="mt-1">Personal finance, markets, fintech and trade</p></div>
-        <h1 id="cover-title" class="nameplate__name">
+        <div class="ear"><p class="kicker">Filed from</p><p class="mt-1">{person.location}, for readers in India, the U.K., the U.S. and Canada</p></div>
+        <p class="nameplate__name">
           <span class="nameplate__the">{nameplate.the}</span>
           <span class="nameplate__inner">
             <Vine segs={sprig} leaves={sprigLeaves} viewBox="-10 0 120 100" className="nameplate__sprig nameplate__sprig--l" />
@@ -53,23 +39,52 @@ const offerCount = (formats: readonly string[]) => work.filter((w) => formats.in
             <Vine segs={sprig} leaves={sprigLeaves} viewBox="-10 0 120 100" className="nameplate__sprig nameplate__sprig--r" />
           </span>
           <span class="nameplate__after">{nameplate.after}</span>
-        </h1>
+        </p>
         <div class="ear text-right"><p class="kicker">Motto</p><p class="mt-1 italic">{nameplate.motto}</p></div>
       </div>
       <Dateline folio="A1" />
 
-      <p class="lead-head mt-6 md:mt-8">
+      <p class="hero-eyebrow mt-6 md:mt-8">{hero.eyebrow.map((e, i) => <>{i > 0 && <span class="hero-eyebrow__dot" aria-hidden="true">•</span>}<span>{e}</span></>)}</p>
+      <h1 id="cover-title" class="lead-head lead-head--long mt-3">
         <span class="block">{hero.headline[0]}</span>
         <span class="block"><span class="lead-band">{hero.headline[1]}</span></span>
-      </p>
-      <p class="byline mt-4">Devanshee Dave · {person.role}</p>
-      <div class="mt-4 grid grid-cols-1 items-end gap-6 border-b border-ink pb-6 lg:grid-cols-12">
-        <p class="fade-in italic text-[clamp(1.25rem,1.05rem+0.7vw,1.65rem)] leading-snug lg:col-span-8" style="--i:2">{hero.intro}</p>
-        <div class="fade-in flex flex-col gap-3 sm:flex-row lg:col-span-4 lg:justify-end" style="--i:3">
-          <a href={url('work/')} class="btn btn-solid">Explore my work <span class="arrow" aria-hidden="true">→</span></a>
-          <a href={url('contact/')} class="btn btn-line">Let’s talk</a>
+      </h1>
+      <div class="mt-6 grid grid-cols-1 items-end gap-6 lg:grid-cols-12">
+        <p class="fade-in text-[clamp(1.1rem,1rem+0.45vw,1.4rem)] leading-normal lg:col-span-6" style="--i:2">{hero.intro}</p>
+        <div class="hero-ctas fade-in flex flex-col gap-3 sm:flex-row lg:col-span-6 lg:justify-end" style="--i:3">
+          <a href={url('work/')} class="btn btn-solid">{hero.ctaPrimary} <span class="arrow" aria-hidden="true">→</span></a>
+          <a href={url('contact/')} class="btn btn-line">{hero.ctaSecondary}</a>
         </div>
       </div>
+      <figure class="hero-motto fade-in" style="--i:4">
+        <blockquote><p>“{hero.tagline}”</p></blockquote>
+        <figcaption class="label">{hero.taglineNote}</figcaption>
+      </figure>
+
+      <dl class="statbar" aria-label="At a glance">
+        {hero.stats.map((st) => (
+          <div class="statbar__item">
+            <dt><span class="statbar__n">{st.n}</span> <span class="statbar__unit">{st.unit}</span></dt>
+            <dd class="statbar__line">{st.line}</dd>
+          </div>
+        ))}
+      </dl>
+
+      <section class="featured" aria-labelledby="featured-title">
+        <h2 id="featured-title" class="kicker featured__title">Featured in &amp; trusted by</h2>
+        {featured.map((row) => (
+          <div class="featured__row">
+            <p class="featured__label">{row.label}</p>
+            <ul class="featured__list">
+              {row.logos.map((l) => (
+                <li class="featured__logo" style={`--h:${logoHeight(l).toFixed(2)}rem`}>
+                  <img src={url(l.src)} alt={l.word ? '' : l.name} width={l.w} height={l.hpx} loading="lazy" decoding="async" />{l.word && <span class="featured__word">{l.name}</span>}
+                </li>
+              ))}
+            </ul>
+          </div>
+        ))}
+      </section>
 
       <div class="ticker" role="region" aria-label="Latest wires: her most recent published headlines">
         <span class="ticker__label">Latest wires</span>
@@ -126,7 +141,7 @@ const offerCount = (formats: readonly string[]) => work.filter((w) => formats.in
             <p class="kicker">Stop press</p>
             <p class="mt-2 italic">{humour.correction}</p>
             <dl class="mt-4 grid grid-cols-2 gap-3 border-t border-ink pt-3">
-              <div><dt class="label">Years on the beat</dt><dd class="figure__n">7.5+</dd></div>
+              <div><dt class="label">Years on the beat</dt><dd class="figure__n">9.7+</dd></div>
               <div><dt class="label">In the archive</dt><dd class="figure__n">{work.length}</dd></div>
             </dl>
           </aside>
@@ -145,12 +160,6 @@ const offerCount = (formats: readonly string[]) => work.filter((w) => formats.in
 
       <Fleuron className="mt-12" />
 
-      <div class="logostrip mt-6">
-        <p class="kicker w-full text-center">Published in and written for</p>
-        <ul class="logostrip__list">
-          {logos.map((l) => <li><img src={url(l.src)} alt={l.name} width={l.w} height={l.h} style={`height:${l.rem}rem`} loading="lazy" decoding="async" /></li>)}
-        </ul>
-      </div>
 
       <section class="mt-14" aria-labelledby="offer-title" data-accent="oxblood">
         <div class="text-center"><p class="kicker">Services, in newspaper terms</p><h2 id="offer-title" class="sec-title mt-2">The editorial <em>offerings</em></h2></div>
@@ -169,7 +178,7 @@ const offerCount = (formats: readonly string[]) => work.filter((w) => formats.in
             </li>
           ))}
         </ul>
-        <p class="mt-6 text-center"><a class="jump" href={url('services/')}>All six beats in the Classifieds, page D1 <span class="arrow" aria-hidden="true">→</span></a></p>
+        <p class="mt-6 text-center"><a class="jump" href={url('services/')}>All five services in the Classifieds, page D1 <span class="arrow" aria-hidden="true">→</span></a></p>
       </section>
 
       <section class="clips-band on-dark mt-14" aria-labelledby="recent-title">
@@ -197,7 +206,7 @@ const offerCount = (formats: readonly string[]) => work.filter((w) => formats.in
               <source type="image/webp" srcset={`${url('img/portrait-320.webp')} 320w, ${url('img/portrait-384.webp')} 384w`} sizes="(min-width: 768px) 20rem, 90vw" />
               <img src={url('img/portrait-384.jpg')} width="384" height="480" alt={about.portraitAlt} loading="lazy" decoding="async" />
             </picture>
-            <figcaption class="interview__tag"><span class="block font-[family-name:var(--font-black)] text-[1.9rem] leading-tight">Devanshee Dave</span><span class="kicker">Financial writer and editor</span></figcaption>
+            <figcaption class="interview__tag"><span class="block font-[family-name:var(--font-black)] text-[1.9rem] leading-tight">Devanshee Dave</span><span class="kicker">{person.role}</span></figcaption>
           </figure>
           <div class="md:col-span-8">
             <p class="kicker">Exclusive interview*</p>

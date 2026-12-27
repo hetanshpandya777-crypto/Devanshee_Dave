@@ -4,7 +4,7 @@ import '../styles.css';
 import Header from '../components/astro/Header.astro';
 import Footer from '../components/astro/Footer.astro';
 import Loader from '../components/astro/Loader.astro';
-import { nav, person } from '../content/site';
+import { nav, person, seo } from '../content/site';
 import { url } from '../lib/url';
 
 interface Props {
@@ -17,7 +17,7 @@ interface Props {
 }
 const { title, description, section, og = 'og.png', jsonld, page = 1 } = Astro.props;
 const item = nav.find((n) => n.id === section)!;
-const fullTitle = title ? `${title} · ${person.name}, ${person.role}` : `${person.name}, ${person.role}: plain words for complicated money`;
+const fullTitle = title ? `${title} | ${person.name}, ${person.role}` : seo.title;
 const canonical = new URL(Astro.url.pathname, Astro.site).href;
 const ogUrl = new URL(url(og), Astro.site).href;
 const folio = `${item.letter}${page}`;

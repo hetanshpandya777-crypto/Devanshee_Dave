@@ -137,3 +137,29 @@ The jokes in the copy (the forecast, the price, the "synergy" correction, the co
 ## Intro page captures (round 8)
 - The opening paper strip uses real captures of six section pages (`public/press/{m,t,d}/1-6.webp`: phone, tablet, desktop). They are pictures of her own site, blurred for speed.
 - When those pages change, refresh them: run `npm run preview`, then `node scripts/press-shots.mjs http://localhost:4173/Devanshee_Dave/`, then publish.
+
+## Website brief (Google Doc "Website Design & Content Brief: Devanshee Dave", December 2026)
+
+Her own brief is now the source for these facts, used word for word in `src/content/site.ts` (marked BRIEF):
+title (Financial Journalist, Editor & Content Strategist), 9.7+ years, the hero copy and stats, the bio, core industries,
+education (PGD Mass Communication & Journalism, NIMCJ, dissertation on the transition of LIBOR; B.Com, Gujarat University),
+NISM certifications, LinkedIn Learning courses, languages (English, Hindi, Gujarati), location (Ahmedabad), the five services,
+the career timeline, the contact copy and the meta title and description. Client and publication names in the logo bar
+(`src/content/logos.ts`) are the brief's two rows plus her own client notes (ZR Consultants, Vested, Edelweiss Insurance)
+and The Financial Express (her verified guest byline).
+
+New pieces from the brief's "Published examples" (checked 27 December 2026):
+- Tickertape, "Gold Leasing vs SGBs – Which Can Provide High Returns?", 20 Jan 2023: bylined Devanshee Dave.
+- Finology Insider, "Planning to invest in gold? …", 9 Jun 2023: bylined Devanshee Dave (site returned 503 on the day; checked via the Wayback copy).
+- Vested Instagram reels of 21 Nov, 27 Nov and 4 Dec 2025, and the Indiabulls Securities YouTube video of 14 May 2025:
+  no writer credit on the platform; listed as "written for" the brand on her word in the brief.
+- The brief's TTP link (`/posts/author/devanshee-dave`) now redirects to TTP's home page; the site keeps her live profile
+  `/experts/devanshee-dave`.
+
+Choices made while applying the brief:
+- The design stays the newspaper edition; the brief's structure, copy and navigation are set inside it.
+- The tagline "Think like a wise man, communicate in the language of the people." is widely credited to W. B. Yeats; the page says so.
+- The "Auto" portfolio tab appears automatically once a piece has `"section": "auto"`; no auto piece is on the site yet.
+- "Chart of Accounts" (GJM & Co.) fits none of the brief's tabs and is listed under "All" only.
+- The inquiry form opens the visitor's email app with the message written out (GitHub Pages cannot receive forms).
+  The email address is written as HTML entities in the page source.

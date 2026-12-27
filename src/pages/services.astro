@@ -2,38 +2,45 @@
 import Base from '../layouts/Base.astro';
 import SecHead from '../components/astro/SecHead.astro';
 import PressDrum from '../components/islands/PressDrum';
-import { formatsLine, topics } from '../content/site';
+import { contact, services } from '../content/site';
 import { allWork } from '../lib/work';
 import { url } from '../lib/url';
+import { graph, personSchema, serviceSchema } from '../lib/schema';
 const work = await allWork();
-const count = (id: string) => work.filter((w) => w.data.topic === id).length;
 const formats = [...new Set(work.map((w) => w.data.format))];
+const samples = (section: string) => (section === 'all' ? url('work/') : section ? `${url('work/')}?beat=${section}` : '');
 ---
-<Base section="services" title="Classifieds · What I write" description="Devanshee Dave’s beats set as classified ads: personal finance, markets, fintech, crypto, trade and treasury, and business and advisory writing.">
+<Base section="services" title="Services" description="Work with Devanshee Dave: financial journalism and long-form writing, executive ghostwriting, content strategy and SEO/AEO, video scripts and social copy, and book editing." jsonld={graph(personSchema, ...serviceSchema)}>
   <section class="section pt-6" aria-labelledby="services-title">
     <div class="wrap">
-      <SecHead id="services" dek="What I write" />
+      <SecHead id="services" dek="Services" />
       <div class="mt-6 grid grid-cols-1 items-end gap-6 lg:grid-cols-12">
-        <h1 id="services-title" class="sec-title lg:col-span-7">The <em>classifieds</em></h1>
-        <p class="text-grey italic lg:col-span-5">{formatsLine}</p>
+        <h1 id="services-title" class="sec-title lg:col-span-8">How we can <em>work together</em></h1>
+        <p class="text-grey italic lg:col-span-4">Five services, set as classified ads. Reply to any of them and the inquiry form opens with it already chosen.</p>
       </div>
       <ul class="ads mt-10" data-accent="oxblood">
-        {topics.map((t) => (
-          <li class="ad ad--classified" data-tilt>
-            <p class="ad__head">Wanted: {t.name.toLowerCase()} writing</p>
-            <p class="ad__name">{t.name}</p>
-            <p class="ad__line">{t.line}</p>
-            <p class="ad__meta">{count(t.id)} {count(t.id) === 1 ? 'piece' : 'pieces'} on file</p>
+        {services.map((sv, i) => (
+          <li class="ad ad--classified ad--service" data-tilt>
+            <svg class="ad__icon" viewBox="0 0 48 48" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+              {sv.icon === 'nib' && <g><path d="M24 5 L34 22 L24 43 L14 22 Z" /><path d="M24 43 V27" /><circle cx="24" cy="24" r="2.6" /><path d="M18 15 H30" /></g>}
+              {sv.icon === 'quill' && <g><path d="M40 6 C26 8 15 18 11 37" /><path d="M40 6 C38 20 29 30 15 31" /><path d="M11 37 L8 43" /><path d="M23 22 L30 15" /></g>}
+              {sv.icon === 'calendar' && <g><rect x="7" y="10" width="34" height="31" /><path d="M7 18 H41 M15 6 V13 M33 6 V13" /><path d="M14 26 H20 M14 33 H20 M27 26 H34" /><path d="M26 33 L29 36 L35 29" /></g>}
+              {sv.icon === 'reel' && <g><rect x="6" y="11" width="28" height="26" /><path d="M34 20 L43 14 V34 L34 28" /><path d="M17 19 L25 24 L17 29 Z" /></g>}
+              {sv.icon === 'book' && <g><path d="M24 12 C19 8 12 8 6 9 V38 C12 37 19 37 24 41 C29 37 36 37 42 38 V9 C36 8 29 8 24 12 Z" /><path d="M24 12 V41" /><path d="M11 16 H19 M11 22 H19 M29 16 H37" /></g>}
+            </svg>
+            <p class="ad__head">Service</p>
+            <h2 class="ad__name">{sv.name}</h2>
+            <p class="ad__line">{sv.text}</p>
             <div class="ad__links">
-              <a href={`${url('work/')}?beat=${t.id}`} class="link-draw kicker">See the pieces <span class="arrow" aria-hidden="true">→</span></a>
-              <a href={url('contact/')} class="link-draw kicker">Reply to this ad <span class="arrow" aria-hidden="true">→</span></a>
+              {samples(sv.section) && <a href={samples(sv.section)} class="link-draw kicker">See samples <span class="arrow" aria-hidden="true">→</span></a>}
+              <a href={`${url('contact/')}?type=${encodeURIComponent(contact.projectTypes[i])}`} class="link-draw kicker">Reply to this ad <span class="arrow" aria-hidden="true">→</span></a>
             </div>
           </li>
         ))}
         <li class="ad ad--classified ad--formats" data-tilt>
-          <p class="ad__head">Formats available</p>
+          <p class="ad__head">Formats on file</p>
           <ul class="ad__list">{formats.map((f) => <li>{f}</li>)}</ul>
-          <div class="ad__links"><a href={url('contact/')} class="link-draw kicker">Reply to this ad <span class="arrow" aria-hidden="true">→</span></a></div>
+          <div class="ad__links"><a href={url('work/')} class="link-draw kicker">Explore Portfolio <span class="arrow" aria-hidden="true">→</span></a></div>
         </li>
       </ul>
       <section class="mt-16" aria-label="The press">

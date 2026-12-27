@@ -1,14 +1,24 @@
 import type { Topic } from './types';
 
-// Every fact traces to CONTENT.md. Copy marked SIGN-OFF needs Devanshee's approval (see the final report).
+// Every fact traces to CONTENT.md. Copy marked BRIEF is word for word from Devanshee's own
+// "Website Design & Content Brief" (December 2026), which is the source for her titles, years, clients and credentials.
 
 export const person = {
   name: 'Devanshee Dave',
   firstName: 'Devanshee',
   lastName: 'Dave',
-  role: 'Content Writer',
+  role: 'Financial Journalist, Editor & Content Strategist',
   email: 'devansheedave1995@gmail.com',
-  location: 'India',
+  location: 'Ahmedabad, Gujarat, India',
+  /** BRIEF: shown next to the location. */
+  reach: 'Working with clients globally',
+};
+
+/** BRIEF: <title> and meta description of the front page. */
+export const seo = {
+  title: 'Devanshee Dave | Financial Journalist, Editor & Content Strategist',
+  description:
+    'Financial journalist and content strategist with 9.7+ years of experience across capital markets, trade finance, fintech, and personal finance for global brands in India, the U.K., the U.S., and Canada.',
 };
 
 export const profiles = [
@@ -20,10 +30,23 @@ export const profiles = [
 /** Nameplate and motto (motto set by the brief). */
 export const nameplate = { the: 'The', name: 'Devanshee Dave', after: 'Dispatch', motto: 'A collection of thoughts, stories and words, thoughtfully put together.' };
 
+/** BRIEF, section 1 (hero). */
 export const hero = {
-  headline: ['Plain words for', 'complicated money.'],
+  eyebrow: ['Financial Journalist', 'Editor', 'Content Strategist'],
+  headline: ['Translating Complex Finance into', 'Clear, Compelling Narratives.'],
   intro:
-    'Financial writer and editor with 7.5+ years of covering markets, the economy and investments, in articles, scripts, newsletters and threads.',
+    'With 9.7+ years of experience across global markets, fintech, trade finance, capital markets, and personal finance, I help publications, brokerages, wealth-techs, and CXOs turn technical insights into high-impact stories.',
+  tagline: 'Think like a wise man, communicate in the language of the people.',
+  /** The line is widely credited to W. B. Yeats; we say so rather than pass it off as hers. */
+  taglineNote: 'Her working motto, after W. B. Yeats',
+  ctaPrimary: 'Explore Portfolio',
+  ctaSecondary: 'Hire Me for Your Next Project',
+  stats: [
+    { n: '9.7+', unit: 'Years', line: 'Financial Journalism, Editing & Strategy' },
+    { n: '4+', unit: 'Global Markets', line: 'India, U.K., U.S., and Canada' },
+    { n: '12+', unit: 'Leading Brands', line: 'Top Indian Brokerages, AMCs & Fintechs' },
+    { n: 'Multi-', unit: 'Format', line: 'Articles, Research, SEO/AEO, Scripts & Books' },
+  ],
   /** Cover lines: her own sentences, each opening the piece it comes from. */
   coverLines: [
     { quote: 'India vs. Pakistan cricket matches were less dramatic than this!', on: 'on bonds and fixed deposits', slug: 'bonds-vs-fds' },
@@ -36,11 +59,24 @@ export const about = {
   // Verbatim from her Medium profile bio.
   statement: 'I like good strong words that mean something.',
   statementSource: 'From her Medium profile',
-  // SIGN-OFF: first-person bio shaped from her author pages. [Text](url) becomes an inline source link.
+  // BRIEF, section 3: her bio, word for word. [Text](url) would become an inline link.
   paragraphs: [
-    'I’m a financial writer and editor from India, with more than seven and a half years of covering markets, the economy and investments. I report for [Trade Treasury Payments](https://tradetreasurypayments.com/experts/devanshee-dave), and I have written for [FiDi Times](https://www.fiditimes.com/author/devanshee-dave/) on fintech, banking, payments and investing.',
-    'The work runs from a guest article in [The Financial Express](https://www.financialexpress.com/money/fathers-day-2023-how-much-money-should-you-have-before-planning-to-become-a-dad-3129712/), credited to me as a personal finance content specialist, to company blogs, newsletters, YouTube and reel scripts (some of them in Hinglish) and threads built for the scroll. The subject is nearly always money. The job is always the same: say it plainly enough that the reader gets to the end.',
+    'I am a financial journalist, editor, and content strategist with over 9.7 years of experience covering financial and capital markets, trade finance, fintech, crypto, accounting, alternative investments, startups, technology, and automobiles.',
+    'Backed by a Bachelor of Commerce degree and a Postgraduate Diploma in Mass Communication & Journalism, I bridge technical financial literacy with accessible storytelling. Over the years, I have reported for global trade publications, shaped CXO thought leadership, managed editorial calendars for BFSI and tech brands, edited books across global English standards, and crafted SEO- and AEO-optimized content for some of India’s largest brokerage houses and wealth management platforms.',
+    'Whether it is an institutional deep dive on cross-border payments, an explainer on retirement planning, or a punchy short-form video script for retail investors, my focus stays the same: clarity, accuracy, and audience impact.',
   ],
+  /** BRIEF: core industries covered (tag pills). */
+  industries: ['BFSI & Capital Markets', 'Trade & Treasury Finance', 'FinTech & RegTech', 'Personal Finance & WealthTech', 'Crypto & Digital Assets', 'Alternative Investments', 'Accounting & Taxation', 'Macroeconomics & Policy', 'Tech & Startups', 'Automobile'],
+  /** BRIEF: education and certifications box. */
+  education: [
+    { title: 'Postgraduate Diploma in Mass Communication & Journalism', where: 'National Institute of Mass Communication & Journalism (NIMCJ)', note: 'Dissertation: The Transition of LIBOR' },
+    { title: 'Bachelor of Commerce (B.Com)', where: 'Gujarat University' },
+  ],
+  certifications: [
+    { title: 'NISM Module VIII – Equity Derivatives & NISM-Series-X-A (Level 1)' },
+    { title: 'Additional finance training (LinkedIn Learning)', note: 'Financial Modelling Foundations, Excel for Investment Professionals, Algorithmic Trading & Stocks Essential Training, Financial Forecasting with Big Data, Finance Foundations' },
+  ],
+  languages: ['English', 'Hindi', 'Gujarati'],
   portraitAlt: 'Devanshee Dave, smiling, in a black leather jacket in front of a wall of ivy',
 };
 
@@ -52,6 +88,36 @@ export const topics: Topic[] = [
   { id: 'trade', name: 'Trade & treasury', line: 'Tariffs, trade finance and development money, reported as it happens.' },
   { id: 'business', name: 'Business & advisory', line: 'Accounting, consulting, company stories and Gulf markets, for firms that need to sound like experts.' },
 ];
+
+/** BRIEF, section 5: "How We Can Work Together". `section` links a service to its samples ('all' = the whole portfolio,
+    '' = none on the site yet). The order matches `contact.projectTypes`, which "Reply to this ad" preselects. */
+export const services = [
+  { name: 'Financial Journalism & Long-Form Editorial Blog/Article Writing', icon: 'nib', section: 'all', text: 'Reported news, industry analyses, research papers (SPACs, ESG, macroeconomics), annual earnings breakdowns, IPO coverage, and executive Q&As for global publications and B2B brands.' },
+  { name: 'Executive Ghostwriting & Thought Leadership', icon: 'quill', section: '', text: 'Authored op-eds, LinkedIn positioning, and strategic commentary for CXOs, fintech founders, fund managers, and PR agencies.' },
+  { name: 'Content Strategy, SEO & AEO Writing/Editing', icon: 'calendar', section: '', text: 'Monthly/quarterly content calendars, high-volume editorial management, and SEO/AEO-optimized web content engineered for top brokerages, AMCs, and accounting firms.' },
+  { name: 'Video Scripts & Financial Social Copy', icon: 'reel', section: 'short-scripts', text: 'Engaging short-form video scripts (YouTube, Reels, LinkedIn) and educational carousels that simplify investing, trading, and personal finance for retail audiences.' },
+  { name: 'Book Editing & Multilingual Adaptation', icon: 'book', section: '', text: 'Structural and copy editing aligned with U.S., U.K., and World English standards, plus nuanced Gujarati/Hindi-to-English editorial translation.' },
+] as const;
+
+/** BRIEF, section 6: career timeline, newest first. */
+export const career = [
+  { role: 'Freelance Financial Writer & Editor', org: '', when: 'Oct 2023 – Present', text: 'Full-time editorial partner for global publications (including Trade Treasury Payments), top Indian brokerages, AMCs, and thought leaders covering blogs, articles, content calendars, and scripts.' },
+  { role: 'Manager – Content', org: '80 dB Communications', when: 'Jan 2022 – Oct 2023', text: 'Led content strategy, CXO thought leadership, client servicing, and monthly/quarterly/annual authored calendars across BFSI, fintech, tech, and startups.' },
+  { role: 'Global Finance Writer (U.S., U.K. & Canada)', org: '', when: '2021 – 2022', text: 'Produced personal finance, retirement, mortgage, ESG, SPACs, and monthly market summaries for Line (San Francisco), Phronesis Partners (Boston), VAR Capital (London), and YourFirst.ca (Canada).' },
+  { role: 'Freelance Book & Content Editor', org: '', when: '2020 – 2022', text: 'Edited multi-genre books for Notion Press (U.S./U.K./World English standards) and edited 8,000+ words daily across fintech, edtech, and startups for Pepper Content.' },
+  { role: 'Accounting, Journalism & Economics Foundations', org: '', when: '2017 – 2020', text: 'Wrote international accounting/taxation SEO content (Meru Accounting), policy and financial market series (Qrius / The Indian Economist), and finance/banking reporting and translation (Vyaapaar Samachar, Gujarat Samachar; Copy Hub).' },
+];
+
+/** BRIEF, section 4: the portfolio's filter tabs. A tab with no pieces yet stays hidden until one is added. */
+export const portfolioSections = [
+  { id: 'trade', name: 'Trade & Treasury' },
+  { id: 'fintech-ai', name: 'FinTech & AI' },
+  { id: 'markets-wealthtech', name: 'Markets & WealthTech' },
+  { id: 'personal-finance', name: 'Personal Finance' },
+  { id: 'auto', name: 'Auto' },
+  { id: 'long-scripts', name: 'Long Scripts' },
+  { id: 'short-scripts', name: 'Short Scripts' },
+] as const;
 
 export const formatsLine =
   'In whatever form the reader needs: long reads, news reports, newsletters, YouTube and reel scripts in English and Hinglish, threads and carousels.';
@@ -69,7 +135,7 @@ export const approach = [
 export const journey = [
   { year: '2017', title: 'Writing on Medium', text: 'An explainer on how elections move Indian markets.', url: 'https://medium.com/@devansheedave/factors-affecting-indian-markets-and-economy-part-i-the-big-fat-elections-live-indian-news-daily-b08ccc0dc011' },
   { year: '2020', title: 'DataDrivenInvestor and ILLUMINATION', text: 'Market history, LIBOR, Bitcoin and the 2008 crisis, published in Medium’s finance and essay publications.' },
-  { year: '2023', title: 'The Financial Express', text: 'A guest article on the cost of becoming a father, credited as Personal Finance Content Specialist.' },
+  { year: '2023', title: 'The Financial Express, Tickertape and Finology Insider', text: 'A guest article on the cost of becoming a father, credited as Personal Finance Content Specialist, and bylined explainers on investing in gold.' },
   { year: '2024–25', title: 'Company blogs', text: 'Accounting, trade and compliance explainers for GJM & Co.; she has also written for ZR Consultants.' },
   { year: '2026', title: 'FiDi Times and Trade Treasury Payments', text: 'Fintech and banking features for FiDi Times, and reporting on trade, treasury and payments as a reporter at Trade Treasury Payments.' },
 ];
@@ -83,9 +149,12 @@ export const offBeat = {
   ],
 };
 
+/** BRIEF, section 7. */
 export const contact = {
-  heading: ['Got a story worth telling?', 'Let’s find the words.'],
-  text: 'Columns, explainers, scripts, or a newsletter that needs a voice. Write to me directly.',
+  heading: ['Let’s Tell Your Story', 'Clearly.'],
+  text: 'Available for freelance assignments, retainers, editorial consulting, and contractual projects globally.',
+  projectTypes: ['Editorial / Journalism', 'Ghostwriting & Thought Leadership', 'Content Strategy & SEO/AEO', 'Video Scripts & Social Copy', 'Book Editing', 'Other'],
+  submit: 'Send Inquiry',
 };
 
 export const ui = {
@@ -109,11 +178,11 @@ export const ui = {
 /** The paper's sections: each is a real page with its own colour (data-accent), section letter (folio) and plain-language label. */
 export const nav = [
   { id: 'front', path: '', label: 'Front Page', plain: 'Home', short: 'Front', accent: 'ink', letter: 'A', teaser: '' },
-  { id: 'work', path: 'work/', label: 'The Archive', plain: 'Work', short: 'Archive', accent: 'navy', letter: 'B', teaser: 'Bylines, briefs and drafts. Bring tea; there is a lot of it.' },
+  { id: 'work', path: 'work/', label: 'The Archive', plain: 'Portfolio', short: 'Archive', accent: 'navy', letter: 'B', teaser: 'Bylines, briefs, scripts and drafts, filed by beat. Bring tea; there is a lot of it.' },
   { id: 'about', path: 'about/', label: 'The Profile', plain: 'About', short: 'Profile', accent: 'olive', letter: 'C', teaser: 'Who writes like this? We tracked her down. She was at her desk.' },
-  { id: 'services', path: 'services/', label: 'Classifieds', plain: 'What I write', short: 'Classifieds', accent: 'oxblood', letter: 'D', teaser: 'Six beats, set as classified ads. Reply to any of them.' },
+  { id: 'services', path: 'services/', label: 'Classifieds', plain: 'Services', short: 'Classifieds', accent: 'oxblood', letter: 'D', teaser: 'Five ways to work together, set as classified ads. Reply to any of them.' },
   { id: 'approach', path: 'approach/', label: 'The Editorial', plain: 'Approach', short: 'Editorial', accent: 'ochre', letter: 'E', teaser: 'An op-ed on how a piece gets made. No sausages involved.' },
-  { id: 'experience', path: 'experience/', label: 'The Record', plain: 'Experience', short: 'Record', accent: 'teal', letter: 'F', teaser: 'Where the words have appeared, in order, with links for the sceptics.' },
+  { id: 'experience', path: 'experience/', label: 'The Record', plain: 'Experience', short: 'Record', accent: 'teal', letter: 'F', teaser: 'The career so far, from Vyaapaar Samachar to Trade Treasury Payments, with links for the sceptics.' },
   { id: 'garden', path: 'garden/', label: 'The Garden', plain: 'Off the beat', short: 'Garden', accent: 'rose', letter: 'G', teaser: 'Living ivy that leans out of your way. Go on, wave at it.' },
   { id: 'contact', path: 'contact/', label: 'Letters', plain: 'Contact', short: 'Letters', accent: 'vermilion', letter: 'H', teaser: 'Letters to the editor. Have a story in mind? Write in.' },
 ] as const;
@@ -173,18 +242,18 @@ export const offerings = [
 
 /** "Meet the writer": every answer is assembled from her own profiles (noted on the page). */
 export const interview = [
-  { q: 'What does she cover?', a: 'Markets, the economy, investments and more, as a financial writer and editor with 7.5+ years of experience.' },
+  { q: 'What does she cover?', a: 'Capital markets, trade finance, fintech, crypto, accounting, alternative investments, startups, technology and automobiles, as a financial journalist, editor and content strategist with 9.7+ years of experience.' },
   { q: 'Why words?', a: '“I like good strong words that mean something, so trying to share some of it.” (her Medium profile)' },
   { q: 'Where can we read her?', a: 'Trade Treasury Payments, FiDi Times, a guest article in The Financial Express, and on Medium since 2017.' },
-  { q: 'In which languages?', a: 'English, and Hinglish for several of her video scripts.' },
+  { q: 'In which languages?', a: 'English, Hindi and Gujarati, with Hinglish for several of her video scripts.' },
 ];
 
 /** Common inquiries (answers are facts from CONTENT.md, or plainly jokes). */
 export const faq = [
-  { q: 'What does she write about?', a: 'Six beats: personal finance, markets and investing, fintech and banking, crypto and blockchain, trade and treasury, and business and advisory writing.' },
-  { q: 'Which formats?', a: 'Long reads, news reports, newsletters, YouTube and reel scripts, threads and carousels.' },
+  { q: 'What does she write about?', a: 'BFSI and capital markets, trade and treasury finance, fintech and RegTech, personal finance and wealthtech, crypto, alternative investments, accounting and taxation, macroeconomics, tech and startups, and automobiles.' },
+  { q: 'Which formats?', a: 'Reported news and long-form articles, research, executive ghostwriting, SEO/AEO web content, video scripts, social copy, and book editing.' },
   { q: 'Can she write in Hinglish?', a: 'Yes. Several of the video scripts in her archive are written in Hinglish.' },
-  { q: 'How do I commission a piece?', a: 'Place a notice in the Classifieds, or write to her directly at devansheedave1995@gmail.com.' },
+  { q: 'How do I commission a piece?', a: 'Send an inquiry from the Letters page with your project type, brief and timeline. She works with clients in India, the U.K., the U.S. and Canada.' },
   { q: 'Is the ivy real?', a: 'It is drawn live by your browser. Please do not water the screen.' },
 ];
 
